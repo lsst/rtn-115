@@ -590,6 +590,7 @@ def nDatasets(params: DP2Parameters) -> DP2Parameters:
         ("nstandardpassbands", "standard_passband"),
         ("nobjectscarletmodels", "object_scarlet_models"),
         ("ncomparewarpartifactmasks", "compare_warp_artifact_mask"),
+        ("nvisitsummaries", "visit_summary"),
     ]:
         refs = list(registry.queryDatasets(dataset))
         try:
