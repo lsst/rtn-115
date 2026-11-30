@@ -98,7 +98,7 @@ def ddfMagLimsFromTable(params: DP2Parameters) -> DP2Parameters:
                 continue
             for band, cell in zip(BANDS, parts[1:]):
                 try:
-                    params = addParameter(params, f"cosmos{band}maglim", float(cell), unit="mag")
+                    params = addParameter(params, f"cosmos{band}maglim", float(cell), unit="mag", print_unit=False)
                 except ValueError:
                     pass
             break
@@ -128,7 +128,7 @@ def svWideMagLimsFromTable(params: DP2Parameters) -> DP2Parameters:
                 continue
             for band, cell in zip(BANDS, parts[1:]):
                 try:
-                    params = addParameter(params, f"svcore{band}maglim", float(cell), unit="mag")
+                    params = addParameter(params, f"svcore{band}maglim", float(cell), unit="mag", print_unit=False)
                 except ValueError:
                     pass
             break
