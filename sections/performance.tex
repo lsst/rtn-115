@@ -58,7 +58,7 @@ Generating a fringe correction to remove this feature will be done prior to the 
 \subsection{Astrometry}
 Astrometric performance is characterized by measuring internal consistency as well as accuracy with respect to an external reference, in this case the \gls{Gaia} DR3 catalog.
 Per-band metrics are calculated using isolated stars with magnitudes  between 17 and 21.5 in that band.\footnote{While object position does not change with band, object selection is band-specific.}
-For this set of objects, we find that the median offset from \gls{Gaia} is within $2$~mas in about $85\%$ of tracts and within $5$~mas for about $99\%$ of tracts.
+For this set of objects, we find that the median offset from \gls{Gaia} is within \astromgaiaoffsetlo in about \astromgaiatractlo\% of tracts and within \astromgaiaoffsethi for about \astromgaiatracthi\% of tracts.
 Note that this calculation is not an independent estimate, since the \gls{Gaia} stars are also used to compute the WCS.
 Given that the number of stars used to verify the astrometric solution far exceeds the number that were used to derive it, we do not expect this to have a major effect on our results; an independent calculation is planned for future analyses.
 Any offset within the aforementioned numerical margins is believed to be caused by color-dependent selection effects in our \gls{metric} calculation, and is expected to be lower once differential chromatic refraction is included in the astrometric model.
@@ -186,7 +186,7 @@ Since most of the DP2 \gls{footprint} was observed multiple times, the repeatabi
 We measure this repeatability using the \gls{PSF} photometry of bright (SNR~$>200$), isolated, unresolved objects, the vast majority of which are stars.
 To keep the calculation computationally feasible, it is performed per \gls{tract}: for each star with at least three measurements from the visits covering a given \gls{tract}, we calculate the standard deviation of those measurements, and then take the median over all stars in the \gls{tract}.
 This corresponds to the PA1 metric defined in the LSST Science Requirements Document \citep[][]{LPM-17}.
-Following recalibration using the \gls{FGCM} fits, the median PA1 values across all tracts with coverage are 9.1, 7.1, 6.8, 5.9, 5.8, and 6.2~mmag in the $ugrizy$ bands, respectively, meeting the minimum specifications of the Science Requirements \gls{Document}.
+Following recalibration using the \gls{FGCM} fits, the median PA1 values across all tracts with coverage are \paoneumag, \paonegmag, \paonermag, \paoneimag, \paonezmag, and \paoneymag in the $ugrizy$ bands, respectively, meeting the minimum specifications of the Science Requirements \gls{Document}.
 %\todo{The FGCM zero point errors will be added to give context to how much they are contributing to these PA1 values.}
 
 \figref{fig:dp2_stellar_loci} shows the $ugriz$ stellar loci of unresolved objects in the Deep Coadds, selected using the \gls{Object} table's \texttt{extendedness} parameter (\secref{sec:drp-multivisit-detection}).

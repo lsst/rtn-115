@@ -219,3 +219,43 @@ surveypropertymaps:
       value: fourteen
     - name: ndrpinputvisits
       value: 21067
+
+calibration:
+  parameters:
+    # PA1 photometric repeatability (after FGCM recalibration), by SRD band group
+    - name: paonegrirange
+      value: "5.9--7.1"
+      unit: mmag
+    - name: paoneuzyrange
+      value: "5.8--9.1"
+      unit: mmag
+    # PA1 per band
+    - name: paoneumag
+      value: 9.1
+      unit: mmag
+    - name: paonegmag
+      value: 7.1
+      unit: mmag
+    - name: paonermag
+      value: 6.8
+      unit: mmag
+    - name: paoneimag
+      value: 5.9
+      unit: mmag
+    - name: paonezmag
+      value: 5.8
+      unit: mmag
+    - name: paoneymag
+      value: 6.2
+      unit: mmag
+    # Astrometric accuracy vs Gaia DR3
+    - name: astromgaiaoffsetlo
+      value: 2
+      unit: mas
+    - name: astromgaiaoffsethi
+      value: 5
+      unit: mas
+    - name: astromgaiatractlo
+      value: 85
+    - name: astromgaiatracthi
+      value: 99
