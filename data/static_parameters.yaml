@@ -68,7 +68,7 @@ dptwo:
     - name: edptworeleasedate
       value: 2026-07-27
     - name: dptworeleasedate
-      value: October--December 2026
+      value: 2026-12-14
     - name: edptwosize
       value: 59.15
       unit: TB
