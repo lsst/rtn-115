@@ -80,7 +80,7 @@ There are a total of \nraws Raw Images in DP2.
 \label{sssec:visitimages}
 \glspl{Visit Image} are the first scientifically useful images to be produced by the processing.
 They are the result of removing instrument signatures from the raw input images, followed by multiple rounds of background subtraction and photometric and astrometric \gls{calibration} (see \secref{sec:drp}).
-There is one \gls{Visit Image} for every raw input image that successfully passed through the first stage of the processing.
+There is one \gls{Visit Image} for every raw input image that successfully passed through single-frame processing and the final PSF, photometric and astrometric calibration.
 As such, there are up to \nactivedetectors \glspl{Visit Image} for each of the exposures taken during the observing campaign.
 
 During \gls{ISR}, the science processing \gls{pipeline} removes the overscan regions from the input raw images.
@@ -90,7 +90,7 @@ The science image plane contains the processed pixel values and the variance pla
 The mask image indicates pixels that are flagged for various different reasons, such as saturated pixels, pixels associated with detected sources, bad pixels, etc.
 All three image planes contain the same number of pixels in each dimension.
 
-There are a total of \nvisitimages Visit Images in DP2.
+There are a total of \nvisitimages Visit Images in DP2, meaning that $\approx7\%$ of Raw Images did not result in a Visit Image. None of the Raw Images taken on 2026-01-03 were processed, because no suitable calibration images were available; these account for $\approx14\%$ of the Raw Images without a Visit Image. Of the remainder, a small number ($\approx0.3\%$) were rejected as unprocessable during \gls{ISR} (\secref{sec:drp-singlevisit-calibrationisr}). The rest did not result in a Visit Image because of a failure in characterizing the PSF ($\approx40\%$), in photometric calibration ($\approx35\%$) or in astrometric calibration ($\approx12\%$), or in more than one of these ($\approx12\%$). The most common recorded reason for these failures was a lack of suitable stars in the image.   
 
 \subsubsection{Coadds}
 \label{sssec:coadds}
