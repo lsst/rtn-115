@@ -1,6 +1,5 @@
 %% Beginning of file 'RTN-115.tex'
 \documentclass[twocolumn,twocolappendix,trackchanges, linenumbers]{aastex7}
-%\input{draft}
 % Package imports go here.
 \usepackage{amsmath}
 \usepackage{textcomp}
@@ -32,9 +31,15 @@
 
 
 % Line numbers -- loaded explicitly to patch bibliography crash in twocolumn+TeX Live 2025
+% \nolinenumbers on deluxetable(*)  prevents lineno's \par redefinition from
+% triggering "Not in outer par mode" when \tablecaption calls \caption.
 \usepackage{lineno}
 \linenumbers
 \AtBeginEnvironment{thebibliography}{\nolinenumbers}
+\AtBeginEnvironment{deluxetable}{\nolinenumbers}
+\AtEndEnvironment{deluxetable}{\linenumbers}
+\AtBeginEnvironment{deluxetable*}{\nolinenumbers}
+\AtEndEnvironment{deluxetable*}{\linenumbers}
 
 % Local commands go here.
 \newcommand{\docRef}{RTN-115}
