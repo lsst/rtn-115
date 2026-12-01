@@ -193,7 +193,7 @@ def observingCampaign(params: DP2Parameters) -> DP2Parameters:
     params = addParameter(params, "nvisits", len(list(visitRecords)))
 
     exposureRecords = registry.queryDimensionRecords("exposure")
-    params = addParameter(params, "nexposures", len(list(visitRecords)))
+    params = addParameter(params, "nexposures", len(list(exposureRecords)))
 
     fields = set(
         [
@@ -330,7 +330,7 @@ def imageStats(params: DP2Parameters, imageId: tuple) -> DP2Parameters:
     imageType = imageId[0]
     imageName = imageType.replace("_", "")
 
-    refs = list(registry.queryDatasets(imageType))
+    refs = list(registry.queryDatasets(imageType, findFirst=True))
     params = addParameter(params, f"n{imageName}s", len(list(refs)))
 
     return params
@@ -592,7 +592,7 @@ def nDatasets(params: DP2Parameters) -> DP2Parameters:
         ("ncomparewarpartifactmasks", "compare_warp_artifact_mask"),
         ("nvisitsummaries", "visit_summary"),
     ]:
-        refs = list(registry.queryDatasets(dataset))
+        refs = list(registry.queryDatasets(dataset, findFirst=True))
         try:
             params = addParameter(params, name, num2word(len(refs)).lower())
         except AttributeError:
