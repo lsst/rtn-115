@@ -35,6 +35,7 @@ import numpy as np
 import yaml
 from astropy import units as u
 from haversine import haversine, Unit
+from narwhals import DataFrame
 from tqdm import tqdm
 
 from lsst.dptwo.utils.parameters import DP2Parameters, addParameter
@@ -249,24 +250,31 @@ def observingQuality(params: DP2Parameters) -> DP2Parameters:
     """
     log.info("Adding observing quality parameters...")
 
-    visit_detector_table = butler.get("visit_detector_table")
+    visit_detector_table = butler.get("visit_detector_table",
+                                      storageClass=DataFrame,
+                                      parameters={
+                                          "columns": ["detectorId", "visitId", "band",
+                                                      "psfSigma", "seeing", "nPsfStar"]
+                                      }
+                                      )
     visit_detector_table["psfFwhm"] = visit_detector_table["psfSigma"] * 2.355 * 0.2
 
-    minSeeing = np.min(
-        visit_detector_table["psfFwhm"][visit_detector_table["nPsfStar"] > 100]
-    )
+    # Quality cuts: require a minimum number of PSF stars and a physical seeing floor
+    mask = (visit_detector_table["nPsfStar"] > 100) & (visit_detector_table["seeing"] >= 0.35)
+    good = visit_detector_table[mask]["psfFwhm"].dropna()
+
+    minSeeing = np.nanmin(good)
     params = addParameter(
-        params, "bestimagequality", minSeeing.item(), unit="\\arcsec", sig=2
+        params, "bestimagequality", float(minSeeing), unit="\\arcsec", sig=2
     )
 
-    medSeeing = np.median(
-        visit_detector_table["psfFwhm"][visit_detector_table["nPsfStar"] > 100]
-    )
+    medSeeing = np.nanmedian(good)
     params = addParameter(
-        params, "medianimagequalityallbands", medSeeing.item(), unit="\\arcsec", sig=3
+        params, "medianimagequalityallbands", float(medSeeing), unit="\\arcsec", sig=3
     )
 
-    df = visit_detector_table[visit_detector_table["nPsfStar"] > 100].to_pandas()
+    df = visit_detector_table[mask].copy()
+    df["psfFwhm"] = df["psfFwhm"].where(df["psfFwhm"].notna())
     bandSeeing = df.groupby("band")["psfFwhm"].median()
     bandSeeing = bandSeeing.reindex(bands)
     for band in bandSeeing.index:
@@ -277,6 +285,25 @@ def observingQuality(params: DP2Parameters) -> DP2Parameters:
             unit="\\arcsec",
             sig=3,
         )
+
+        # medSeeing per band group (per SRD)
+        groups = {"gri": "gri", "riz": "riz", "uzy": "uzy"}
+        membership = {b: [g for g in groups if b in g] for b in "ugrizy"}
+        groupSeeing = (
+            df.assign(group=df["band"].map(membership))
+              .explode("group")
+              .groupby("group")["psfFwhm"].median()
+              .reindex(list(groups))
+        )
+        for group in groupSeeing.index:
+            params = addParameter(
+                params,
+                f"{group}medianimagequality",
+                float(groupSeeing[group]),
+                unit="\\arcsec",
+                sig=3,
+            )
+
     return params
 
 
@@ -287,7 +314,7 @@ def imageStats(params: DP2Parameters, imageId: tuple) -> DP2Parameters:
 
     Parameters
     ----------
-    params : `DP2Parameters`
+    params : `DP2Parameters`1
         Parameter store to populate.
     imageId : `tuple`
         ``(dataset_type, data_id)`` pair identifying the image to characterise.
