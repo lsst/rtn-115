@@ -63,8 +63,6 @@ dptwo:
       value: "v30.0.8"
     - name: sciencepipelinesurl
       value: '\url{https://pipelines.lsst.io/v/v30\_0\_8}'
-    - name: dptwodeliverywindow
-      value: July--December 2026
     - name: edptworeleasedate
       value: 2026-07-27
     - name: dptworeleasedate
@@ -78,14 +76,17 @@ drone:
       value: mid-2028
 
     # Placeholder -- to replace all below with computation from the data
-    # COSMOS values from table dp2_ddf_m5_coadded_depth
-    - name: bestpsfwhm
-      value: 1.05
-      unit: arcsec
     - name: zmedianpsffwhmwide
       value: 1.17
       unit: arcsec
     - name: grmedianpsffwhmwide
+      value: 1.26
+      unit: arcsec
+    # Full-dataset medians (all fields); update from dp2_image_quality.py output
+    - name: zmedianpsffwhm
+      value: 1.17
+      unit: arcsec
+    - name: grmedianpsffwhm
       value: 1.26
       unit: arcsec
     - name: coaddedarea
@@ -121,6 +122,7 @@ drone:
     - name: ydepthwfd
       value: 00
       unit: mag
+    # COSMOS values from table dp2_ddf_m5_coadded_depth
     - name: udepthcosmos
       value: 25.9
       unit: mag
