@@ -95,9 +95,6 @@ drone:
     - name: dptwoarea
       value: 15,000
       unit: deg2
-    - name: totalarea
-      value: 15,000
-      unit: deg2
     - name: nextendedobjects
       value: X
     - name: nsolarsystemobjects
