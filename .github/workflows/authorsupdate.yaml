@@ -92,8 +92,11 @@ jobs:
         with:
           token: ${{ secrets.WOM_RTN_115_PAT }}
           base: tickets/DM-55981
+          # Fixed branch name (no suffix): an open PR is updated in place
+          # rather than a new branch being created on every run.
           branch: update-authors-from-form
-          branch-suffix: short-commit-hash
+          # Remove the branch if it no longer differs from base.
+          delete-branch: true
           title: Automatic authors  update
           commit-message: authors update from google form
           body: |
