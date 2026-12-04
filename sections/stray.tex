@@ -2,21 +2,20 @@
 \label{ssec:stray}
 %
 The compact, three-mirror design of the \gls{Simonyi Survey Telescope} (\secref{ssec:simonyi}) is especially sensitive to stray and scattered light.\footnote{Light that does not follow the nominal optical path within the telescope and instrument, originating from scattering off optical and non-optical surfaces or from ghost paths in refractive components such as lenses and filters.}
-The most pronounced and extended artifacts appear in \gls{LSSTCam} images when the telescope's boresight is near bright objects such as the Moon, bright stars, planets, or unintended light sources on the sky.
+The most pronounced and extended artifacts appear in \gls{LSSTCam} images when the telescope's boresight is near bright objects such as the Moon, bright stars, planets, or unintended light sources on the sky such as light pollution or passing aircraft .
 Stray light contaminates all astronomical imaging to some level, but \gls{LSST}'s low-surface-brightness science is especially sensitive to it.
 
-A significant fraction of these artifacts traced back to the Observatory dome, which lacked its \gls{LWS}, a movable screen that limits the dome slit opening to the telescope's clear aperture, blocking off-axis stray light and wind; many artifacts are expected to resolve once the \gls{LWS} is commissioned, whereas others will require additional baffling.
-Some artifacts detected were expected based on an initial stray light analysis in FRED\registered \cite[][]{2009SPIE.7427E..08E}, which correctly predicted direct paths from the primary (M1) and tertiary (M3) mirrors that bypass the secondary mirror and hit the \gls{LSSTCam} optics and focal plane directly.
-Other artifacts were new and unexpected, requiring visual inspection, ray tracing simulation, and on-sky tests to confirm their origins \citep[][]{2026arXiv2606.31945}.
+During commisisoning a significant fraction of these artifacts traced back to the Observatory dome, which lacked its \gls{LWS}, a movable screen that limits the dome slit opening to the telescope's clear aperture, blocking off-axis stray light and wind; many artifacts are expected to resolve once the \gls{LWS} is commissioned, whereas others will require additional baffling.
+Some artifacts detected were expected based on an initial stray light analysis in FRED\registered\footnote{A commercial 3D optomechanical ray-tracing software package developed by \href{https://photonengr.com/}{Photon Engineering} to simulate how light propagates through complex optical and mechanical systems.}\cite[][]{2009SPIE.7427E..08E}, which correctly predicted direct paths from the primary (M1) and tertiary (M3) mirrors that bypass the secondary mirror and hit the \gls{LSSTCam} optics and focal plane directly.
+Other artifacts were new and unexpected, requiring visual inspection, ray tracing simulation, and on-sky tests to understand their origins \citep[][]{2026arXiv2606.31945}.
 
-An initial census of stray light artifacts observed in \gls{LSSTCam} images during commissioning (April 2025--May 2026) is reproduced in \tabref{tab:rates} from \cite[][]{2026arXiv2606.31945}.
-About 70\% of features come from identified, confirmed sources, and 80\% have been mitigated through additional baffling installed during commissioning.
+An initial census of stray light artifacts observed in \gls{LSSTCam} images between April 2025 and May 2026 is reproduced in \tabref{tab:rates} from \cite[][]{2026arXiv2606.31945}.
+About 70\% of  features come from identified, confirmed sources, and 80\% have been mitigated through additional baffling installed during commissioning.
 Occurrence rates are based on visual classification of features visible by eye; for some, fractional area is a rough estimate due to variation across frames.
 
+\setlength{\tabcolsep}{3pt}
 \begin{deluxetable*}{lcccc}
-\tablecaption{Occurrence rate of stray and scattered light artifacts identifiable by visual inspection of $\sim$\,116,000 full focal plane mosaic images.
-Rates are not expected to be complete nor pure; impacted area uses average feature size.
-The most prevalent artifact, the \textit{scratched tape}, was effectively mitigated through installation of the mid-level baffle extension \citep[][]{2026arXiv2606.31939}.
+\tablecaption{Occurrence rate of stray and scattered light artifacts identifiable by visual inspection of $\sim$\,116,000 full focal plane mosaic images. Rates are not expected to be complete nor pure; impacted area uses average feature size. The most prevalent artifact, the \textit{scratched tape}, was effectively mitigated through installation of the mid-level baffle extension \citep[][]{2026arXiv2606.31939}.
 \label{tab:rates}}
 \tablehead{\colhead{Artifact} & \colhead{Source} & \colhead{Mitigation} & \colhead{Occurrence Rate}  & \colhead{Fractional Area}}
 \startdata
