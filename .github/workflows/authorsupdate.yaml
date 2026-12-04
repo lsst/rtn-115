@@ -36,7 +36,8 @@ jobs:
           echo $CLIENT >> client_secret.json
           SKIP=`cat skip.count`
           ./lsst-texmf/bin/decrypt_secret.sh $TOKEN_PASSPHRASE
-          make skip
+          # full author list each time - its small
+          make authors.yaml
           SKIP2=`cat skip.count`
           # decided to only PR if there is anew author.
           if [ "$SKIP2" -gt "$SKIP" ]; then
