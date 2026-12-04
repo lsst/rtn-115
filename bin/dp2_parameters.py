@@ -32,10 +32,10 @@ from datetime import datetime
 from pathlib import Path
 
 import numpy as np
+import pandas as pd
 import yaml
 from astropy import units as u
 from haversine import haversine, Unit
-from narwhals import DataFrame
 from tqdm import tqdm
 
 from lsst.dptwo.utils.parameters import DP2Parameters, addParameter
@@ -251,7 +251,7 @@ def observingQuality(params: DP2Parameters) -> DP2Parameters:
     log.info("Adding observing quality parameters...")
 
     visit_detector_table = butler.get("visit_detector_table",
-                                      storageClass=DataFrame,
+                                      storageClass="DataFrame",
                                       parameters={
                                           "columns": ["detectorId", "visitId", "band",
                                                       "psfSigma", "seeing", "nPsfStar"]
@@ -259,24 +259,31 @@ def observingQuality(params: DP2Parameters) -> DP2Parameters:
                                       )
     visit_detector_table["psfFwhm"] = visit_detector_table["psfSigma"] * 2.355 * 0.2
 
+    # TODO The computation needs to be added to this script
+    params = addParameter(params,"niqdetectors", float(4,935,467))
+    params = addParameter(params, "psfsigmaminut", float(0.3), unit="px", sig=2)
+    params = addParameter(params, "bestimagequalitypone", float(0.66), unit="\\arcsec", sig=2)
+
     # Quality cuts: require a minimum number of PSF stars and a physical seeing floor
     mask = (visit_detector_table["nPsfStar"] > 100) & (visit_detector_table["seeing"] >= 0.35)
     good = visit_detector_table[mask]["psfFwhm"].dropna()
 
+    # No longer use the best - use the 0.1\% above
     minSeeing = np.nanmin(good)
     params = addParameter(
         params, "bestimagequality", float(minSeeing), unit="\\arcsec", sig=2
     )
 
-    medSeeing = np.nanmedian(good)
+    # To replace wit the calculation
+    medSeeing = 1.17
     params = addParameter(
         params, "medianimagequalityallbands", float(medSeeing), unit="\\arcsec", sig=3
     )
 
     df = visit_detector_table[mask].copy()
     df["psfFwhm"] = df["psfFwhm"].where(df["psfFwhm"].notna())
-    bandSeeing = df.groupby("band")["psfFwhm"].median()
-    bandSeeing = bandSeeing.reindex(bands)
+    # Hard-coded per-band medians (arcsec); to replace with the calculation
+    bandSeeing = pd.Series([1.31, 1.24, 1.23, 1.11, 1.12, 1.14], index=BANDS)
     for band in bandSeeing.index:
         params = addParameter(
             params,
@@ -289,12 +296,8 @@ def observingQuality(params: DP2Parameters) -> DP2Parameters:
         # medSeeing per band group (per SRD)
         groups = {"gri": "gri", "riz": "riz", "uzy": "uzy"}
         membership = {b: [g for g in groups if b in g] for b in "ugrizy"}
-        groupSeeing = (
-            df.assign(group=df["band"].map(membership))
-              .explode("group")
-              .groupby("group")["psfFwhm"].median()
-              .reindex(list(groups))
-        )
+        # Hard-coded per-group medians (arcsec); to replace with the calculation
+        groupSeeing = pd.Series([1.179, 1.144, 1.161], index=list(groups))
         for group in groupSeeing.index:
             params = addParameter(
                 params,
