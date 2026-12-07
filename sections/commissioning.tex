@@ -61,10 +61,10 @@ Science sensors (detectors) R03/S20 (24), R30/S10 (120), R30/S11 (121), and R42/
 Any additional exclusions that were applied during the processing stage are described in \secref{sec:drp}.
 
 \gls{LSSTCam} was validated through in-dome \gls{calibration} campaigns that generated the \gls{calibration} products used for \gls{DP2} and established in-situ sensor performance baselines \citep[][]{SITCOMTN-170}.
-These campaigns acquired biases and darks, single-LED flats from the flat field projector, and PTC; exercised both \gls{calibration} light sources (a white-light LED and a tunable laser, each with a fiber spectrograph and photodiode-electrometer metrology chain); and used the \gls{CBP} for filter scans and crosstalk spot data \citep[][]{SITCOMTN-170}.
+These campaigns acquired biases and darks, single-LED flats from the flat field projector, and \glspl{PTC}; exercised both \gls{calibration} light sources (a white-light LED and a tunable laser, each with a fiber spectrograph and photodiode-electrometer metrology chain); and used the \gls{CBP} for filter scans and crosstalk spot data \citep[][]{SITCOMTN-170}.
 
 Read noise is within specification on all channels, with \gls{ITL} sensors having slightly higher median read noise than \gls{E2V} sensors and top--bottom amplifier offsets visible on a subset of \gls{ITL} sensors \citep[][]{SITCOMTN-170}.
-Gains are consistent with design, and amplifier dynamic ranges, set by the PTC turn-off, are typically $\sim$$10^5$\,DN, with a subset lower; pixels above the turn-off are treated as saturated in processing \citep[][]{SITCOMTN-170}.
+Gains are consistent with design, and amplifier dynamic ranges, set by the \gls{PTC} turn-off, are typically $\sim$$10^5$\,DN, with a subset lower; pixels above the turn-off are treated as saturated in processing \citep[][]{SITCOMTN-170}.
 First-order crosstalk terms are largely removed in \gls{DP2} processing, while higher-order terms remained to be tuned \citep[][]{SITCOMTN-170}.
 
 The median amplifier loses $\sim$0.45\% of its area to defects, and the mean across amplifiers is $\sim$0.7\%; defect counts are elevated at detector edges where the effective quantum efficiency is lower, particularly in the Cy0 and Cy7 amplifiers \citep[][]{SITCOMTN-170}.
@@ -123,7 +123,7 @@ The calibration system comprises a dome flat field screen, a \gls{CBP}, a \gls{N
 During the commissioning campaign, the \gls{CBP} was deployed at scale on \gls{LSSTCam} for the first time, providing in-situ measurements of the transmission profiles of five of the six \gls{LSST} broadband filters across multiple primary mirror pupil positions, and characterizing the angle-of-incidence-dependent blue-shift of the filter bandpass edges across the focal plane \citep[][]{2026arXiv260631822A}.
 Achieving absolute throughput calibration at the millimagnitude level required by the \gls{LSST} requires a more precise characterization of the \gls{CBP} transmission and a partial-pupil vignetting model; both are the subject of ongoing work \citep[][]{2026arXiv260631822A}.
 
-Calibration products generated for \gls{DP2} processing include bias frames, dark frames, dome flat fields, PTC (\secref{sssec:calibration_images}), cross talk matrices, brighter-fatter distortion matrices, linearity corrections, and \gls{CTI} models \citep[][]{2025JATIS..11a1209P}.
+Calibration products generated for \gls{DP2} processing include bias frames, dark frames, dome flat fields, \glspl{PTC} (\secref{sssec:calibration_images}), cross talk matrices, brighter-fatter distortion matrices, linearity corrections, and \gls{CTI} models \citep[][]{2025JATIS..11a1209P}.
 Dome flat fields were used as the primary flat field source, supplemented by a star-flat-based illumination correction and, where dome illumination was unavailable, twilight flats \citep[][]{2025JATIS..11a1209P}.
 Certified \gls{calibration} products are versioned in the \gls{USDF} archive and transferred to the summit as needed.
 The full suite of \gls{calibration} and throughput data products included in \gls{DP2} is described in \secref{sec:data_products}.
