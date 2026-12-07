@@ -2,7 +2,8 @@
 \label{sec:data_services}
 
 The \gls{RSP} \citep[][]{LSE-319} is a powerful, cloud-based environment for scientific research and analysis of peta-scale astronomical survey data and serves as the primary interface for scientists to access, visualize, and conduct next-to-the-data analysis of Rubin and \gls{LSST} data.
-Built around a ``bring the compute to the data'' principle, it eliminates the need for users to download massive datasets, instead providing Rubin data rights holders with secure, single-sign-on access to data and services via three distinct user-facing Aspects: a \emph{Portal}, which facilitate interactive exploration of the data; a JupyterLab-based \emph{Notebook} environment for data analysis using Python; and an extensive set of \emph{API}s that enable programmatic access to both data and services.
+The \gls{RSP} infrastructure is largely unchanged from \gls{DP1}; the description in this section is accordingly adapted in part from \citet{2026AJ....171..360V}.
+Built around a ``bring the compute to the data'' principle, it eliminates the need for users to download massive datasets, instead providing Rubin data rights holders with secure, single-sign-on access to data and services via three distinct user-facing Aspects: a \emph{Portal}, which facilitates interactive exploration of the data; a JupyterLab-based \emph{Notebook} environment for data analysis using Python; and an extensive set of \emph{API}s that enable programmatic access to both data and services.
 
 The three Aspects are designed to be fully integrated, enabling seamless workflows across the \gls{RSP}.
 The \gls{RSP} is supported by a number of backend services, including databases, files, and batch computing.
@@ -25,11 +26,11 @@ However, it was important to provide users the same experience and interfaces th
 \gls{DP2}, by contrast, marks a new regime, with its size of \edptwosize outside the range of the traditional download model.
 The experience users gained working with \gls{DP1} through the \gls{RSP} interfaces can now be applied directly to \gls{DP2}.
 The release of \gls{DP2} builds on this evolving platform to bring additional upgrades and new functionality, including expanded user query-history and query-status capabilities, context-aware in-application documentation (e.g., contextual help linked directly from Portal table columns), and support for the \gls{ADQL} spatial \texttt{INTERSECTS()} operation.
-
+One aspect of the \gls{DP2} \gls{Butler} deployment represents a significant advance over \gls{DP1}: \gls{DP2} is the first full deployment of the hybrid on-premises/cloud model for visit-level image data, with raw, processed visit images and template images stored on-premises at the \gls{USDF} and accessed from cloud-based \gls{RSP} sessions via the \gls{Butler} (\secref{ssec:usdac}).
 
 The \gls{RSP} remains under active development, with incremental improvements being rolled out as they mature.
-During the Rubin Early Science Phase, the \gls{RSP} will continue to operate under a shared-risk model.
-This section outlines the RSP functionality available at the time of the \gls{DP2} release and provides an overview of planned future capabilities.
+During the Rubin Early Science Phase, through \gls{DR1}the \gls{RSP} will continue to operate under a shared-risk model.
+This section outlines the \gls{RSP} functionality available at the time of the \gls{DP2} release and provides an overview of planned future capabilities.
 
 % US DAC and hybrid cloud models
 \subsection{Rubin US Data Access Center}
@@ -91,7 +92,7 @@ The result set includes \gls{metadata} about the image, such as the sky position
 \vspace{0.1cm}
 \item \textbf{Image Cutout Service}: The Rubin Cutout Service \citep[][]{SQR-063, SQR-093} is based on the IVOA SODA standard \citep[][]{2017ivoa.spec.0517B}.
 Users submit requests specifying sky coordinates and the cutout size as the radius from the coordinates, and the service performs the operation on the full image and returns a result set.
-As with \gls{DP1}, the Cutout Service for \gls{DP2} remains a single-cutout service, where $N$ cutout requests require $N$ independent synchronous calls; a bulk Cutout Service, \citep[][]{DMTN-326} is now planned for \gls{DR1}.
+As with \gls{DP1}, the Cutout Service for \gls{DP2} remains a single-cutout service, where $N$ cutout requests require $N$ independent synchronous calls; a bulk Cutout Service \citep[][]{DMTN-326} is now planned for \gls{DR1}.
 
 \vspace{0.1cm}
 \item \textbf{HiPS Data Service}: An authenticated \gls{HiPS} \citep[][]{2017ivoa.spec.0519F} Data Service for seamless pan-and-zoom access to large-scale coadds.
@@ -99,7 +100,7 @@ It supports fast interactive progressive image exploration at a range of resolut
 
 \vspace{0.1cm}
 \item \textbf{\gls{WebDav}}: A \gls{WebDav} service is provided to enable users to remotely manage, edit, and organize files and directories on the \gls{RSP} as if they were local files on their own computer.
-This is especially useful for local development.
+This is especially useful when working outside the \gls{RSP}, for example on a personal laptop.
 \end{itemize}
 
 Beyond these \gls{IVOA} services, \gls{DP2} introduces expanded user query-history and query-status capabilities, initial context-aware, in-application documentation (e.g., contextual help linked directly from Portal table columns).
@@ -180,9 +181,10 @@ While \gls{DP1} was small enough that Qserv's full capabilities were not strictl
 
 \gls{Qserv} is open-source and available on GitHub at \url{https://github.com/lsst/qserv}.
 
-\subsubsection{OpSim}
+\subsubsection{LSST Operations Simulator (OpSim)}
 \label{sssec:opsim}
 %
+The LSST Operations Simulator (OpSim) is used to simulate and evaluate candidate survey strategies by scheduling synthetic observations under realistic site and hardware models.
 \gls{DP2} provides an opsim-format SQLite database of visit-level observational metadata for the visits included in \gls{DP2}, available for download,\footnote{\url{https://s3df.slac.stanford.edu/data/rubin/sim-data/prelsst/dp2_visits.db}} with additional documentation available online.\footnote{\url{https://survey-strategy.lsst.io/progress/prelsst/prelsst_dp2.html\#visit-database}}
 Like the Visit catalog described in \secref{sssec:visitcatalog}, this database contains visit-level entries, but it has no equivalent of the Visit Detector catalog described in \secref{sssec:visitdetector} and so provides no per-detector information.
 Its quantities (e.g., PSF FWHM, 5$\sigma$ point-source depth) are drawn from the real-time Rapid Analysis QuickLook processing, \citep[][]{SITCOMTN-100} performed on the summit rather than from \gls{DRP} processing.
