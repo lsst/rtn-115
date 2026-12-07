@@ -11,11 +11,10 @@ All science program observations were scheduled by the \gls{FBS}, which selects 
 Because the system was still being commissioned and optimized, engineering and commissioning priorities rather than a scientifically optimized observing strategy drove visit acquisition.
 Engineering observations are not scientifically useful and are not included in \gls{DP2}.
 
-filter coverage across all science program observations reflects the \gls{configuration} of the \gls{LSSTCam} filter carousel, which holds five of the six filters at any time.
+The filter coverage across all science program observations reflects the \gls{configuration} of the \gls{LSSTCam} filter carousel, which holds five of the six filters at any time.
 The $z$ and $y$ filters were first loaded in mid-May 2025, so fields observed in the first two weeks have no $z$- or $y$-band data; $z$-band coverage in the small fields begins in late May and $y$-band in early June.
 Thereafter the $u$ and $y$ filters were exchanged with the lunar phase, so $u$-band observations cluster around new moon and $y$-band observations around full moon.
 A fault in the filter exchange system on 2025-07-24 left only $griz$ available for the rest of the \gls{SV} campaign.
-The small-field data are therefore suited to studies on timescales of days to weeks, but provide little constraint on variability over months, except for Rubin\_SV\_225\_-40.
 
 \figref{fig:dp2_sky} shows the sky distribution of \gls{DP2} visits, the successive \gls{SV} Wide Survey footprints, the coadded \gls{tract} coverage, and the locations of the small fields and \glspl{DDF}.
 Coadded images cover approximately \coaddedarea, concentrated in the \gls{SV} Wide \gls{footprint} along the ecliptic, the small fields, and the \glspl{DDF}.
@@ -99,6 +98,7 @@ the three nested footprints defined in \tabref{tab:dp2_sv_wide_footprints}.
 %%%% Deep survey
 \subsubsection{The Deep Survey}
 During the \gls{SV} campaign, the Deep Survey targeted ELAIS-S1, \gls{ECDFS}, and \gls{EDFS} (fields A and \gls{B}).
+During the \gls{SV} campaign, the Deep Survey targeted ELAIS-S1, \gls{ECDFS}, and \gls{EDFS} (fields A and \gls{B}).
 The XMM-\gls{LSS} was observed in $u$ band only.
 \gls{COSMOS} was not accessible during the \gls{SV} period, but had been observed during the Small Field campaign before the \gls{SV} campaign and later received additional visits during Early \gls{Operations}.
 
@@ -115,7 +115,7 @@ The field center is the mean boresight \gls{RA} and \gls{DEC} across all associa
 \figref{fig:dp2_ddf_temporal_distribution} shows the temporal sampling of the \glspl{DDF}.
 \gls{DDF} observations fall into two blocks separated by the engineering downtime that followed the \gls{SV} campaign: the first, during the \gls{SV} surveys, from late June 2025 to \svcampaignenddate, and the second, during Early \gls{Operations}, from \startoperations\ to \dptwoenddate.
 \gls{COSMOS} is the exception: it was observed in the second half of May 2025, before setting for the season, and again from mid-December 2025.
-During the \gls{SV} surveys, ELAISS1 was observed from late June, and \gls{ECDFS} and the two \gls{EDFS} fields from mid-July, in runs of several consecutive nights separated by gaps of a few days to two weeks; \gls{ECDFS} and the two \gls{EDFS} fields were observed on nearly the same nights.
+During the \gls{SV} surveys, ELAIS\_S1 was observed from late June, and \gls{ECDFS} and the two \gls{EDFS} fields from mid-July, in runs of several consecutive nights separated by gaps of a few days to two weeks; \gls{ECDFS} and the two \gls{EDFS} fields were observed on nearly the same nights.
 XMM-\gls{LSS} was observed during the \gls{SV} surveys only in $u$, on three nights in late July.
 All six fields were observed in Early \gls{Operations}, in all six bands.
 As for the small fields, $u$-band observations cluster around new moon (late July, mid-November and mid-December) and $y$-band observations around full moon (early July, early November and early January), following the exchange of the $u$ and $y$ filters with the lunar phase.
@@ -128,7 +128,7 @@ The upper panel shows the fraction of the Moon illuminated on each night.}
 \label{fig:dp2_ddf_temporal_distribution}
 \end{figure}
 
-\tabref{tab:dp2_sf_m5_depths} gives the per-band median coadd $5\sigma$ limiting magnitude for point-like sources in the deep coadds, $m_5$ for each small field.
+\tabref{tab:dp2_ddf_m5_depths} gives the per-band median coadd $5\sigma$ limiting magnitude for point-like sources in the deep coadds, $m_5$ for each small field.
 XMM\_LSS has visits but lies outside the \gls{DP2} deep coadd area, so it has no entries.
 
 \input{tables/dp2_ddf_m5_depths}
