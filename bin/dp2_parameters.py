@@ -418,9 +418,7 @@ def skymapData(params: DP2Parameters) -> DP2Parameters:
     tractSide = haversine(
         verticesInDegrees[0][::-1], verticesInDegrees[1][::-1], unit=Unit.DEGREES
     )
-    params = addParameter(
-        params, "tractside", f"{tractSide:.1f}", unit="deg"
-    )
+    params = addParameter(params, "tractside", f"{tractSide:.1f}", unit="deg")
     tractArea = haversine(
         verticesInDegrees[0][::-1], verticesInDegrees[1][::-1], unit=Unit.DEGREES
     ) * haversine(
@@ -444,7 +442,7 @@ def skymapData(params: DP2Parameters) -> DP2Parameters:
     patchSide_px, _ = tract.patch_inner_dimensions
     patchSide = patchSide_px * tract.wcs.getPixelScale().asArcminutes()
     params = addParameter(params, "patchside", f"{patchSide:.1f}", unit="\\arcmin")
-    
+
     patchArea = tractArea / numPatches
     params = addParameter(
         params, "patchareanooverlap", f"{patchArea:.3f}", unit="deg$^{\\rm 2}$"
