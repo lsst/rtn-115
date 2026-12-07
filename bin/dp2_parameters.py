@@ -211,7 +211,7 @@ def observingCampaign(params: DP2Parameters) -> DP2Parameters:
     visit_table = butler.get("visit_table")
     firstVisitTime = min(visit_table["obsStart"])
     lastVisitTime = max(visit_table["obsStart"])
-    lastVisitNight = lastVisitTime - np.timedelta64(1, "D")
+    lastVisitNight = lastVisitTime
     params = addParameter(
         params, "dptwostartdate", np.datetime_as_string(firstVisitTime, unit="D")
     )
