@@ -25,12 +25,12 @@ Data product types that are new to \gls{DP2} are identified as such in their des
 
 As with \gls{DP1}, the \gls{LSST} science pipelines use a skymap to structure how processing is organized spatially.
 The skymap divides the sky into a series of equal-area tracts, which are then subdivided into a number of patches.
-The tracts are arranged in rings of constant decl., starting at the southern pole and having an index number that increases first by increasing R.A. and then by increasing decl.
+The tracts are arranged in rings of constant \gls{DEC}, starting at the southern pole and having an index number that increases first by increasing \gls{RA} and then by increasing \gls{DEC}.
 The skymap that was generated for \gls{DP2} processing contains a total of \ntracts tracts spanning the whole sky, \ncoveredtracts of which were covered during the science validation observing campaign, including the small field surveys.
 Each \gls{DP2} \gls{tract} is a square of side length $\sim$\tractside and covers approximately \tractarea.
 Each \gls{tract} contains \npatchx $\times$ \npatchy patches.
 The number and dimensions of the tracts and patches is the same as that used in \gls{DP1}.
-Tracts are defined to have equal area, and so the amount by which neighboring tracts overlap varies with decl., with tracts near the celestial poles overlapping more than those near the celestial equator.
+Tracts are defined to have equal area, and so the amount by which neighboring tracts overlap varies with \gls{DEC}, with tracts near the celestial poles overlapping more than those near the celestial equator.
 The minimum overlap between tracts is \tractoverlap.
 Within a \gls{tract}, the overlap between neighboring patches is a constant \patchoverlap on each side, i.e., each \gls{patch} extends \patchoverlap beyond its uniquely covered region on every side.
 As a result, each \gls{patch} covers an area of \patcharea, which is larger than the \gls{tract} area divided by the number of patches in a \gls{tract}.
@@ -180,7 +180,7 @@ The \gls{DP2} catalogs each vary in terms of their specific columns but most con
 The solar system catalogs SSObject and SSSource deviate from this general structure in that they instead contain asteroid-specific information for observed solar system objects.
 
 Where applicable, quantities are prefixed with the band in which they were measured, and all measured properties are reported with their associated 1$\sigma$ uncertainties.
-For example, \texttt{g\_ra} and \texttt{g\_raErr} in the \gls{Object} catalog refer to R.A. and its uncertainty, measured in the $g$ band.
+For example, \texttt{g\_ra} and \texttt{g\_raErr} in the \gls{Object} catalog refer to \gls{RA} and its uncertainty, measured in the $g$ band.
 Fluxes for various apertures are provided together with an uncertainty and a flag, and named in the format \texttt{[band\_]ap[size]Flux}, where \texttt{[size]} is the aperture diameter in pixels, and \texttt{[band\_]} is used where applicable (e.g., in the object catalog, but not in the source catalog; see \secref{sssec:source} and \secref{sssec:object}).
 For example, \texttt{g\_ap03Flux}, \texttt{g\_ap03FluxErr}, \texttt{g\_ap03Flux\_flag} provide the \gls{flux}, uncertainty and a flag measured within a 3.0 pixel aperture in the $g$ band.
 Similarly for \gls{flux} measurements using difference algorithms, e.g., \texttt{g\_psfFlux} provides the \gls{flux} derived using the \gls{PSF} model as a weight function, forced on $g$ band.
@@ -274,7 +274,7 @@ Candidate isolated stars must be point-like (i.e., unresolved) detections with a
 All such candidates within a given \gls{tract} are spatially matched using a 1\arcsec matching radius across all visits and bands covering said \gls{tract}.
 Should the average position of a candidate have no other candidate within 2\arcsec, then it is considered to be an isolated star.
 
-The Isolated Star Stellar Motions catalog provides a best-fit position (\texttt{ra, dec}), proper motion in $\rm mas\,yr^{-1}$ (\texttt{raPM, decPM}), and parallax in mas at a reference \gls{epoch}; the \texttt{raPM} parameter already includes the $\cos(\rm decl.)$ factor.
+The Isolated Star Stellar Motions catalog provides a best-fit position (\texttt{ra, dec}), proper motion in $\rm mas\,yr^{-1}$ (\texttt{raPM, decPM}), and parallax in mas at a reference \gls{epoch}; the \texttt{raPM} parameter already includes the $\cos(\gls{DEC})$ factor.
 The reference epoch in \gls{MJD} is included as a column (\texttt{epoch}) in the catalog.
 An isolated star's proper motion and parallax are calculated by fitting its position across all per-visit detections, plus any detection in our \gls{calibration} reference catalog (\secref{sssec:referencecatalog}) that is matched to within 0\farcs1 of the star's average position.
 The catalog also contains $1\sigma$ uncertainties for each of the five aforementioned positional parameters (five columns: \texttt{raErr, decErr, raPMErr, decPMErr, parallaxErr}), plus a further ten columns containing off-diagonal covariance parameters (\texttt{$\ast\_\ast\_$Cov}, e.g, \texttt{ra\_raPM\_Cov}, \texttt{raPM\_parallax\_Cov}).
@@ -311,7 +311,7 @@ The \texttt{diaSourceId} can be used to identify corresponding detections in the
 The \texttt{ssObjectId} or \texttt{designation} can be used to identify corresponding entries in the object-level catalogs (i.e., \gls{Solar System Object}, \gls{MPC} Orbit, Current Identifications, and Numbered Identifications).
 
 Each entry in the Solar System Source catalog carries the measured position and the ephemeris position predicted by the \texttt{Sorcha} solar system survey simulator \citep[][]{2025AJ....170..100M,2025AJ....170...97H}, the measured PSF photometry and band, the predicted apparent $V$-band magnitude, phase angle and solar elongation, heliocentric and topocentric distances, sky-plane and radial rates, and Cartesian position and velocity components.
-R.A. and decl. are in degrees in the ICRS frame; the observation \gls{epoch} \texttt{DIA\_midpointMjdTai} is an MJD on the \gls{TAI} time scale.
+\gls{RA} and \gls{DEC} are in degrees in the ICRS frame; the observation \gls{epoch} \texttt{DIA\_midpointMjdTai} is an MJD on the \gls{TAI} time scale.
 State vectors are equatorial and evaluated at the light-emission (retarded) time.
 The \texttt{ephVmag} field is an approximate predicted Johnson $V$ magnitude derived from the input catalog photometric parameters.
 It is not a prediction in the Rubin band of the associated detection, so comparisons to the measured $ugrizy$ photometry include both object color and phase-model differences.
@@ -395,7 +395,7 @@ Maps displaying different summary statistics, such as minimum, maximum, mean, st
 Each sky position corresponds to a spatial pixel in the \gls{HEALPix}\citep[][]{2005ApJ...622..759G} grid.
 
 There are \nsurveypropertymaps Survey Property maps in \gls{DP2}.
-Among the quantities mapped are the total exposure time; three observation-epoch maps (earliest, mean, and latest \gls{epoch}); the \gls{PSF} size and shape the latter given as separate $e^1$ and $e^2$ components; the PSF magnitude limit; sky \gls{background} and noise; astrometric offsets in R.A. and decl.; and, for the wavelength-dependent atmospheric \gls{DCR} effect, PSF distortion again split into $e^1$ and $e^2$ components.
+Among the quantities mapped are the total exposure time; three observation-epoch maps (earliest, mean, and latest \gls{epoch}); the \gls{PSF} size and shape the latter given as separate $e^1$ and $e^2$ components; the PSF magnitude limit; sky \gls{background} and noise; astrometric offsets in \gls{RA} and \gls{DEC}; and, for the wavelength-dependent atmospheric \gls{DCR} effect, PSF distortion again split into $e^1$ and $e^2$ components.
 
 The names of the maps follow the pattern \texttt{deepCoadd\_<PROPERTY>\_consolidated\_map\_<STATISTIC>}—so \texttt{deepCoadd\_exposure\_time\_consolidated\_map\_sum}, for instance, gives the summed exposure time, in seconds, at each sky position.
 The maps themselves are stored in \texttt{HealSparse}\footnote{A sparse \gls{HEALPix} representation that efficiently encodes data values on the celestial sphere. \nolinkurl{https://healsparse.readthedocs.io}} format, and Survey Property maps are only accessible through the Data \gls{Butler} (\secref{sssec:data_butler}).

@@ -137,7 +137,7 @@ Each accepted row carries the measured position and the Sorcha ephemeris
 position, the measured PSF photometry and band, the predicted apparent
 $V$-band magnitude, phase angle and solar elongation, heliocentric and
 topocentric distances, sky-plane and radial rates, and Cartesian position and
-velocity components.  R.A. and decl. are in degrees in the ICRS frame;
+velocity components.  \gls{RA} and \gls{DEC} are in degrees in the ICRS frame;
 the observation epoch \texttt{DIA\_midpointMjdTai} is an MJD on the TAI time
 scale.  Distances are reported in au, velocities in
 $\mathrm{km\,s^{-1}}$, sky rates in $\mathrm{deg\,day^{-1}}$, and residuals
@@ -159,8 +159,8 @@ epoch and should not be interpreted as a Rubin-derived orbital solution.
 
 The matched-position residuals are strongly concentrated inside the adopted
 radius (Figure~\ref{fig:ss-astrometry}).  The median radial offset is
-$0\farcs071$, while the median coordinate offsets are $-9.2$~mas in R.A.
-and $-22.7$~mas in decl..  Only 30 of the 8.15 million associations have
+$0\farcs071$, while the median coordinate offsets are $-9.2$~mas in \gls{RA}
+and $-22.7$~mas in \gls{DEC}.  Only 30 of the 8.15 million associations have
 offsets at or above $0\farcs9999$.  The along-track and cross-track
 distributions are narrowly centered near zero, with medians of approximately
 10 and 11~mas, respectively.  As an external check, one representative epoch
@@ -194,7 +194,7 @@ discussed in detail in a subsequent paper.
     {figures/association_residuals.png}
 \caption{Astrometric properties of the associations.  The distribution of
 accepted angular separations (left) and measured-minus-predicted
-R.A./decl. offsets for a reproducible random subset of 50,000
+\gls{RA}/\gls{DEC} offsets for a reproducible random subset of 50,000
 associations (right).  The dashed circle marks the $1\arcsec$ association
 radius.  The raster panels are taken from the validation notebooks and will
 be regenerated from the final parquet tables for publication.}
