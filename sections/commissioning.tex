@@ -36,36 +36,62 @@ Residual optical aberrations also produce spatially coherent structure in \gls{P
 The system contribution to the delivered \gls{PSF} \gls{FWHM} and its impact on \gls{DP2} image quality are quantified in \secref{ssec:image_quality}.
 
 % Stray light: sources are predominantly telescope and dome (baffling, LWS)
-\input{sections/stray}
+\subsubsection{Stray Light}
+\label{ssec:stray}
+%
+The compact, three-mirror design of the \gls{Simonyi Survey Telescope} (\secref{ssec:simonyi}) is especially sensitive to stray and scattered light.\footnote{Light that does not follow the nominal optical path within the telescope and instrument, originating from scattering off optical and non-optical surfaces or from ghost paths in refractive components such as lenses and filters.}
+The most pronounced and extended artifacts appear in \gls{LSSTCam} images when the telescope's boresight is near bright objects such as the Moon, bright stars, planets, or unintended light sources on the sky such as light pollution or passing aircraft .
+Stray light contaminates all astronomical imaging to some level, but \gls{LSST}'s low-surface-brightness science is especially sensitive to it.
+
+During commisisoning a significant fraction of these artifacts were traced back to the Observatory dome, which lacked its \gls{LWS}, a movable screen that limits the dome slit opening to the telescope's clear aperture, blocking off-axis stray light and wind; many artifacts are expected to resolve once the \gls{LWS} is commissioned, whereas others will require additional baffling.
+Some artifacts detected were expected based on an initial stray light analysis in FRED\registered\footnote{A commercial 3D optomechanical ray-tracing software package developed by \href{https://photonengr.com/}{Photon Engineering} to simulate how light propagates through complex optical and mechanical systems.}\cite[][]{2009SPIE.7427E..08E}, which correctly predicted direct paths from the primary (M1) and tertiary (M3) mirrors that bypass the secondary mirror and hit the \gls{LSSTCam} optics and focal plane directly.
+Other artifacts were new and unexpected, requiring visual inspection, ray tracing simulation, and on-sky tests to understand their origins \citep[][]{2026arXiv2606.31945}.
+
+An initial census of stray light artifacts observed in \gls{LSSTCam} images between April 2025 and May 2026 is reproduced in \tabref{tab:rates} from \cite[][]{2026arXiv2606.31945}.
+About 70\% of  features come from identified, confirmed sources, and 80\% have been mitigated through additional baffling installed during commissioning.
+Occurrence rates are based on visual classification of features visible by eye; for some, the fractional area is a rough estimate due to variation across frames.
+
+\input{tables/dp2_stray}
+
+The most frequent and impactful feature, known as the \textit{scratched tape}, is responsible for $\sim$\,74\% of the stray-light artifacts during commissioning \citep[][]{2026arXiv2606.31939}.
+The \textit{scratched tape} originates from the M1 direct path that skips M2 and \gls{M3} reflections, and was visible in $\sim$\,7.4\% of image frames with an off-axis range of visibility between $\sim$\,19\fdeg8 and 22$^\circ$.
+An annular extension of the telescope's mid-level baffle ring, installed between February and April 2026, eliminated this feature from \gls{LSSTCam} images \citep[][]{2026arXiv2606.31939}.
+Other features, such as the \textit{L3 Horseshoe}, arise from edge diffraction at \gls{LSSTCam}'s tertiary lens (\gls{L3}) near the field-of-view edge ($\sim1\fdeg99$ and $2\fdeg23$).
+Ray tracing simulations also revealed scattered light from the \gls{M2} optical baffle, whose residual reflectance in the longer wavelength bands ($i$, $z$, $y$) can reach up to 30\%.
+
+Approximately 10\% of early image frames suffered from stray light contamination, dropping to $\sim$\,2.6\% following the mid-level baffle extension installation \citep[][]{2026arXiv2606.31939}.
+The most severe issues were structured artifacts on the focal plane, largely stemming from the incomplete status of the \gls{LWS}.
+Rubin is exploring new physical baffling and re-painting to address the remaining artifacts \citep[][]{2026arXiv2606.31898, 2026arXiv2606.31793}.
+
 
 % LSST Cam
 \subsection{LSSTCam}
 \label{ssec:lsstcam}
 %
 \gls{LSSTCam} \citep[][]{10.71929/rubin/2571927} is a 3.2-gigapixel mosaic camera with a \rubinfov instantaneous field of view and a pixel scale of \rawplatescale.
-Its focal plane comprises 25 modular rafts arranged in a 5$\xspace\times\xspace$5 grid: 21 science rafts, each containing nine $\sim$4k$\times$4k \gls{CCD} sensors, and 4 corner rafts each housing two wavefront sensors and two guider sensors, for a total of 205 sensors: 189 science, 8 wavefront, and 8 guider.
+Its focal plane comprises 25 modular rafts arranged in a 5$\xspace\times\xspace$5 grid: 21 science rafts, each containing nine $\sim$4k$\times$4k \gls{CCD} detectors, and 4 corner rafts each housing two wavefront sensors and two guider sensors, for a total of 205 sensors: 189 science, 8 wavefront, and 8 guider.
 
-\gls{LSSTCam} employs sensors from two vendors: \gls{E2V} sensors populate the central science rafts, and sensors from the \gls{ITL} populate the peripheral science rafts.
+\gls{LSSTCam} detectors uses sensors from two vendors.
+\gls{E2V} sensors populate the central science rafts whereas \gls{ITL} sensors populate the peripheral science rafts and the wavefront and guider sensors.
 Each sensor is subdivided into 16 amplifiers read out in parallel, with amplifier dimensions of 512$\times$2002 pixels for \gls{E2V} and 509$\times$2000 pixels for \gls{ITL}.
 \figref{fig:lsstcam_schematic} shows the \gls{LSSTCam} focal plane layout, viewed from above looking down through the camera lenses, including the placement and numbering scheme of sensors (``S'') and amplifiers (``C''); a full description is given in \citet[][]{2025JATIS..11a1209P} and \citet[][]{ctn-001}.
 \begin{figure*}[htb!]
 \plotone{LSSTCam_focal_plane}
-\caption{\gls{LSSTCam} focal plane layout, showing the placement and numbering scheme of sensors (``S'') and amplifiers (``C''). The view is from above, looking through the \gls{LSSTCam} lenses onto the focal plane. Each sensor contains 16 amplifiers. Each raft is composed of a 3$\xspace\times\xspace$3 array of sensors. The sensor number is indicated in parentheses. Science sensors (detectors) are outlined in orange (\gls{ITL}) and blue (\gls{E2V}); corner rafts contain guider sensors (pink) and wavefront sensors (green). Dead amplifier segments are filled in black, high-noise segments are shown with gray hatching, and green dots mark the corner of each sensor nearest the center of its tree-ring pattern \footnote{Tree rings are faint concentric patterns caused by radial variations in dopant concentration in the silicon ingot from which the sensors are cut. The resulting resistivity variations produce transverse electric fields in the sensor that displace photo-generated charge, leaving ring-shaped artifacts in flat fields and small systematic errors in source positions and fluxes \citep[][]{2017JInst..12C5015P, CTN-010}. Because each sensor is cut away from the center of its wafer, the ring center usually lies outside the sensor, beyond one of its corners.}.}
+\caption{\gls{LSSTCam} focal plane layout, showing the placement and numbering scheme of sensors (``S'') and amplifiers (``C''). The view is from above, looking through the \gls{LSSTCam} lenses onto the focal plane. Each sensor contains 16 amplifiers. Each central science raft is composed of a 3$\xspace\times\xspace$3 array of sensors. The four corner rafts each contain two guider amplifiers and one wavefront amplifier. The sensor number is indicated in parentheses. Science sensors (detectors) are outlined in orange (\gls{ITL}) and blue (\gls{E2V}); corner rafts contain guider sensors (pink) and wavefront sensors (green). Dead amplifier segments are filled in black, high-noise segments are shown with gray hatching, and green dots mark the corner of each sensor nearest the center of its tree-ring pattern \footnote{Tree rings are faint concentric patterns caused by radial variations in dopant concentration in the silicon ingot from which the sensors are cut. The resulting resistivity variations produce transverse electric fields in the sensor that displace photo-generated charge, leaving ring-shaped artifacts in flat fields and small systematic errors in source positions and fluxes \citep[][]{2017JInst..12C5015P, CTN-010}. Because each sensor is cut away from the center of its wafer, the ring center usually lies outside the sensor, beyond one of its corners.}.}
 \label{fig:lsstcam_schematic}
 \end{figure*}
-
 
 During the commissioning campaign, only 188 of the 189 science sensors were operational; sensor R30/S12 is currently non-operational and is excluded from all \gls{DP2} data products.
 The eight heavily vignetted corner science sensors (detectors), R01/S00 (0), R03/S02 (20), R10/S00 (27), R14/S02 (65), R30/S20 (123), R34/S22 (161), R41/S20 (168), and R43/S22 (188), are also excluded from all \gls{DP2} processing, even though they were functional.
 Science sensors (detectors) R03/S20 (24), R30/S10 (120), R30/S11 (121), and R42/S00 (172) are additionally excluded from data acquired before 2025-07-03 as the \gls{calibration} data required to process them were not yet available.
 Any additional exclusions that were applied during the processing stage are described in \secref{sec:drp}.
 
-\gls{LSSTCam} was validated through in-dome \gls{calibration} campaigns that generated the \gls{calibration} products used for \gls{DP2} and established in-situ sensor performance baselines \citep[][]{SITCOMTN-170}.
+\gls{LSSTCam} was validated through in-dome \gls{calibration} campaigns that generated the \gls{calibration} products used for \gls{DP2} and established in situ sensor performance baselines \citep[][]{SITCOMTN-170}.
 These campaigns acquired biases and darks, single-LED flats from the flat field projector, and \glspl{PTC}; exercised both \gls{calibration} light sources (a white-light LED and a tunable laser, each with a fiber spectrograph and photodiode-electrometer metrology chain); and used the \gls{CBP} for filter scans and crosstalk spot data \citep[][]{SITCOMTN-170}.
 
 Read noise is within specification on all channels, with \gls{ITL} sensors having slightly higher median read noise than \gls{E2V} sensors and top--bottom amplifier offsets visible on a subset of \gls{ITL} sensors \citep[][]{SITCOMTN-170}.
 Gains are consistent with design, and amplifier dynamic ranges, set by the \gls{PTC} turn-off, are typically $\sim$$10^5$\,DN, with a subset lower; pixels above the turn-off are treated as saturated in processing \citep[][]{SITCOMTN-170}.
-First-order crosstalk terms are largely removed in \gls{DP2} processing, while higher-order terms remained to be tuned \citep[][]{SITCOMTN-170}.
+First-order cross talk terms are largely removed in \gls{DP2} processing, while higher-order terms remained to be tuned \citep[][]{SITCOMTN-170}.
 
 The median amplifier loses $\sim$0.45\% of its area to defects, and the mean across amplifiers is $\sim$0.7\%; defect counts are elevated at detector edges where the effective quantum efficiency is lower, particularly in the Cy0 and Cy7 amplifiers \citep[][]{SITCOMTN-170}.
 No new static defect classes were identified on \gls{E2V} sensors.
@@ -102,12 +128,12 @@ The individual per-detector \gls{QE} curves are of not part of DP2 but are avail
 However these \gls{QE} curves  are preliminary should be treated with caution.
 Ongoing studies are aimed at improving the QE modeling.
 The standard \gls{passband} distributed with \gls{DP2} is therefore the focal-plane average, consistent with how the survey is calibrated and appropriate for use with the deep coadds.
-The full-system throughput of the six \gls{LSSTCam} filters is shown in \figref{fig:lsstcam_standard_bandpasses} and the corresponding transmission curves are provided as a \gls{DP2} data product (\secref{sssec:std_passbands}).
+The full-system throughput of the six \gls{LSSTCam} filters is shown in \figref{fig:lsstcam_standard_bandpasses} and the corresponding transmission curves are provided as a  \gls{DP2} data product (\secref{sssec:std_passbands}).
 \begin{figure}[htb!]
 \includegraphics[width=\columnwidth]{dp2_lsstcam_std_bandpasses}
 \caption{\gls{LSSTCam} standard bandpasses, illustrating full-system throughput.
 The bandpasses include a standard atmosphere at an \gls{airmass} of 1.2, telescope optics, camera surfaces, and mean \gls{ITL} and \gls{E2V} detector quantum efficiency.
-The corresponding transmission curves are provided as a \gls{DP2} data product.}
+The corresponding transmission curves are provided as a  \gls{DP2} data product.}
 \label{fig:lsstcam_standard_bandpasses}
 \end{figure}
 
@@ -137,8 +163,8 @@ The full suite of \gls{calibration} and throughput data products included in \gl
 The Rubin \gls{DMS} is responsible for the acquisition, transfer, archiving, processing, and distribution of all data produced by the observatory.
 It operates as an automated end-to-end system with minimal human intervention, ingesting raw pixels from the \gls{LSSTCam} focal plane within seconds of shutter close and delivering science-ready data products to a global community of researchers within 120\,s of shutter close.
 
-The data products in \gls{DP2} are the result of \gls{DRP} (\secref{sec:drp}), which reprocesses the full accumulated image archive to produce the deep, well-calibrated data products that form the basis of each Data Release, and are delivered to the community via the \gls{RSP} (\secref{sec:data_services}).
-During the \gls{LSSTCam} commissioning campaign, the \gls{DMS} was operated at full scale for the first time, transferring, archiving, and processing all \gls{LSSTCam} images, and validating the end-to-end data flow from summit to \gls{RSP}.
+The data products in \gls{DP2} are the result of \gls{DRP} (\secref{sec:drp}), which reprocesses the full accumulated image archive to produce the deep, well-calibrated data products that form the basis of each Data Release and are delivered to the community via the \gls{RSP} (\secref{sec:data_services}).
+During the \gls{LSSTCam} commissioning campaign, the \gls{DMS} was operated at full scale for the first time, transferring, archiving, and processing all \gls{LSSTCam} images and validating the end-to-end data flow from summit to \gls{RSP}.
 
 % Includes rapid analysis and quick look
 \subsubsection{Data Acquisition, Transfer and Archive}

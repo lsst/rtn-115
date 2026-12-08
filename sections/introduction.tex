@@ -8,20 +8,20 @@ Its 10-yr survey will image the entire visible southern sky every 3--4 nights, r
 At the heart of the facility is the 3.2-gigapixel \gls{LSSTCam}, mounted on the \primarymirrordiameter (\effectiveaperture effective aperture) Simonyi Survey Telescope \citep[][]{2024SPIE13094E..09S}.
 Together they deliver an instantaneous field of view of \rubinfov in six broadband filters, $ugrizy$ (320--1050\,nm), with \gls{seeing}-limited image quality.
 The system's \'{e}tendue of \rubinetendue exceeds that of any previous optical facility by over an order of magnitude, enabling the rapid, deep, all-sky cadence that underpins the LSST's four core science themes: the nature of dark energy and dark matter; a census of the solar system; the transient and variable optical sky; and the structure of the Milky Way \citep[][]{2019ApJ...873..111I}.
-An automated \gls{Data Management System} processes tens of terabytes of images per night to produce science-ready data products within minutes of each observation for a global community of scientists.
+An automated \gls{Data Management System} processes tens of terabytes of images per night to produce science-ready data products within minutes to a few days  of each observation for a global community of scientists.
 
-This paper presents Rubin's third Data Preview, \gls{DP2} \citep[][]{2026AJ....171..360V}, and the first to be based entirely on \gls{LSSTCam} data.
+This paper presents Rubin's Data Preview, \gls{DP2} \citep[][]{2026AJ....171..360V}, our first to be based entirely on \gls{LSSTCam} data.
 It marks the conclusion of the Rubin commissioning program and the transition to full survey operations.
 \gls{DP2} is a reprocessing of all science-grade exposures acquired with the \gls{LSSTCam} during on-sky commissioning and the initial phase of early operations, prior to the formal start of the \gls{LSST} on \lsststartdate.
 As such, it represents a natural boundary and provides a comprehensive dataset that captures the on-sky performance of the as-built system at the end of the Rubin construction project.
 
-Two earlier Data Previews preceded \gls{DP2} as part of the Rubin Early Science Program \citep[][]{RTN-011}, established to provide the community with early access to data products and services needed to produce high-impact science during the period spanning commissioning through the first \gls{LSST} Data Release.
+Two Data Previews preceded \gls{DP2} as part of the Rubin Early Science Program \citep[][]{RTN-011}, established to provide the community with early access to data products and services needed to produce high-impact science during the period spanning commissioning through the first \gls{LSST} Data Release.
 \gls{DP0} \citep[][]{2021ApJS..253...31L} was based on simulated \gls{LSST}-like data and served primarily to stand up early versions of the \gls{RSP} and prepare the community for data access at scale.
-\gls{DP1} \citep[][]{2026AJ....171..360V} delivered the first data products \citep[][]{10.71929/rubin/2570308} derived from on-sky observations using science-grade exposures acquired with \gls{LSSTComCam} \citep[][]{2022SPIE12184E..0JS,2020SPIE11447E..0LS,2018SPIE10700E..3DH, 10.71929/rubin/2561361}; a 144-megapixel, single-raft instrument used during early commissioning prior to the installation of \gls{LSSTCam} on the Simonyi Survey Telescope.
+\gls{DP1} \citep[][]{2026AJ....171..360V} delivered the first data products \citep[][]{10.71929/rubin/2570308} derived from on-sky observations using science-grade exposures acquired with \gls{LSSTComCam} \citep[][]{2022SPIE12184E..0JS,2020SPIE11447E..0LS,2018SPIE10700E..3DH, 10.71929/rubin/2561361}, a 144-megapixel, single-raft instrument used during early commissioning prior to the installation of \gls{LSSTCam} on the Simonyi Survey Telescope.
 \gls{DP2} supersedes both in scope, fidelity, and scientific depth
 The structure and scope of this paper follow closely those of the \gls{DP1} paper \citep[][]{rtn-115}; some descriptive material concerning the observatory, data products, and processing framework is carried over in adapted form from that work.
 
-\gls{DP2} contains \nexposures science-grade exposures acquired primarily over \svcampaignnnights nights between \svcampaignstartdate and \svcampaignenddate, covering a total sky area of \dptwoarea across \nfields fields.
+\gls{DP2} contains \nexposures science-grade exposures acquired over \dptwonuniquenights nights between \dptwostartdate and \dptwoenddate, covering a total sky area of \dptwoarea across \nfields fields.
 The data products include raw and calibrated single-\gls{epoch} images, coadded images, difference images, source detection catalogs, and a range of derived data products.
 The release totals approximately \edptwosize and contains $\sim$\nobjects distinct astronomical objects.
 Full release documentation is available at \url{https://dp2.lsst.io}.
@@ -35,7 +35,6 @@ Stray- and scattered-light artifacts were visible in $\sim$\,10\% of early frame
 Scattered light and crowded fields also leave sky-\gls{background} levels poorly constrained in places, degrading difference imaging (\secref{sec:performance}).
 The median delivered image quality over all visit images in all bands was \medianimagequalityallbands\ \gls{FWHM} (\secref{ssec:image_quality}).
 These effects, their diagnosis, and the mitigations applied are described in \secref{sec:commissioning} and \secref{sec:performance}.
-
 
 Unlike the systematic, rolling revisit pattern that will characterize the \gls{LSST}, \gls{DP2}'s observing cadence is opportunistic: fields and filters were prioritized to serve \gls{AOS} and \gls{Science Pipelines} commissioning rather than to build a representative time series.
 The SV wide-area survey footprint was also reduced twice during the campaign, from $\sim$\,3,000 to $\sim$\,750\,deg$^2$ and then to $\sim$\,300\,deg$^2$, in response to engineering priorities, filter availability, and the depth needed for difference-imaging tests (\secref{ssec:sv_surveys}).
@@ -55,7 +54,8 @@ After the proprietary period, \gls{DP2} will be made public, though access throu
 Alternative public access mechanisms have not yet been finalized.
 
 The structure of this paper is as follows.
-Section~\ref{sec:commissioning} describes the observatory system and its status during commissioning, and Section~\ref{sec:science_program} describes  the fields included in \gls{DP2}, and the observing strategy employed.
+Section~\ref{sec:commissioning} describes the observatory system and its status during commissioning.
+Section~\ref{sec:science_program} describes  the fields included in \gls{DP2} and the observing strategy employed.
 Section~\ref{sec:data_products} summarizes the data products in the release.
 The processing pipelines are described in Section~\ref{sec:drp}, followed by data validation and performance characterization in Section~\ref{sec:performance}.
 Section~\ref{sec:data_services} describes the \gls{RSP}.
