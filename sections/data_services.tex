@@ -75,7 +75,7 @@ The following \gls{IVOA} services are available at the time of the \gls{DP2} rel
 The main \gls{TAP} service for \gls{DP2} runs on the Rubin-developed \gls{Qserv} database (\S~\ref{ssec:databases}), which hosts the core science catalogs described in \secref{ssec:catalogs}, as well as the \gls{Visit} and \gls{Visit} Detector catalogs.
 It also provides image metadata in the IVOA \texttt{ObsCore} format via the standard \texttt{ivoa.ObsCore} table, making it an ``ObsTAP'' service \citep[][]{2017ivoa.spec.0509L}.
 The TAP service is based on the \gls{CADC}'s open-source Java TAP implementation\footnote{https://github.com/opencadc/tap}, modified for the exact query language accepted by \gls{Qserv}.
-Since \gls{DP1}, ADQL support has been expanded to include the spatial \texttt{INTERSECTS()} operation, and temporary-table uploads now provide multi-object query capabilities across both \gls{Qserv}- and Postgres-backed catalogs.
+Since \gls{DP1}, ADQL support has been expanded to include the spatial \texttt{INTERSECTS()} operation and temporary-table uploads now provide multi-object query capabilities across both \gls{Qserv}- and Postgres-backed catalogs.
 It currently supports a large subset of ADQL, with limitations documented in the \gls{Data Release} materials (see \secref{sec:community_science}) and exposed via the TAP capabilities endpoint where possible.
 
 The TAP service provides \gls{metadata} annotations consistent with the standard, including table and column descriptions, indications of foreign-key relationships between tables, and column \gls{metadata} such as units and \gls{IVOA} unified content descriptors (UCDs).
@@ -99,14 +99,11 @@ As with \gls{DP1}, the Cutout Service for \gls{DP2} remains a single-cutout serv
 It supports fast interactive progressive image exploration at a range of resolutions.
 
 \vspace{0.1cm}
-\item \textbf{\gls{WebDav}}: A \gls{WebDav} service is provided to enable users to remotely manage, edit, and organize files and directories on the \gls{RSP} as if they were local files on their own computer.
+\item \textbf{\gls{WebDav}}: a \gls{WebDav} service is provided to enable users to remotely manage, edit, and organize files and directories on the \gls{RSP} as if they were local files on their own computer.
 This is especially useful when working outside the \gls{RSP}, for example on a personal laptop.
 \end{itemize}
 
 Beyond these \gls{IVOA} services, \gls{DP2} introduces expanded user query-history and query-status capabilities, initial context-aware, in-application documentation (e.g., contextual help linked directly from Portal table columns).
-
-Looking ahead to \gls{DR1}, planned RSP functionality includes bulk cutout services (both for individual targets across a range of epochs and for lists of multiple targets), a \gls{PSF} retrieval service, an on-demand forced-photometry service, data product recreation services, parallel and batch computing, support for persistent user-created databases and their federation with project-provided databases, support for collaborative work, and full \gls{LSSTCam} focal-plane visualizations.
-Access to GPUs and the ability to bring additional user-funded compute resources to the \gls{RSP} are under consideration for the post-\gls{DR1} period.
 
 \subsubsection{Data Butler}
 \label{sssec:data_butler}
@@ -164,7 +161,7 @@ The environment comes preinstalled with the Pipelines and a broad set of widely 
 \label{ssec:databases}
 %
 The user-facing Aspects of the \gls{RSP} are supported by several backend databases that store catalog data products, image \gls{metadata}, and other derived datasets.
-The \gls{schema} for \gls{DP2} and other Rubin databases are available online at \url{https://sdm-schemas.lsst.io/dp2.html}.
+The \glspl{schema} for \gls{DP2} and other Rubin databases are available online at \url{https://sdm-schemas.lsst.io/dp2.html}.
 
 \subsubsection{Qserv}
 \label{sssec:qserv}
@@ -187,6 +184,6 @@ While \gls{DP1} was small enough that Qserv's full capabilities were not strictl
 The LSST Operations Simulator (OpSim) is used to simulate and evaluate candidate survey strategies by scheduling synthetic observations under realistic site and hardware models.
 \gls{DP2} provides an opsim-format SQLite database of visit-level observational metadata for the visits included in \gls{DP2}, available for download,\footnote{\url{https://s3df.slac.stanford.edu/data/rubin/sim-data/prelsst/dp2_visits.db}} with additional documentation available online.\footnote{\url{https://survey-strategy.lsst.io/progress/prelsst/prelsst_dp2.html\#visit-database}}
 Like the Visit catalog described in \secref{sssec:visitcatalog}, this database contains visit-level entries, but it has no equivalent of the Visit Detector catalog described in \secref{sssec:visitdetector} and so provides no per-detector information.
-Its quantities (e.g., PSF FWHM, 5$\sigma$ point-source depth) are drawn from the real-time Rapid Analysis QuickLook processing, \citep[][]{SITCOMTN-100} performed on the summit rather than from \gls{DRP} processing.
+Its quantities (e.g., PSF FWHM, 5$\sigma$ point-source depth) are drawn from the real-time Rapid Analysis QuickLook processing \citep[][]{SITCOMTN-100} performed on the summit rather than from \gls{DRP} processing.
 Values may therefore differ somewhat from the corresponding \gls{DRP}-derived quantities in the Butler \texttt{visit\_table}.
 The database also includes some quantities not otherwise available from \gls{DRP} outputs, such as \gls{AOS} Zernike coefficients, as well as predicted quantities useful for comparison against simulated survey performance.
