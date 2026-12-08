@@ -85,7 +85,7 @@ Regardless, for the majority of tracts, the time spanned between the first and l
 \begin{figure*}[htb]
   \centering
   \includegraphics[width=\linewidth]{figures/sample_blend}
-  \caption{Example multi-object blend. The top row shows the observed multiband image (panel a) followed by the \gls{scarlet lite} models of the four brightest sources (panels b through e). The bottom row shows the residual image when the \gls{scarlet lite} models are subtracted from the observation (panel f) followed by the flux-conserved models (panels g through j), created by using the \gls{scarlet lite} models as templates to re-distribute flux from the observation so that the total flux is conserved. The flux-conserved models, injected in a noise-replaced image, are what the science pipelines use for measurement.}
+  \caption{Example multi-object blend. The top row shows the observed multiband image (panel a) followed by the \gls{ScarletLite} models of the four brightest sources (panels b through e). The bottom row shows the residual image when the \gls{ScarletLite} models are subtracted from the observation (panel f) followed by the flux-conserved models (panels g through j), created by using the \gls{ScarletLite} models as templates to re-distribute flux from the observation so that the total flux is conserved. The flux-conserved models, injected in a noise-replaced image, are what the science pipelines use for measurement.}
   \label{fig:sample_blend}
 \end{figure*}
 
@@ -134,7 +134,7 @@ The underlying cause is again believed to be related to \gls{background} subtrac
 As mentioned in \secref{sec:drp-multivisit-detection}, a new feature of \gls{DP2} processing is the introduction of a partial deconvolution step prior to deblending.
 Including this step significantly decreases the number of identified blends.
 As a result, in extragalactic fields such as \gls{COSMOS}, just over half of the objects are not blended in the partially deconvolved image, allowing the deblender to quickly and efficiently recover the flux for objects isolated in observed image and partially deconvolved image.
-Most of the remaining blends are small, with only a handful of objects, which \texttt{\gls{scarlet lite}} deblends fairly easily (see \figref{fig:sample_blend}).
+Most of the remaining blends are small, with only a handful of objects, which \texttt{\gls{ScarletLite}} deblends fairly easily (see \figref{fig:sample_blend}).
 Approximately 10\% of objects come from blends with more than 5 children.
 
 The biggest failure modes are resolved grand-design spirals, which are shredded into multiple poorly modeled objects, and undetected objects in the wings of brighter objects.
