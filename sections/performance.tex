@@ -177,7 +177,7 @@ The pipeline is currently undergoing testing, with integration into the LSST \gl
 Comparison with an external photometric catalog is a key test of photometric quality, particularly of the absolute \gls{flux} scale.
 Such a comparison is, however, far from straightforward, not least because any external catalog will also have its own \gls{calibration} systematics.
 Further, outside the deep fields, any comparison would be restricted to relatively bright stars and would therefore not be representative of the full \gls{DP2} depth.
-A proper treatment of these limitations is beyond the scope of this paper, and is left to a dedicated future paper on photometric performance.
+A proper treatment of these limitations is beyond the scope of this paper and is left to a dedicated future paper on photometric performance.
 Instead, we assess the internal consistency of the \gls{DP2} photometry using the repeatability of per-visit measurements and the stellar loci measured on the Deep Coadds.
 Both are differential measures (i.e., between visits or between bands), so they test the relative photometric \gls{calibration} but are insensitive to any error in the absolute flux scale.
 
@@ -253,7 +253,7 @@ The cause of the significantly nonzero sizes of stars is not entirely understood
 \figref{fig:dp2_sersic_size_ratios} shows the ratio of S\'ersic sizes measured in DP2 with two space-based catalogs - Euclid Q1 in ECDFS and COSMOS2025 \citep[][]{2025A&A...704A.339S} in COSMOS.
 In both cases, the median size ratio remains fairly consistent to about 24th magnitude, and the scatter is remarkably small for Euclid \gls{Q1} especially.
 There is a shallow slope in the median such that bright galaxies tend to have smaller size ratios.
-This is likely due to a combination of reasons, most notably the known \gls{background} oversubtraction which is less likely to be an issue in space-based data.
+This is likely due to a combination of reasons, most notably the known \gls{background} oversubtraction, which is less likely to be an issue in space-based data.
 Faint galaxies have substantially overestimated sizes; by $i=25$ median effective radii (from COSMOS2025) drop to about $0\farcs22$, which is barely larger than the \gls{LSSTCam} pixel size.
 
 In contrast with Euclid \gls{Q1}, where the median size ratio crosses unity around 23rd magnitude, DP2 S\'ersic sizes are systematically larger than those measured from COSMOS2025.
@@ -325,7 +325,7 @@ A fraction of these sources are ``template'' injections, meaning they are inject
 %
 There is also a fraction of ``variable source'' injections, meaning they are injected into both the template and visit images, but with different random brightnesses, so that they can appear with both negative and positive fluxes in the difference image.
 %
-Overall, we inject approximately 300,000 synthetic sources into 1990 \gls{DP2} visits, and calculate recovery statistics.
+Overall, we inject approximately 300,000 synthetic sources into 1990 \gls{DP2} visits and calculate recovery statistics.
 %
 After injection we run a \gls{forced photometry} stage on the locations of our synthetic sources, in order to obtain an empirical estimate of the \gls{SNR} of each injected source, and also to clean the sample of synthetic sources of those that had flags like \texttt{BAD}, \texttt{SATURATED}, or \texttt{SPIKE} set in the pixels of the injected source.
 This is the ``nominal'' sample of injected synthetic sources.
