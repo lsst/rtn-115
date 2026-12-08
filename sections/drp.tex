@@ -267,7 +267,7 @@ As for \gls{DP1}, photometric redshifts are not computed or included in the obje
 The \gls{ShearObject} catalog (\secref{sssec:objectshear}) using the multiband metadetection algorithm \citep[][]{2020ApJ...902..138S} is new to DP2.
 It creates a separate catalog of detections that do not correspond to entries in the \gls{Object} catalog.
 Each $150 \times 150$ cell in $griz$ bands is extracted with a 50 pixel border to make $250 \times 250$ pixel images, that are then passed to metadetect.
-Internally, metadetect makes counterfactual images by deconvolving by the original \gls{PSF}, shearing the image and reconvolving to a new \gls{PSF} using the \texttt{fitgauss} reconvolution \gls{algorithm}.
+Internally, metadetect makes an image for each shear step by deconvolving by the original \gls{PSF}, shearing the image and reconvolving to a new \gls{PSF} using the \texttt{fitgauss} reconvolution \gls{algorithm}.
 Metadetect coadds $riz$ bands to form a coadd for detection, and measures shear using the \texttt{gauss} \gls{algorithm} by fitting a \gls{2D} elliptical Gaussian to $r$, $i$, $z$ coadds.
 Additionally, for these detections, it also reports force-photometered fluxes in $g$, $r$, $i$ and $z$ bands for these detections measured using the \texttt{pgauss} \gls{algorithm}.
 There is no deblending performed prior to these measurements.

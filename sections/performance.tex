@@ -70,6 +70,7 @@ The top panel shows that \gls{DP2} is reaching the design goal of repeatability 
 Furthermore, we are achieving almost the same repeatability at $200$~arcmin separations, for which $10$~mas is actually the stretch goal.
 
 \subsection{Isolated Star Stellar Motions}
+\label{ssec:stellarmotionsperformance}
 Due to the short time span of the DP2 observations, the precision of the proper motion and parallax measurements is highly driven by the external reference catalog, \gls{Gaia} DR3, which is included in the stellar motions calculation where possible.
 The majority of isolated stars with magnitudes below about $21$ are in the \gls{Gaia} catalog: for these objects, the proper motion uncertainty is on the scale of a few mas.
 For fainter objects for which \gls{Gaia} is not available, on the other hand, even well-sampled objects have proper motion uncertainties on the order of $10-20$~mas, going higher as signal to noise, sampling frequency, and the time span sampled go down.
@@ -268,7 +269,7 @@ There is no evidence yet of any similar multiplicative offset in the COSMOS2025 
 
 \subsection{Shear Object catalog}
 As described in \secref{sssec:objectshear} and \secref{sec:drp-multivisit-shearobject}, the \gls{ShearObject} catalog is produced by running the metadetection \gls{algorithm} on the coadded images.
-It contains the lensing shear measured as ellipticity on the no-shear counterfactual, plus four subcatalogs from the counterfactuals in which a linear shear has been artificially applied; the latter are used to compute the shear response and selection biases.
+It contains the lensing shear measured as ellipticity on the no-shear image, plus four subcatalogs from the images in which a linear shear has been artificially applied; the latter are used to compute the shear response and selection biases.
 A full validation of the Shear \gls{Object} catalog is beyond the scope of this paper and will be the focus of follow-up studies.
 Nevertheless, a basic check is possible by exploiting the expectation that over large areas such as those covered by \gls{DP2}, the mean shear of the no-shear image should be zero.
 We therefore measure the mean \texttt{gauss\_g1} and \texttt{gauss\_g2} (\secref{sssec:objectshear}) of all detections in the no-shear subcatalog across the full \gls{DP2} area, after excluding any with a flag set or with \texttt{is\_primary=False}.
