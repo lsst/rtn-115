@@ -333,7 +333,7 @@ This is the ``nominal'' sample of injected synthetic sources.
 %
 We perform a double mutual match of the injected synthetic sources to the detected \gls{DIA} Sources, and determine which injected sources were successfully recovered, using a $0\farcs5$ matching radius.
 
-Our initial completeness analysis showed that many high-\gls{SNR} synthetic sources were not recovered.
+Our initial completeness analysis showed good performance overall, but still many high-SNR synthetic sources were not recovered.
 We examined numerous individual unrecovered \gls{DIA} Sources to determine common underlying causes, and found two prominent ones.
 First, in situations where a synthetic source was injected into a template image relatively close to where an unrelated synthetic source was injected into a visit image, the resulting difference image creates a blended \gls{footprint} that can appear as one extended source or like a lopsided dipole.
 One of the two injected synthetic sources is not recovered in this scenario, likely because deblending is not yet implemented in difference imaging (see \secref{sssec:DIASource}).
@@ -342,20 +342,29 @@ This is intentional because many sources close to such masked regions are bogus 
 To identify affected sources, we define a seven-arcsecond wide region around all injected synthetic \gls{DIA} Sources, and note whether any of the pixels in the region had any pixel flags set.
 If any of the pixels in this buffer region have one or more of \texttt{INTERPOLATED}, \texttt{SATURATED}, \texttt{BAD}, \texttt{SATURATED\_TEMPLATE}, or \texttt{SPIKE} set, we exclude the injected synthetic source from the recovery analysis.
 
+\begin{figure*}
+  \centering
+  \plotone{dp2_dia_fakes_completeness}
+  \caption{Completeness of recovered synthetic sources as a function of injected \gls{SNR} for the different types of sources: template only, visit only and variable star (injection on both images with different fluxes). We include the distribution of SNR for the whole sample of injected synthetic sources, and the completeness curves for the nominal sample and for a mask-filtered sample from which sources affected by blending overlaps or pixel flag adjacency have been removed. We obtain the $SNR_{1/2}$ value for each completeness curve, which is the injected \gls{SNR} at which 50\% of the synthetic sources are recovered, and the $C_{asymptotic}$ value, which is the asymptotic completeness at high injected \gls{SNR}.}
+  \label{fig:dp2_dia_fakes_completeness}
+\end{figure*}
+
+In Fig. \ref{fig:dp2_dia_fakes_completeness}, we show the fraction of recovered synthetic sources as a function of injected \gls{SNR}, for each filter and for each type of injection (visit, template, and variable).
+%
 To characterize the completeness, we fit a logistic function to the fraction of recovered synthetic sources as a function of injected \gls{SNR}.
 %
-We do this separately for each filter and for each type of injection (visit, template, and variable), both for the nominal sample and for a mask-filtered sample from which sources affected by blending overlaps or pixel flag adjacency have been removed.
+We do this jointly for all filters, and separately for each type of injection (visit, template, and variable), both for the nominal sample and for a mask-filtered sample from which sources affected by blending overlaps or pixel flag adjacency have been removed.
 %
-For the nominal sample, the fitted asymptotic completeness ranges from 93\% to 97\% across filters and injection types, with variable-source injections the least complete in every filter.
+For the nominal sample, the completeness ranges from 94\% to 96\% across filters and injection types, with variable-source injections the least complete in every filter.
 %
-Removing the two known causes of failed recovery raises the asymptotic completeness to 96--99\%.
+Removing the two known causes of failed recovery raises the completeness to 97--99\%.
 %
 In all cases, 50\% completeness is reached at an injected \gls{SNR} of 4.8--5.0, consistent with the $5\sigma$ detection threshold applied to the difference images (\secref{sec:drp-variabletransient-dia}).
 
 We assess the photometric accuracy of the recovered synthetic sources by comparing the measured fluxes to the injected fluxes.
 \figref{fig:dp2_dia_fakes_photometry} shows the magnitude differences recovered for all sources in the mask-filtered sample, as a function of injected magnitude true values.
 %
-We also report the pull distribution, which is the difference between the measured and injected fluxes divided by the measured \gls{flux} uncertainty, and provide its mean and standard deviation as a function of injected magnitude as well.
+We also report the pull distribution, which is the difference between the measured and injected fluxes divided by the measured flux uncertainty, and provide its mean and standard deviation as a function of injected magnitude.
 %
 \begin{figure}[htbp]
 \plotone{dp2_dia_fakes_photometry}
@@ -364,11 +373,21 @@ We also report the pull distribution, which is the difference between the measur
 Overlaid there are the obtained completeness curves for each filter, as a function of injected magnitude.
 %
 The center panel shows the difference between the measured and injected magnitudes as a function of injected magnitude.
-The bottom panels show the pull distribution, which is the difference between the measured and injected fluxes divided by the measured \gls{flux} uncertainty, as a function of injected magnitude.
+%
+The bottom panels show the flux pull distribution, which is the difference between the measured and injected fluxes divided by the measured flux uncertainty, as a function of injected magnitude.
+%
 The mean and standard deviation of the pull distribution are shown as solid and dashed lines, respectively.
+%
+In the right vertical panels we show the distribution of the magnitude differences and the pull distribution for all sources brighter than the 90\% completeness magnitude value, which is indicated by the vertical dashed line in the top panel. The excluded sample of sources is in the shaded region. The distributions show the sigma clipped mean and standard deviation of the distributions for hosted and host-less sources.
 }
 \label{fig:dp2_dia_fakes_photometry}
 \end{figure}
+%
+Our results show that the photometry of recovered synthetic sources is biased by a 1\% value overall. This is a global offset of $0.011$ mag, for all the filters in this analysis. This may be related to the PSF injection model, which might be imprecise in the core or the wings. We note that forced PSF photometry on the injected sources, at their injected positions, to be biased by a similar amount.
+%
+
+Finally, we find that the astrometric accuracy of the recovered synthetic sources is excellent, with a median offset of $1.6\times10^{-4}$~arcsec and a standard deviation of $0.03$~arcsec for sources with magnitudes $< 23.5$, which is consistent with the astrometric accuracy of the Rubin Observatory data overall.
+
 
 \subsection{Solar System}\label{sec:drp-variabletransient-solar-association}
 There are 299,343 solar system Objects (i.e., objects measured at least once by Rubin) in \gls{DP2}, representing almost 20\% of the known solar system.
