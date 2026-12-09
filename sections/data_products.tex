@@ -2,8 +2,8 @@
 \label{sec:data_products}
 In this section we describe the data products that are included in DP2.
 Data rights holders can access all of these data products via one or more of the data services outlined in \secref{sec:data_services}.
-For programmatic reasons, the precise names of the data product can differ slightly depending on which data service is being used to retrieve them.
-For this reason, we use descriptive names throughout this section and provide their equivalent names used in the data services in \tabref{tab:dp2_datasetnames}.
+Data product names can differ slightly between data services.
+We therefore use descriptive names throughout this section and give the corresponding names used in each data service in \tabref{tab:dp2_datasetnames}.
 We note that some data products are not available in all data services; such cases are indicated in \tabref{tab:dp2_datasetnames}.
 
 \input{tables/datasetnames}
@@ -63,7 +63,7 @@ It is, however, straightforward to convert back to ``legacy'' \gls{DP1}-style da
 Raw Images are produced by the camera following an exposure.
 They are the initial input science images to the pipelines and have not undergone any processing.
 Each active detector in \gls{LSSTCam} (\secref{ssec:lsstcam}) produces one \gls{Raw Image} per exposure.
-Each exposure therefore results in up to \nactivedetectors Raw Images (where the 1 non-functional detector and 8 heavily vignetted detectors are excluded), although some exposures taken during the observing campaign resulted in fewer than \nactivedetectors Raw Images due to the problematic detectors described in \secref{sec:commissioning} and occasional readout failures.
+Each exposure therefore results in up to \nactivedetectors Raw Images (where the one non-functional detector and eight heavily vignetted detectors are excluded), although some exposures taken during the observing campaign resulted in fewer than \nactivedetectors Raw Images due to the problematic detectors described in \secref{sec:commissioning} and occasional readout failures.
 %The \nexposures exposures taken during {\bf \color{red} XXX} resulted in a total of \nraws raw images, all of which are included in DP2.
 % A breakdown of the number of raw images per field and per band is given in table \tabref{tab:rawbreakdown}.
 
@@ -87,7 +87,7 @@ As such, there are up to \nactivedetectors \glspl{Visit Image} for each of the e
 During \gls{ISR}, the science processing \gls{pipeline} removes the overscan regions from the input raw images.
 The \glspl{Visit Image} therefore only contain the pixels that were exposed during the observation: \nitlpixx $\times$ \nitlpixy pixels in the case of the \gls{ITL} detectors, and \netvpixx $\times$ \netvpixy pixels in the case of the \gls{E2V} detectors.
 Unlike raw images, \glspl{Visit Image} consist of three image planes: a science image plane, a variance plane, and a mask plane.
-The science image plane contains the processed pixel values and the variance plane contains the estimated variance of each corresponding pixel; values are reported in units of nJy and nJy$^2$ respectively.
+The science image plane contains the processed pixel values and the variance plane contains the estimated variance of each corresponding pixel; values are reported in units of nJy and nJy$^2$, respectively.
 The mask image indicates pixels that are flagged for various different reasons, such as saturated pixels, pixels associated with detected sources, bad pixels, etc.
 The mask planes and their definitions are listed in the \gls{DP2} release documentation.\footnote{\nolinkurl{https://dp2.lsst.io/products/masks/index.html}}
 All three image planes contain the same number of pixels in each dimension.
@@ -125,7 +125,7 @@ The Survey Property maps (see \secref{sssec:propertymaps}) can be consulted to g
 Since each coadd image always covers an entire \gls{patch}, it is not uncommon for regions of a coadd image to have zero \gls{Visit Image} coverage.
 This is especially the case on the edges of an observed field.
 While such regions may contain pixels with apparently valid values (i.e., nonzero or non-\texttt{NaNs}), they will be flagged as \texttt{NO\_DATA} in the mask image plane.
-It is therefore crucial that the mask image plane is consulted when analyzing any type of coadd.
+It is therefore crucial that the mask image plane be consulted when analyzing any type of coadd.
 
 \paragraph{Deep Coadds}
 Deep Coadds are optimized for depth and reach fainter magnitudes than the \gls{Template} Coadds.
@@ -183,7 +183,8 @@ Catalogs contain data for detections in the images described in \secref{ssec:sci
 Observatory-produced \gls{metadata} tables are described in \secref{ssec:metadata}.
 Rubin adopts a naming convention in which  the term ``object'' refers to an astrophysical object, whereas the term ``source'' refers to a single-\gls{epoch} detection of that object.
 As such, sources are associated with detections in single-\gls{epoch} \glspl{Visit Image} and Difference Images, whereas objects are associated with detections in multiepoch coadds.
-To avoid duplication in overlap regions (see the introduction to this section), only objects whose centroids are within the inner (i.e., non-overlapping) region of the patch in which it was measured, and which the skymap assigns to that patch's tract (in the case of overlapping tracts) are retained in the user-facing catalogs.
+To avoid duplication in overlap regions (see the introduction to this section), only objects whose centroids are within the inner (i.e., non-overlapping) region of the patch in which they were measured are retained in the user-facing catalogs.
+Where neighboring tracts overlap, an object measured in more than one tract is retained only from the tract to which the skymap assigns it.
 Photometric quantities in catalogs are stored as fluxes rather than magnitudes, with fluxes measured in nanojanskies (1\xspace nJy = $10^{-35}\xspace$ W$\xspace$m$^{-2}$Hz$^{-1}$).
 Fluxes are preferred for multiepoch observations, as they can be averaged across epochs, unlike magnitudes.
 Additionally, \gls{flux} measurements on difference images (\secref{ssec:scienceimages}) are computed relative to a template and can therefore be negative, particularly for faint sources in the presence of noise or for sources that are fainter than they were in the template.
@@ -290,7 +291,7 @@ The astrometry in the reference catalog is taken from \gls{Gaia} \gls{DR3}; beca
 The measurements should therefore be regarded as indicative of what future Data Releases will provide rather than as a basis for detailed analyses (\secref{ssec:stellarmotionsperformance}).
 The catalog also contains $1\sigma$ uncertainties for each of the five aforementioned positional parameters (five columns: \texttt{raErr, decErr, raPMErr, decPMErr, parallaxErr}), plus a further ten columns containing off-diagonal covariance parameters (\texttt{$\ast\_\ast\_$Cov}, e.g, \texttt{ra\_raPM\_Cov}, \texttt{raPM\_parallax\_Cov}).
 
-All isolated stars have an entry in the Isolated Star Stellar Motion catalog, although no attempt is made to fit the time-varying positions of stars that are detected in fewer than 3 epochs and which do not have a matched counterpart in the reference catalog.
+All isolated stars have an entry in the Isolated Star Stellar Motion catalog, although no attempt is made to fit the time-varying positions of stars that are detected in fewer than three epochs and that do not have a matched counterpart in the reference catalog.
 In such cases the positional information, including uncertainties, are reported as \texttt{NaN}.
 Every entry in the Isolated Star Stellar Motion catalog has a unique identification number and, in cases where a match to the reference catalog has been identified, the unique identification of the matched reference source.
 
@@ -447,7 +448,8 @@ The skymap is only available via the Data \gls{Butler} (\secref{sssec:data_butle
 \subsubsection{Coadd Patches}
 The Coadd Patches table lists, for each \gls{patch} in the skymap covered by \gls{DP2}, its \gls{tract} and \gls{patch} IDs, central coordinates, and the region of sky it covers.
 It can be used to identify which patches, and hence which coadds, cover a given position on the sky.
-The Coadd Patches table contains \ncoaddpatchesrows entries, i.e., one per covered patch in DP2, and is only available via the \gls{Qserv} database (\secref{sssec:qserv}).
+The Coadd Patches table contains \ncoaddpatchesrows entries, one per patch covered in DP2.
+It is only available via the \gls{Qserv} database (\secref{sssec:qserv}).
 
 \subsubsection{Standard Passbands}
 \label{sssec:std_passbands}
@@ -475,7 +477,7 @@ It is only available via the Data \gls{Butler} (\secref{sssec:data_butler}).
 The Compare Warp Artifact Masks are the mask planes of the individual warped \glspl{Visit Image}, in which pixels affected by \gls{transient} artifacts, such as satellite trails and cosmic rays, are flagged in the \texttt{CLIPPED} plane and excluded from the Deep Coadds.
 They are generated by the artifact rejection procedure described in \secref{sec:drp-multivisit-coaddition}.
 There are \ncomparewarpartifactmasks Compare Warp Artifact Masks in \gls{DP2}: one per \gls{Visit} per \gls{patch}.
-They are only available via the Data \gls{Butler}.
+They are only available via the Data \gls{Butler} (\secref{sssec:data_butler}).
 
 \subsubsection{Camera}
 The \gls{Camera} data product describes the geometry of \gls{LSSTCam}, i.e., the positions and orientations of the detectors in the focal plane, the layout and readout geometry of each detector's amplifiers, and a nominal model of the optical distortion.
@@ -527,7 +529,7 @@ They are used during \gls{ISR} to remove these trails.
 \paragraph{Defects}
 The defect mask, one per detector, that flags pixels and columns as unusable for science.
 Defects are identified as outliers in the pixel value distributions of dark and flat-field images, using either individual or combined frames.
-The individual dark images used in this process are taken at a range of different integration times, in order to also identify dynamic defects (e.g., bad columns) that only manifest at certain exposure durations.
+The individual dark images used in this process are taken at a range of different integration times to also identify dynamic defects (e.g., bad columns) that only manifest at certain exposure durations.
 
 \paragraph{Linearizer}
 The linearity corrections, one per detector, that contain a per-amplifier model of the nonlinear response of the signal chain, derived from pairs of flat-field images taken over a range of \gls{flux} levels.
@@ -569,4 +571,4 @@ This is why the number of entries in the Visit Detector catalog (\nvisitdetector
 The Visit Summary tables contain the same information as the Visit Detector catalog, but each Visit Summary table only contains information for a single visit.
 There are \nvisitsummaries \gls{Visit} Summaries, one for each entry in the \gls{Visit} catalog (\secref{sssec:visitcatalog}).
 The \gls{Visit} Detector catalog is therefore the collation of all the \gls{Visit} Summary tables.
-\gls{Visit} Summary tables are only available via the Data Butler.
+\gls{Visit} Summary tables are only available via the Data \gls{Butler} (\secref{sssec:data_butler}).
