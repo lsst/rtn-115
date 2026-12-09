@@ -1,7 +1,7 @@
 \section{Data Release Production}
 \label{sec:drp}
 
-Data Release Production (DRP) generates the calibrated images, detection catalogs, and derived data products defined in \secref{sec:data_products}, using version \sciencepipelinesversion of the LSST Science Pipelines \citep[][]{PSTN-019}.
+Data Release Production (DRP) generates the calibrated images, detection catalogs, and derived data products defined in \secref{sec:data_products}, using version \sciencepipelinesversion of the LSST Science Pipelines \citep[][]{2026ApJS..287...67R}.
 \gls{DP2} was processed at the \gls{USDF} at \gls{SLAC} National Accelerator Laboratory, with pilot runs executed at the \gls{FrDF} National Institute of Nuclear and Particle Physics (IN2P3) computing center as part of the ramp-up toward Rubin's multi-site distributed data processing.
 
 The processing campaign consists of four major stages: (1) single-frame processing, (2) \gls{calibration}, (3) multi-visit processing, (4) variable and \gls{transient} source processing.
@@ -103,7 +103,7 @@ Approximate solutions for source positions, fluxes, and PSF shapes are iterative
 
 \subsubsection{PSF Modeling} \label{sec:drp-calibration-psfmodeling}
 
-\gls{PSF} modeling in \gls{DP2} uses two distinct approaches, as described in \citet[][]{PSTN-019} and it is similar to what was originally
+\gls{PSF} modeling in \gls{DP2} uses two distinct approaches, as described in \citet[][]{2026ApJS..287...67R} and it is similar to what was originally
 described in \gls{DP1}.
 The first model, which is faster but less precise, is fit with PSFEx \citep[][]{2011ASPC..442..435B}, while the final model, which is slower but more
 accurate, is fit with Piff \citep[][]{2021MNRAS.501.1282J}.
@@ -124,7 +124,7 @@ Both fits are performed in pixel coordinates.
 \subsubsection{Astrometric Calibration}
 \label{sssec:drp-calibration-astrometry}
 The final astrometric \gls{calibration} of the data follows the same method as for DP1, but with some key additions.
-As described in \citet[][]{PSTN-019}, a joint calibration is performed on all visits in a given band overlapping a given area.
+As described in \citet[][]{2026ApJS..287...67R}, a joint calibration is performed on all visits in a given band overlapping a given area.
 By associating all the isolated point sources shared among the overlapping visits, we can refine the astrometric solution beyond the level achieved in single-frame processing using only a reference catalog \citep[][]{DMTN-266}.
 The full details of the method are described in \citet[][]{DMTN-266}.
 
