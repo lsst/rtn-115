@@ -16,6 +16,7 @@ These are single-pixel or few-pixel groups where either the dark current is elev
 These pixels are identified by searching the combined dark \gls{calibration} for bright pixels to find the hot pixels, and searching the combined flat \gls{calibration} for dark pixels to find the cold pixels.
 In addition, we flag any column that has more than 1000 defect pixels within the amplifier segment as entirely bad.
 These bad columns usually appear as a hot pixel with a trail extending in the vertical direction, as that bad pixel impacts that column as the amplifier is read out.
+All of these hot pixels, cold pixels and bad columns are recorded in the defect masks (\secref{sssec:calibration_images}), so in the Visit Images they are flagged in the \texttt{BAD} mask plane and interpolated over during \gls{ISR} (\secref{sec:drp-singlevisit-calibrationisr}).
 The edges of the detectors often have a large number of cold pixels, likely due to edge effects in the electric fields.
 Because automatic detection flags these edge pixels inconsistently, we mask a fixed border 7 pixels wide on the top and bottom edges of each detector, and 8 pixels wide on the left and right edges.
 
@@ -51,7 +52,7 @@ Generating a fringe correction to remove this feature will be done prior to the 
 
 \begin{figure}
 \includegraphics[width=\columnwidth]{figures/dp2_am1_am3.png}
-\caption{Whole sky maps of the  $i$-band ``AMx'' metrics; the per-healpix median, over object pairs at a given separation, of the standard deviation of each pair's separation across all visits. Lower values indicate a high degree of astrometric consistency between visits. The top panel shows the values for objects separated by $5$~arcmin, while the bottom shows the values for objects at $200$~arcmin, demonstrating that in many areas of the sky we are achieving the $10$~mas design goal for AM1 and the $10$~mas \textit{stretch} goal for AM3. The difference in sky coverage is due to the fact that some regions of the sky do not have a sufficient number of objects separated by $200$~arcmin.}
+\caption{Whole sky maps of the $i$-band ``AMx'' metrics: the per-healpix median, over pairs of isolated stars with $17 < i < 21.5$ at a given separation, of the standard deviation of each pair's separation across all visits, in milliarcseconds. Lower values indicate a high degree of astrometric consistency between visits. The top panel shows the values for stars separated by $5$~arcmin, while the bottom shows the values for stars at $200$~arcmin, demonstrating that in many areas of the sky we are achieving the $10$~mas design goal for AM1 and the $10$~mas \textit{stretch} goal for AM3. The difference in sky coverage is due to the fact that some regions of the sky do not have enough stars separated by $200$~arcmin to measure the \gls{metric}.}
 \label{fig: amx}
 \end{figure}
 
@@ -86,7 +87,7 @@ Regardless, for the majority of tracts, the time spanned between the first and l
 \begin{figure*}[htb]
   \centering
   \includegraphics[width=\linewidth]{figures/sample_blend}
-  \caption{Example multi-object blend. The top row shows the observed multiband image (panel a) followed by the \gls{ScarletLite} models of the four brightest sources (panels b through e). The bottom row shows the residual image when the \gls{ScarletLite} models are subtracted from the observation (panel f) followed by the flux-conserved models (panels g through j), created by using the \gls{ScarletLite} models as templates to re-distribute flux from the observation so that the total flux is conserved. The flux-conserved models, injected in a noise-replaced image, are what the science pipelines use for measurement.}
+  \caption{Example multi-object blend, shown in a $\approx 19\arcsec \times 22\arcsec$ cutout, with the $griz$ images combined into RGB using the \gls{ScarletLite} color-mapping algorithm. The top row shows the observed multiband image (panel a) followed by the \gls{ScarletLite} models of the four brightest sources (panels b through e). The bottom row shows the residual image when the \gls{ScarletLite} models are subtracted from the observation (panel f) followed by the flux-conserved models (panels g through j), created by using the \gls{ScarletLite} models as templates to re-distribute flux from the observation so that the total flux is conserved. The flux-conserved models, injected in a noise-replaced image, are what the science pipelines use for measurement.}
   \label{fig:sample_blend}
 \end{figure*}
 
@@ -106,6 +107,7 @@ We examine both components as a function of source $g-i$ color; the perpendicula
 When displaying the resulting DCR effect, the coadd with the highest DCR \gls{metric} is selected for each field.
 In the case of the \gls{ECDFS}, that specific coadd contains 7 visit images, spanning an airmass range of 1.02--1.36 with a mean of 1.14.
 The corresponding ecliptic coadd contains 8 visit images spanning 1.05--1.70 with a mean \gls{airmass} of 1.26.
+The displacements from all visits in each coadd are shown together, without scaling by the \gls{DCR} expected at each visit's \gls{airmass}, so part of the spread at fixed color is due to the range of airmass; normalizing by the expected amplitude would likely strengthen the observed correlation.
 As shown in Figure~\ref{fig:dcr}, both fields exhibit a color-dependent displacement parallel to the parallactic angle, with no corresponding trend in the perpendicular component.
 The color dependence rules out a simple camera-dependent offset and is consistent with the \gls{DCR} signature previously identified in LSSTComCam.
 This effect is being addressed through the development of \gls{DCR}-specific templates and coadds designed to mitigate the observed offset in future data products.
@@ -128,18 +130,18 @@ As shown in \citet[][]{SITCOMTN-174}, we are able to model it in the same spirit
 In addition, DP2 has an order of magnitude more visits than previous processing campaigns, revealing a new variety of \gls{PSF}-related issues, including annealing patterns in E2V sensors,  visible in the $u$- and $g$-band stacks, and fringing in the $z$- and $y$-bands.
 All are expected to arise from the existence of residual structure after \gls{background} subtraction.
 Moreover, \gls{PSF} residuals in DP2 show structure that correlates with stellar density, with the largest biases appearing in the plane of the Milky Way, the LMC, and the SMC.
-This stellar-density dependence also explains the observed differences in \gls{PSF} residuals between bands, since more crowded bands show larger residuals.
-The underlying cause is again believed to be related to \gls{background} subtraction in dense fields.
+This stellar-density dependence also explains the differences in \gls{PSF} residuals between bands: the number of detected stars differs between bands, so a given field is more crowded in some bands than in others, and those bands show larger residuals.
+As with the issues above, the underlying cause is believed to be imperfect \gls{background} subtraction in dense fields, and not necessarily a lack of isolated stars for PSF modeling.
 
 \subsection{Deblending}
 As mentioned in \secref{sec:drp-multivisit-detection}, a new feature of \gls{DP2} processing is the introduction of a partial deconvolution step prior to deblending.
-Including this step significantly decreases the number of identified blends.
+By splitting large blends whose members are connected only by the wings of the \gls{PSF} into smaller ones, this step significantly decreases the number and size of identified blends, which improves the convergence of the deblender's models and reduces its memory usage and runtime.
 As a result, in extragalactic fields such as \gls{COSMOS}, just over half of the objects are not blended in the partially deconvolved image, allowing the deblender to quickly and efficiently recover the flux for objects isolated in observed image and partially deconvolved image.
 Most of the remaining blends are small, with only a handful of objects, which \texttt{\gls{ScarletLite}} deblends fairly easily (see \figref{fig:sample_blend}).
 Approximately 10\% of objects come from blends with more than 5 children.
 
 The biggest failure modes are resolved grand-design spirals, which are shredded into multiple poorly modeled objects, and undetected objects in the wings of brighter objects.
-The deblender's primary limitation is its memory usage, which in crowded fields can become large, and for \gls{DP2} forced us to skip deblending near the Galactic plane and a few other dense regions.
+The deblender's primary limitation is nevertheless its memory usage: even after partial deconvolution, an entire \gls{patch} in the densest fields can remain a single blend, and for \gls{DP2} this forced us to skip deblending near the Galactic plane and a few other dense regions.
 We are currently working on algorithms to allow us to process crowded fields and expect most fields to be successfully processed in future releases.
 For users wanting a clean sample of objects that are not blended in the partially deconvolved image, meaning objects that are either fully isolated or that overlap neighbors only in the observed image, we recommend selecting objects with \texttt{deblend\_blendNChild} equal to zero or with \texttt{detect\_isIsolated} set.
 
