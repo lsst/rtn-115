@@ -193,7 +193,7 @@ Coadds are built as weighted averages of the input warps.
 Each detector is assigned a weight that is the inverse of the mean of the variance reported in the \gls{Visit} Summary dataset (\secref{sssec:visitsummary}).
 Following \citet[][]{2024arXiv240701771A} for each cell in the coadd, a detector is excluded if its geometry does not overlap the cell completely.
 A detector is also excluded if more than 50\% of its pixels are masked as artifacts, unless doing so would result in an empty cell, in which case this condition is ignored. % fallback.
-Finally, pixels that did not get any contribution from the input visits are interpolated from neighboring pixels.
+Finally, pixels that receive no contribution from the input visits are interpolated from neighboring pixels.
 
 A key difference between cell-based coadds and coadds in \gls{DP1} is in the \gls{PSF} representation.
 Single visit PSFs are evaluated at a point corresponding to the center of each cell and warped into a $35 \times 35$ pixel \gls{postage stamp}, which ensures that at least 99.5\% of the \gls{flux} is captured.
