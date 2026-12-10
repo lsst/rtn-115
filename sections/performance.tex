@@ -149,7 +149,9 @@ For users wanting a clean sample of objects that are not blended in the partiall
 \plotone{dp2_stellar_loci}
 \caption{Stellar loci measured on the Deep Coadds using \gls{PSF} magnitudes from the \gls{DP2} Object catalog.
 From left to right, the $gri$, $riz$, and $ugr$ loci are shown for random subsets of bright ($i$-band \gls{SNR}~$>200$; $grzy < 22.5$~mag), isolated, unresolved objects at Galactic latitude $|b|>20^\circ$, the latter to limit the effects of dust reddening; the $ugr$ panel additionally requires $u$-band \gls{SNR}~$>50$.
-The first two panels each contain 253,926 objects, and the third contains 41,968.
+The first two panels each contain 253,845 objects, and the third contains 42,149.
+The sparse population at $u-g \lesssim 0.6$ in the $ugr$ panel consists mainly of quasars and white dwarfs, whose ultraviolet excess places them blueward of the main-sequence stars.
+Red dashed boxes enclose the stars used to measure the widths of the loci at $w$, $x$, and $y$ (see \secref{ssec:stellarphotom} for measured widths), and red dashed lines show the direction across each locus along which the widths are measured; both are perpendicular in color--color space, so they appear skewed where the two axes have different scales.
 The color scale is logarithmic, with lighter colors indicating a higher density of objects, and is set independently for each panel; bins containing fewer than twenty objects are shown as individual points.}
 \label{fig:dp2_stellar_loci}
 \end{figure*}
@@ -176,7 +178,7 @@ To address this challenge, a dedicated crowded-field processing \gls{pipeline} i
 Early results are promising: regions that appear as merged detections in the standard \gls{pipeline} can instead be successfully deblended into their constituent sources, enabling individual detection and measurement.
 The pipeline is currently undergoing testing, with integration into the LSST \gls{Science Pipelines} for general use targeted within the next year.
 
-\subsection{Stellar Photometry}
+\subsection{Stellar Photometry}\label{ssec:stellarphotom}
 Comparison with an external photometric catalog is a key test of photometric quality, particularly of the absolute \gls{flux} scale.
 Such a comparison is, however, far from straightforward, not least because any external catalog will also have its own \gls{calibration} systematics.
 Further, outside the deep fields, any comparison would be restricted to relatively bright stars and would therefore not be representative of the full \gls{DP2} depth.
@@ -192,7 +194,8 @@ Following recalibration using the \gls{FGCM} fits, the median PA1 values across 
 %\todo{The FGCM zero point errors will be added to give context to how much they are contributing to these PA1 values.}
 
 \figref{fig:dp2_stellar_loci} shows the $ugriz$ stellar loci of unresolved objects in the Deep Coadds, selected using the \gls{Object} table's \texttt{extendedness} parameter (\secref{sec:drp-multivisit-detection}).
-The tightness of these loci indicates the good quality of the band-to-band relative photometry in the Deep Coadds.
+The tightness of these loci indicates the good quality of the band-to-band relative photometry in the Deep Coadds: measured perpendicular to the loci in the regions marked in \figref{fig:dp2_stellar_loci}, using the objects shown there, the scatter ($\sigma_{\rm MAD}$) is 23~mmag across the blue part of the $gri$ locus ($w$) and 14~mmag across the $riz$ locus ($y$).
+The red part of the $gri$ locus ($x$; 73~mmag) is broader due to the greater intrinsic spread of stellar colors.
 
 \subsection{Coadd Depth, Completeness and Purity}
 
