@@ -286,7 +286,7 @@ Should the average position of a candidate have no other candidate within 2\arcs
 
 The Isolated Star Stellar Motions catalog provides a best-fit position (\texttt{ra, dec}), proper motion in $\rm mas\,yr^{-1}$ (\texttt{raPM, decPM}), and parallax in mas at a reference \gls{epoch}; the \texttt{raPM} parameter already includes the $\cos(\gls{DEC})$ factor.
 The reference epoch in \gls{MJD} is included as a column (\texttt{epoch}) in the catalog.
-An isolated star's proper motion and parallax are calculated by fitting its position across all per-visit detections (\secref{sec:drp-calibration-astrometry}), plus any detection in the Calibration Reference Catalog (\secref{sssec:referencecatalog}) that is matched to within 0\farcs1 of the star's average position.
+An isolated star's proper motion and parallax are calculated by fitting its position across all per-visit detections (\secref{sssec:drp-calibration-astrometry}), plus any detection in the Calibration Reference Catalog (\secref{sssec:referencecatalog}) that is matched to within 0\farcs1 of the star's average position.
 The astrometry in the reference catalog is taken from \gls{Gaia} \gls{DR3}; because the time span of the \gls{DP2} observations is less than 100 days for most tracts, the \gls{Gaia} measurements dominate the proper motion and parallax constraints for the stars that have them.
 The measurements should therefore be regarded as indicative of what future Data Releases will provide rather than as a basis for detailed analyses (\secref{ssec:stellarmotionsperformance}).
 The catalog also contains $1\sigma$ uncertainties for each of the five aforementioned positional parameters (five columns: \texttt{raErr, decErr, raPMErr, decPMErr, parallaxErr}), plus a further ten columns containing off-diagonal covariance parameters (\texttt{$\ast\_\ast\_$Cov}, e.g, \texttt{ra\_raPM\_Cov}, \texttt{raPM\_parallax\_Cov}).
@@ -552,7 +552,7 @@ They are used to measure the gain of each amplifier, which is used during \gls{I
 The Visit catalog contains technical data for each visit collected at the time of observation, such as telescope pointing, camera rotation, \gls{airmass}, exposure start and end time, and total exposure time.
 Some of the information contained within the Visit catalog is also contained in the Visit Detector catalog described below (e.g., exposure time), although the latter also includes information produced by the processing pipelines at the per-detector level, such as the \gls{PSF} size and limiting magnitudes of a given \gls{Visit Image}.
 
-The Visit catalog only contains entries for visits that have both a final \gls{FGCM} photometric calibration (\secref{sec:drp-calibration-photometry}) and a final astrometric solution (the \texttt{gbdes} fit, including turbulence correction; \secref{sec:drp-calibration-astrometry}).
+The Visit catalog only contains entries for visits that have both a final \gls{FGCM} photometric calibration (\secref{sec:drp-calibration-photometry}) and a final astrometric solution (the \texttt{gbdes} fit, including turbulence correction; \secref{sssec:drp-calibration-astrometry}).
 It therefore contains \nvisitrows entries, which is fewer than the \nvisits visits made during the campaign.
 
 \subsubsection{Visit Detector catalog}
