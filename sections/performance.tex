@@ -28,7 +28,7 @@ The current set of manual defects is likely an underestimate, so there may be un
 A more complete scan will be done prior to the next \gls{Data Release}.
 
 Very bright sources can create ``edge bleeds'', where a saturated column exhibits odd behavior as it approaches the edge of the detector where the readout is done.
-On the \gls{ITL} detectors, this takes the form of a ``trumpet'' where the saturated column spreads out along the x-direction as it approaches the edge, creating a much wider saturated region
+On the \gls{ITL} detectors, this takes the form of a ``trumpet'' where the saturated column spreads out along the x-direction as it approaches the edge, creating a much wider saturated region.
 We have code to detect and mask these trumpet shaped edge bleeds, but from analysis of the \gls{DP2} data, it is clear that this code needs further improvement to ensure that all such bleeds get masked.
 The \gls{E2V} detectors show a different kind of edge bleed, in which the saturated columns impact the readout for up to the first 350 rows of the image.
 In these rows, pixels read out before the saturated column (in serial readout order) are depressed relative to the rest of the detector, whereas pixels read out after it show \gls{CTI}-like charge smearing.
@@ -214,7 +214,7 @@ Preliminary analysis of injection into the central tract of the \gls{COSMOS} \gl
 \includegraphics[width=\linewidth]{figures/dp2_ecdfs_euclid_completeness}
 \caption{Completeness and incorrect classification fraction as a function of Euclid DR1 $VIS$-band S\'ersic magnitude.
 The ``Incorrect Class'' line shows objects that are matched but classified incorrectly by \texttt{griz\_model\_extendedness}.
-The green histogram (right axis) shows the number of Euclid reference objects per magnitude, and the dotted lines mark the labelled magnitudes at which the completeness falls to 90\% and 50\%.
+The green histogram (right axis) shows the number of Euclid reference objects per magnitude, and the dotted lines mark the labeled magnitudes at which the completeness falls to 90\% and 50\%.
 }
 \label{fig:dp2_ecdfs_euclid_completeness}
 \end{figure}
@@ -222,12 +222,12 @@ The green histogram (right axis) shows the number of Euclid reference objects pe
 The third method for measuring completeness is to match objects against comparable or deeper reference catalogs, where higher-resolution data from space-based telescopes is preferred.
 For this method, as for \gls{DP1}, we use a greedy, probabilistic matching algorithm that matches reference objects in order of descending brightness to the most probable target within a $0\farcs5$ radius.
 
-\figref{fig:dp2_ecdfs_euclid_completeness} shows completeness in the ECDFS field compared to Euclid DR1 \citep{2026arXiv261116510E,2026arXiv261117832E}, along with the proportion of objects whose star/galaxy classification disagrees with Euclid.
+\figref{fig:dp2_ecdfs_euclid_completeness} shows completeness in the ECDFS field compared to Euclid DR1 \citep[][]{2026arXiv261116510E,2026arXiv261117832E}, along with the proportion of objects whose star/galaxy classification disagrees with Euclid.
 Euclid stars are defined solely with a \texttt{mumax\_minus\_mag < -2.6} cut as recommended by \citet[][]{2026A&A...711A..20E}, whereas DP2 stars are selected with \texttt{griz\_model\_extendedness} $< 0.2$, a classifier calculated from the ratio of the S\'ersic model to \gls{PSF} flux summed over the $griz$ bands (\secref{sec:drp-multivisit-detection}).
 Completeness peaks at 96.7\% for $20 < \mathrm{mag_{VIS}} < 21$, with a misclassification rate just over 0.9\%.
 We compute purity in comparable magnitude ranges by converting S\'ersic fluxes in $griz$ to a naive synthetic magnitude $\mathrm{mag_{VIS,synth}}$, summing the $riz$ fluxes and 0.5 times the $g$-band flux and dividing by the total weight of 3.5.
 Purity peaks above 95\% at the bright end but dips to just above 92.0\% for $21 < \mathrm{mag_{VIS,synth}} < 22$.
-The corresponding figures comparing to Euclid \gls{Q1} \citep[][]{2026A&A...711A...1E,2026A&A...711A...4E} are 96.5\% completeness for $20 < \mathrm{mag_{VIS}} < 21$, and 92.9\% purity for $21 < \mathrm{mag_{VIS}} < 22$.
+The corresponding figures comparing to Euclid \gls{Q1} \citep[][]{2026A&A...711A...1E,2026A&A...711A...4E} are 96.5\% completeness for $20 < \mathrm{mag_{VIS}} < 21$, and 92.9\% purity for $21 < \mathrm{mag_{VIS,synth}} < 22$.
 
 Completeness and purity figures depend on the choice of flags to exclude possible spurious detections.
 For Euclid, we select only objects with \texttt{spurious\_prob}$ < 0.2$.
@@ -265,7 +265,8 @@ Solid and dashed lines show the running median and $\sigma_{\rm MAD}$ of the rat
 
 Using \texttt{griz\_model\_extendedness}, the S\'ersic sizes of stars are also consistently smaller than galaxies until 25th magnitude.
 At 24th magnitude, however, the number counts of stars drop precipitously, as the classifier's completeness drops to maintain purity.
-The cause of the significantly nonzero sizes of stars is not entirely understood - though truncation of the PSF model is a likely cause - but the median star sizes are consistent with other forward modeling algorithms, including from CModel's exponential fits (which use an independent double shapelet \gls{PSF} model) and from the Gaussian model in \gls{ShearObject}.
+The cause of the significantly nonzero sizes of stars is not entirely understood, although truncation of the \gls{PSF} model is a likely contributor.
+Nevertheless, the median star sizes are consistent with other forward modeling algorithms, including from CModel's exponential fits (which use an independent double shapelet \gls{PSF} model) and from the Gaussian model in \gls{ShearObject}.
 
 \figref{fig:dp2_sersic_size_ratios} shows the ratio of S\'ersic sizes measured in DP2 with two space-based catalogs - Euclid DR1 in ECDFS and COSMOS2025 \citep[][]{2025A&A...704A.339S} in COSMOS.
 In both cases, the median size ratio remains fairly consistent to about 24th magnitude, and the scatter is remarkably small for Euclid DR1 especially.
@@ -384,16 +385,18 @@ We also report the pull distribution, which is the difference between the measur
   The bottom-left panel shows the flux pull distribution, which is the difference between the measured and injected fluxes divided by the measured flux uncertainty, as a function of injected magnitude for all bands; the thin gray lines mark $\pm\sigma_{f_{PSF}}$.
   In both the center-left and bottom-left panels, the solid black line shows the running median and the dashed lines show the running $\sigma_{\rm MAD}$; the dotted lines mark zero difference.
   The vertical dashed and solid gray lines mark the magnitudes at which the combined completeness falls to 90\% (21.2~mag) and 50\% (23.5~mag).
-  The center-right and bottom-right panels show marginalized distributions of the magnitude differences and the pull, respectively, for hosted (orange) and host-less (black) sources with true magnitudes brighter than 23.5. Each distribution shows its sigma-clipped mean ($\mu$) and standard deviation ($\sigma$); fainter sources, in the shaded regions of the center-left and bottom-left panels, are excluded.
+  The center-right and bottom-right panels show marginalized distributions of the magnitude differences and the pull, respectively, for hosted (orange) and host-less (black) sources with true magnitudes brighter than 23.5.
+Each distribution shows its sigma-clipped mean ($\mu$) and standard deviation ($\sigma$); fainter sources, in the shaded regions of the center-left and bottom-left panels, are excluded.
 }
 \label{fig:dp2_dia_fakes_photometry}
 \end{figure}
 
-Brighter than $\sim$22~mag, injected fluxes are recovered well: the running median of the magnitude difference is $\lesssim-0.011$~mag (i.e., measured fluxes are $\lesssim$1\% too bright).
+Brighter than $\sim$\,22~mag, injected fluxes are recovered well: the running median of the magnitude difference is $\lesssim-0.011$~mag (i.e., measured fluxes are $\lesssim$1\% too bright).
 This small offset may be related to the \gls{PSF} injection model, which might be imprecise in the core or the wings; forced \gls{PSF} photometry on the injected sources, at their injected positions, is biased by a similar amount.
 Fainter than this, approaching the 50\% completeness magnitude of 23.5, the measured fluxes are increasingly overestimated, as expected for sources detected close to the threshold.
 
-Finally, we conclude that the astrometric accuracy of the recovered synthetic sources is excellent. We find a median offset of $1.6\times10^{-4}$~arcsec and a standard deviation of $0.03$~arcsec for sources with magnitudes $< 23.5$, which is consistent with the astrometric accuracy of the Rubin Observatory data overall.
+Finally, we conclude that the astrometric accuracy of the recovered synthetic sources is excellent.
+We find a median offset of $1.6\times10^{-4}$~arcseconds and a standard deviation of $0.03$~arcseconds for sources with magnitudes $< 23.5$, which is consistent with the astrometric accuracy of the Rubin Observatory data overall.
 
 
 \subsection{Solar System}\label{sec:drp-variabletransient-solar-association}
