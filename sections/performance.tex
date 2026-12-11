@@ -27,7 +27,7 @@ The current set of manual defects is likely an underestimate, so there may be un
 A more complete scan will be done prior to the next \gls{Data Release}.
 
 Very bright sources can create ``edge bleeds'', where a saturated column exhibits odd behavior as it approaches the edge of the detector where the readout is done.
-On the \gls{ITL} detectors, this takes the form of a ``trumpet'' where the saturated column spreads out along the x-direction as it approaches the edge, creating a much wider saturated region.
+On the \gls{ITL} detectors, this takes the form of a ``trumpet'' where the saturated column spreads out along the x-direction as it approaches the edge, creating a much wider saturated region
 We have code to detect and mask these trumpet shaped edge bleeds, but from analysis of the \gls{DP2} data, it is clear that this code needs further improvement to ensure that all such bleeds get masked.
 The \gls{E2V} detectors show a different kind of edge bleed, in which the saturated columns impact the readout for up to the first 350 rows of the image.
 In these rows, pixels read out before the saturated column (in serial readout order) are depressed relative to the rest of the detector, whereas pixels read out after it show \gls{CTI}-like charge smearing.
@@ -203,25 +203,29 @@ Preliminary analysis of injection into the central tract of the \gls{COSMOS} \gl
 
 \begin{figure}[tpb]
 \includegraphics[width=\linewidth]{figures/dp2_ecdfs_euclid_completeness}
-\caption{Completeness and incorrect classification fraction as a function of Euclid $VIS$-band S\'ersic magnitude.
-The ``Incorrect Class'' line shows objects that are matched but classified incorrectly by \texttt{griz\_model\_extendedness}.}
+\caption{Completeness and incorrect classification fraction as a function of Euclid DR1 $VIS$-band S\'ersic magnitude.
+The ``Incorrect Class'' line shows objects that are matched but classified incorrectly by \texttt{griz\_model\_extendedness}.
+The green histogram (right axis) shows the number of Euclid reference objects per magnitude, and the dotted lines mark the labelled magnitudes at which the completeness falls to 90\% and 50\%.
+}
 \label{fig:dp2_ecdfs_euclid_completeness}
 \end{figure}
 
 The third method for measuring completeness is to match objects against comparable or deeper reference catalogs, where higher-resolution data from space-based telescopes is preferred.
 For this method, as for \gls{DP1}, we use a greedy, probabilistic matching algorithm that matches reference objects in order of descending brightness to the most probable target within a $0\farcs5$ radius.
 
-\figref{fig:dp2_ecdfs_euclid_completeness} shows completeness in the ECDFS field compared to Euclid Q1 \citep[][]{2026A&A...711A...1E,2026A&A...711A...4E}, along with the proportion of objects whose star/galaxy classification disagrees with Euclid.
+\figref{fig:dp2_ecdfs_euclid_completeness} shows completeness in the ECDFS field compared to Euclid DR1 \citep{2026arXiv261116510E,2026arXiv261117832E}, along with the proportion of objects whose star/galaxy classification disagrees with Euclid.
 Euclid stars are defined solely with a \texttt{mumax\_minus\_mag < -2.6} cut as recommended by \citet[][]{2026A&A...711A..20E}, whereas DP2 stars are selected with \texttt{griz\_model\_extendedness} $< 0.2$.
-Completeness peaks above 96.5\% for $20 < \mathrm{mag_{VIS}} < 21$, with a misclassification rate just under 1\%.
-Purity, on the other hand, peaks at bright magnitudes but dips below 93.3\% at the same magnitude range.
+Completeness peaks at 96.7\% for $20 < \mathrm{mag_{VIS}} < 21$, with a misclassification rate just over 0.9\%.
+We compute purity in comparable magnitude ranges by converting S\'ersic fluxes in $griz$ to a naive synthetic magnitude $\mathrm{mag_{VIS,synth}}$, summing the $riz$ fluxes and 0.5 times the $g$-band flux and dividing by the total weight of 3.5.
+Purity peaks above 95\% at the bright end but dips to just above 92.0\% for $21 < \mathrm{mag_{VIS,synth}} < 22$.
+The corresponding figures comparing to Euclid \gls{Q1} \citep[][]{2026A&A...711A...1E,2026A&A...711A...4E} are 96.5\% completeness for $20 < \mathrm{mag_{VIS}} < 21$, and 92.9\% purity for $21 < \mathrm{mag_{VIS}} < 22$.
 
 Completeness and purity figures depend on the choice of flags to exclude possible spurious detections.
 For Euclid, we select only objects with \texttt{spurious\_prob}$ < 0.2$.
 This cut excludes more objects than the default value of 0.5 recommended by \citet[][]{2026A&A...711A...4E}.
-Visual inspection of the coordinates of Euclid detections with $0.2 <$ \texttt{spurious\_prob} $< 0.5$ revealed that most are clustered around bright stars and their diffraction spikes.
+Visual inspection of the coordinates of Euclid detections with $0.2 < $ \texttt{spurious\_prob} $ < 0.5$ revealed that most are clustered around bright stars and their diffraction spikes.
 
-Similar problematic detections are found in the \gls{DP2} catalogs, many but not all of which are excluded using \texttt{coord\_flag}, a centroiding failure flag that marks sources whose sky coordinates are unreliable.
+Similar problematic detections are found in the \gls{DP2} catalogs, most of which we exclude using \texttt{coord\_flag}, a centroiding failure flag that marks sources whose sky coordinates are unreliable.
 Not all of these flagged objects are necessarily spurious detections, but as with Euclid, many cluster around bright stars and have overestimated fluxes due to their footprints including part of the extended wings of the star's \gls{PSF}.
 These complications generally make estimates of completeness and purity from matching to real catalogs more pessimistic compared to equivalent quantities from source injection.
 
@@ -229,38 +233,38 @@ These complications generally make estimates of completeness and purity from mat
 
 \begin{figure}[tpb]
 \includegraphics[width=\linewidth]{figures/dp2_ecdfs_sersic_sizes}
-\caption{S\'ersic major-axis effective radii as a function of S\'ersic $i$-band magnitude for the \gls{ECDFS} field. Red points are classified galaxies with \texttt{griz\_model\_extendedness} $> 0.2$, and the hex binned density transitions to a scatter plot at the 0.5 and 99.5 percentiles in size.}
+\caption{S\'ersic major-axis effective radii as a function of S\'ersic $i$-band magnitude for the \gls{ECDFS} field. Red points are classified galaxies with \texttt{griz\_model\_extendedness} $> 0.2$, with objects below that cutoff assumed to be stars and plotted in blue.}
 \label{fig:dp2_ecdfs_sersic_sizes}
 \end{figure}
 
 One of the main improvements in \gls{DP2} galaxy measurements is the use of an exponential fit to initialize the multiband S\'ersic fits.
 \figref{fig:dp2_ecdfs_sersic_sizes} shows the distribution of S\'ersic size as a function of S\'ersic $i$-band magnitude in \gls{ECDFS}.
 While there are still some overly large galaxy outliers, the proportion is fairly small.
-The 99.5th percentile size increases slightly from 18th to 22nd magnitude, where the outliers are most problematic, but falls for fainter objects.
-This is likely partly due to improved deblending as well; the Gaussian model in \gls{ShearObject}, which does limited masking of neighbors rather than multi-object modeling, has a considerably larger fraction of ``superspreaders''.
+The density of objects with anomalous sizes ($R_{eff,major} > 10\arcsec$) is highest between $21 < i < 22$ but is better-controlled for $i < 19$ and $i > 24$.
+This is likely partly due to improved deblending as well; the Gaussian model in \gls{ShearObject}, which does limited masking of neighbors rather than multi-object modeling, has a considerably larger fraction of bright ``superspreaders''.
 
 \begin{figure}[tpb]
 \includegraphics[width=\linewidth]{figures/dp2_ecdfs_sersic_size_ratio_euclid}
 \includegraphics[width=\linewidth]{figures/dp2_cosmos_sersic_size_ratio_cosmos2025}
-\caption{S\'ersic size ratios for galaxies in ECDFS and COSMOS, as measured and classified in Euclid \gls{Q1} and COSMOS2025, respectively.}
+\caption{S\'ersic size ratios for galaxies in ECDFS and COSMOS, as measured and classified in Euclid DR1 and COSMOS2025, respectively.}
 \label{fig:dp2_sersic_size_ratios}
 \end{figure}
 
 Using \texttt{griz\_model\_extendedness}, the S\'ersic sizes of stars are also consistently smaller than galaxies until 25th magnitude.
 At 24th magnitude, however, the number counts of stars drop precipitously, as the classifier's completeness drops to maintain purity.
-The cause of the significantly nonzero sizes of stars is not entirely understood, but the median sizes are consistent with other forward modeling algorithms, including from CModel's exponential fits (which use an independent double shapelet \gls{PSF} model) and from the Gaussian model in \gls{ShearObject}.
+The cause of the significantly nonzero sizes of stars is not entirely understood - though truncation of the PSF model is a likely cause - but the median star sizes are consistent with other forward modeling algorithms, including from CModel's exponential fits (which use an independent double shapelet \gls{PSF} model) and from the Gaussian model in \gls{ShearObject}.
 
-\figref{fig:dp2_sersic_size_ratios} shows the ratio of S\'ersic sizes measured in DP2 with two space-based catalogs - Euclid Q1 in ECDFS and COSMOS2025 \citep[][]{2025A&A...704A.339S} in COSMOS.
-In both cases, the median size ratio remains fairly consistent to about 24th magnitude, and the scatter is remarkably small for Euclid \gls{Q1} especially.
+\figref{fig:dp2_sersic_size_ratios} shows the ratio of S\'ersic sizes measured in DP2 with two space-based catalogs - Euclid DR1 in ECDFS and COSMOS2025 \citep[][]{2025A&A...704A.339S} in COSMOS.
+In both cases, the median size ratio remains fairly consistent to about 24th magnitude, and the scatter is remarkably small for Euclid DR1 especially.
 There is a shallow slope in the median such that bright galaxies tend to have smaller size ratios.
 This is likely due to a combination of reasons, most notably the known \gls{background} oversubtraction, which is less likely to be an issue in space-based data.
 Faint galaxies have substantially overestimated sizes; by $i=25$ median effective radii (from COSMOS2025) drop to about $0\farcs22$, which is barely larger than the \gls{LSSTCam} pixel size.
 
-In contrast with Euclid \gls{Q1}, where the median size ratio crosses unity around 23rd magnitude, DP2 S\'ersic sizes are systematically larger than those measured from COSMOS2025.
+In contrast with Euclid DR1, where the median size ratio crosses unity around 23rd magnitude, DP2 S\'ersic sizes are systematically larger than those measured from COSMOS2025.
 This is potentially due to filter differences, since Euclid sizes are derived from VIS data, which overlaps most of the $griz$ filter wavelengths other than the bluest part of $g$.
 COSMOS2025 sizes, on the other hand, are measured on the \gls{JWST} NIRCAM filters (F115W, F150W, F277W, F444W), only the bluest of which even overlaps partially with the $y$ band.
 Note that \gls{DP2} effective radii have been multiplied by a factor of $2\ln(2)$ or about 0.142 dex, due to a documented bug in the recording of the Gaussian mixture weights for the multiband S\'ersic and exponential models.
-There is no evidence yet of any similar multiplicative offset in the COSMOS2025 or Euclid \gls{Q1} sizes, nor would it likely be the same factor since neither survey uses Gaussian mixture approximations to S\'ersic profiles.
+There is no evidence yet of any similar multiplicative offset in the COSMOS2025 or Euclid sizes, nor would it likely be the same factor since neither survey uses Gaussian mixture approximations to S\'ersic profiles.
 
 \subsection{Shear Object catalog}
 As described in \secref{sssec:objectshear} and \secref{sec:drp-multivisit-shearobject}, the \gls{ShearObject} catalog is produced by running the metadetection \gls{algorithm} on the coadded images.
