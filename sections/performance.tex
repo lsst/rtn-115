@@ -374,14 +374,13 @@ We also report the pull distribution, which is the difference between the measur
 
 \begin{figure}[htbp]
   \plotone{dp2_dia_fakes_photometry}
-  \caption{Photometric accuracy of recovered synthetic sources injected into \gls{DP2} images.
-  The top panel shows the number of synthetic sources as a distribution of injected magnitude of the filtered sample for both hosted (orange solid line) and host-less (black dashed line) synthetic sources. The corresponding y-axis is Count.
-  Overlaid, we show the obtained completeness curves for each band as a function of injected magnitude for the filtered sample. The gray line represents the overall completeness curve for all bands jointly.
-  The main center panel shows the difference between the measured and injected synthetic source magnitudes as a function of injected magnitude for all bands.
-  The main bottom panel shows the flux pull distribution, which is the difference between the measured and injected fluxes divided by the measured flux uncertainty, as a function of injected magnitude for all bands.
-  In both the center and bottom panels, the solid black horizontal line shows the running median and the dashed lines show the running $\sigma_{\rm MAD}$; the dotted line marks zero difference.
-  The gray vertical lines indicate the 90\% and 50\% completeness magnitude limits.
-  The center right and bottom right panels show marginalized distributions of the magnitude differences and the pull distribution, respectively, for hosted (orange) and host-less (blue) sources with true magnitudes brighter than 23.5. Faint sources in the shaded region are excluded from the marginalized distributions.
+  \caption{Photometric accuracy of recovered synthetic sources injected into \gls{DP2} images in all six bands.
+  The top panel shows the distribution of injected magnitudes of the filtered sample for hosted (orange solid line) and host-less (black dashed line) synthetic sources (left axis), overlaid with the completeness curves for each band and for all bands jointly (gray line; right axis).
+  The center-left panel shows the difference between the measured and injected synthetic source magnitudes as a function of injected magnitude for all bands.
+  The bottom-left panel shows the flux pull distribution, which is the difference between the measured and injected fluxes divided by the measured flux uncertainty, as a function of injected magnitude for all bands; the thin gray lines mark $\pm\sigma_{f_{PSF}}$.
+  In both the center-left and bottom-left panels, the solid black line shows the running median and the dashed lines show the running $\sigma_{\rm MAD}$; the dotted lines mark zero difference.
+  The vertical dashed and solid gray lines mark the magnitudes at which the combined completeness falls to 90\% (21.2~mag) and 50\% (23.5~mag).
+  The center-right and bottom-right panels show marginalized distributions of the magnitude differences and the pull, respectively, for hosted (orange) and host-less (black) sources with true magnitudes brighter than 23.5. Each distribution shows its sigma-clipped mean ($\mu$) and standard deviation ($\sigma$); fainter sources, in the shaded regions of the center-left and bottom-left panels, are excluded.
 }
 \label{fig:dp2_dia_fakes_photometry}
 \end{figure}
