@@ -83,7 +83,7 @@ Regardless, for the majority of tracts, the time spanned between the first and l
 \begin{figure}[tbp]
     \centering
     \includegraphics[width=\columnwidth]{figures/dp2_dcr_vertical.png}
-    \caption{Differential Chromatic Refraction (DCR) measurements for the ECDFS (top) and ecliptic (Rubin\_SV\_320\_-15; bottom) fields in \gls{LSSTCam} data. For each field, the angular displacement of sources is measured relative to their positions in the matched reference catalog and projected onto directions parallel and perpendicular to the parallactic angle. The binned source density (see colorbar) is shown as a function of $g-i$ color and angular displacement, revealing a color-dependent correlation along the parallel direction. This, and the lack of a corresponding trend along the perpendicular direction, indicates the presence of DCR in the \gls{LSSTCam} data. While we consider all Deep Coadds within five degrees of each field center for our analysis, for display purposes we only plot the DCR values from all matched sources in the coadd with the highest overall DCR metric. \textbf{Note:} We are aware the axis labels etc are too small. This will be addressed.
+    \caption{Differential Chromatic Refraction (DCR) measurements for the ECDFS (top) and ecliptic (Rubin\_SV\_320\_-15; bottom) fields in \gls{LSSTCam} data. For each field, the angular displacement of sources is measured relative to their positions in the matched reference catalog and projected onto directions parallel and perpendicular to the parallactic angle. The binned source density (see colorbar) is shown as a function of $g-i$ color and angular displacement, revealing a color-dependent correlation along the parallel direction. This, and the lack of a corresponding trend along the perpendicular direction, indicates the presence of DCR in the \gls{LSSTCam} data. While we consider all Deep Coadds within five degrees of each field center for our analysis, for display purposes we only plot the DCR values from all matched sources in the coadd with the highest overall DCR metric.
     \label{fig:dcr}}
 \end{figure}
 
@@ -258,8 +258,7 @@ This is likely partly due to improved deblending as well; the Gaussian model in 
 \includegraphics[width=\linewidth]{figures/dp2_cosmos_sersic_size_ratio_cosmos2025}
 \caption{Ratios of \gls{DP2} to external S\'ersic major-axis effective radii for galaxies in \gls{ECDFS} (top) and \gls{COSMOS} (bottom), with galaxies classified using, and magnitudes taken from, Euclid DR1 and COSMOS2025, respectively.
 The horizontal axes show the Euclid VIS-band S\'ersic magnitude (top) and the COSMOS2025 S\'ersic magnitude in the Subaru \gls{HSC} $i$ band (bottom).
-\gls{DP2} sizes come from the multiband S\'ersic fit, which fits a single size across all bands; Euclid sizes are measured in the VIS band and COSMOS2025 sizes from \gls{JWST} NIRCam imaging.
-Solid and dashed lines show the running median and $\sigma_{\rm MAD}$ of the ratio.}
+\gls{DP2} sizes come from the multiband S\'ersic fit, which fits a single size across all bands; Euclid sizes are measured in the VIS band and COSMOS2025 sizes from \gls{JWST} NIRCam imaging.}
 \label{fig:dp2_sersic_size_ratios}
 \end{figure}
 
@@ -317,7 +316,7 @@ Common causes of low-reliability \gls{DIA} Sources include low-quality \gls{Temp
 \plotone{dp2_cosmos_r_minus_i_gaap_pgauss}
 \caption{Comparison of $r-i$ colors measured with the \texttt{pgauss} \gls{algorithm} in the no-shear \gls{ShearObject} catalog and with 1\farcs0 \gls{GAaP} photometry in the matched \gls{Object} catalog in the \gls{COSMOS} field, as a function of $i$-band \texttt{pgauss} magnitude.
 The main panel shows the color difference (\gls{GAaP} $-$ \texttt{pgauss}) in mmag, with the density of objects shown as shaded hexagonal bins and individual objects shown as points in sparsely populated regions.
-The solid black line shows the running median and the dashed lines show the running $\sigma_{\rm MAD}$; the dotted line marks zero difference.
+The dotted line marks zero difference.
 The top and right panels show the distributions of $r$-band magnitude and color difference, respectively. \label{fig:dp2_shear_pgauss_gaap}}
 \end{figure}
 
