@@ -352,11 +352,11 @@ Second, synthetic sources injected close to an image region with certain pixel f
 This behavior is intentional because many sources close to such masked regions are bogus detections originating from subtraction artifacts.
 We therefore create a more representative ``filtered'' sample by excluding both blended synthetic sources and synthetic sources within 7\arcsec\ of a pixel with any of \texttt{INTERPOLATED}, \texttt{SATURATED}, \texttt{BAD}, \texttt{SATURATED\_TEMPLATE}, or \texttt{SPIKE} set.
 
-In Fig. \ref{fig:dp2_dia_fakes_completeness}, we show the fraction of recovered synthetic sources as a function of injected \gls{SNR}, for each filter and for each type of injection (visit, template, and variable).
-To characterize the completeness, we fit a logistic function to the fraction of recovered synthetic sources as a function of injected \gls{SNR}.
-We do this jointly for all bands, and separately for each type of injection (visit, template, and variable), both for the nominal sample and for the filtered sample.
-For the nominal sample, the completeness ranges from 94\% to 96\% across bands and injection types, with variable-source injections the least complete in every band.
-Removing the two known causes of failed recovery raises the completeness to 97--99\% for the filtered sample.
+\figref{fig:dp2_dia_fakes_completeness} shows the fraction of recovered synthetic sources as a function of injected \gls{SNR} for each type of injection (visit, template, and variable).
+To characterize the completeness, we fit a logistic (sigmoid) function to the fraction of recovered synthetic sources as a function of injected \gls{SNR}.
+We do this jointly for all bands, and separately for each type of injection, both for the nominal sample and for the filtered sample.
+For the nominal sample, the fitted asymptotic completeness ranges from 94\% to 96\% across injection types, with variable-source injections the least complete.
+Removing the two known causes of failed recovery raises the asymptotic completeness to 97--98\% for the filtered sample.
 In all cases, 50\% completeness is reached at an injected \gls{SNR} of 4.8--5.0, consistent with the $5\sigma$ detection threshold applied to the difference images (\secref{sec:drp-variabletransient-dia}).
 
 \begin{figure*}
