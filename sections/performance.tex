@@ -46,8 +46,10 @@ On the combined flat fields, these tree rings have amplitudes less than 0.1\%.
 We would like to fully characterize these tree rings so we can properly correct for them as part of the flat-fielding step.
 Although not formally a ``sensor anomaly,'' there is evidence that the ``comb pattern'' of bright glints at the edge of the detectors is a result of light entering the detector from the side due to small height differences in the installed detectors.
 This feature is observed most often in $y$ or in images with higher \gls{background} levels, with the length and intensity varying with the light source.
-A more complete survey of these features is needed, but a sampling of science images shows glints up to 100 pixels from the edge, and with amplitudes between 10 and 50 electrons.
-This may not be easily corrected, and so an additional detection and edge masking process needs to be created to remove affected areas.
+The most extreme of these glints can have amplitudes above 10{,}000 electrons and stretch up to $\sim$\,500\,pixels from the detector edge.
+Glints of this magnitude are rare, as they require a sufficiently bright star to fall on a narrow region between detectors; a sampling of science images shows that more typical glints extend up to 100 pixels from the edge, with amplitudes of 10--50 electrons.
+A complete survey of these features is still needed.
+These glints may not be easily corrected, and so an additional detection and edge masking process needs to be created to remove affected areas.
 
 Finally, we identified an unexpected fringing signal in the $z$ and $y$ filters, where the flat correction imprinted a fringe pattern onto the science image.
 This indicates that the \gls{calibration} system creates images that have a fringe signal, but that the on-sky observations do not.
