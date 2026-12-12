@@ -158,7 +158,7 @@ service = discovery.get_tap_client()
 assert service is not None
 
 query = """
-SELECT TOP 1000000
+SELECT
 objectId, coord_ra, coord_dec,
 u_psfMag,u_psfMagErr,u_extendedness,u_psfFlux_flag,u_extendedness_flag,u_psfFlux,u_psfFluxErr,u_pixelFlags_saturatedCenter,
 g_psfMag,g_psfMagErr,g_extendedness,g_psfFlux_flag,g_extendedness_flag,
@@ -211,21 +211,17 @@ coords = SkyCoord(
 results["l"] = coords.galactic.l.deg
 results["b"] = coords.galactic.b.deg
 
-# --- Subsample ---
-idx = np.random.choice(len(results), size=300000, replace=False)
-subset = results[idx]
-
-gr = subset["g_psfMag"] - subset["r_psfMag"]
-ri = subset["r_psfMag"] - subset["i_psfMag"]
-iz = subset["i_psfMag"] - subset["z_psfMag"]
-ug = subset["u_psfMag"] - subset["g_psfMag"]
-usnr = subset["u_psfFlux"] / subset["u_psfFluxErr"]
-b = subset["b"]
+gr = results["g_psfMag"] - results["r_psfMag"]
+ri = results["r_psfMag"] - results["i_psfMag"]
+iz = results["i_psfMag"] - results["z_psfMag"]
+ug = results["u_psfMag"] - results["g_psfMag"]
+usnr = results["u_psfFlux"] / results["u_psfFluxErr"]
+b = results["b"]
 
 umask = (
     (usnr > 50)
-    & (subset["u_psfFlux_flag"] == 0)
-    & (subset["u_pixelFlags_saturatedCenter"] == 0)
+    & (results["u_psfFlux_flag"] == 0)
+    & (results["u_pixelFlags_saturatedCenter"] == 0)
 )
 
 panels = [
@@ -311,7 +307,7 @@ segments = [
     ),
 ]
 
-rmag = np.ma.filled(subset["r_psfMag"], np.nan).astype(float)
+rmag = np.ma.filled(results["r_psfMag"], np.nan).astype(float)
 
 # Fitted segments to draw on each panel:
 # (x ends, y ends, half width of the fitted region, label, side).
