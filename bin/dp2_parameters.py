@@ -99,7 +99,13 @@ def ddfMagLimsFromTable(params: DP2Parameters) -> DP2Parameters:
                 continue
             for band, cell in zip(BANDS, parts[1:]):
                 try:
-                    params = addParameter(params, f"cosmos{band}maglim", f"{float(cell):.2f}", unit="mag", print_unit=False)
+                    params = addParameter(
+                        params,
+                        f"cosmos{band}maglim",
+                        f"{float(cell):.2f}",
+                        unit="mag",
+                        print_unit=False,
+                    )
                 except ValueError:
                     pass
             break
@@ -129,7 +135,13 @@ def svWideMagLimsFromTable(params: DP2Parameters) -> DP2Parameters:
                 continue
             for band, cell in zip(BANDS, parts[1:]):
                 try:
-                    params = addParameter(params, f"svcore{band}maglim", f"{float(cell):.2f}", unit="mag", print_unit=False)
+                    params = addParameter(
+                        params,
+                        f"svcore{band}maglim",
+                        f"{float(cell):.2f}",
+                        unit="mag",
+                        print_unit=False,
+                    )
                 except ValueError:
                     pass
             break
@@ -250,22 +262,33 @@ def observingQuality(params: DP2Parameters) -> DP2Parameters:
     """
     log.info("Adding observing quality parameters...")
 
-    visit_detector_table = butler.get("visit_detector_table",
-                                      storageClass="DataFrame",
-                                      parameters={
-                                          "columns": ["detectorId", "visitId", "band",
-                                                      "psfSigma", "seeing", "nPsfStar"]
-                                      }
-                                      )
+    visit_detector_table = butler.get(
+        "visit_detector_table",
+        storageClass="DataFrame",
+        parameters={
+            "columns": [
+                "detectorId",
+                "visitId",
+                "band",
+                "psfSigma",
+                "seeing",
+                "nPsfStar",
+            ]
+        },
+    )
     visit_detector_table["psfFwhm"] = visit_detector_table["psfSigma"] * 2.355 * 0.2
 
     # TODO The computation needs to be added to this script
-    params = addParameter(params,"niqdetectors", float(4,935,467))
+    params = addParameter(params, "niqdetectors", float(4, 935, 467))
     params = addParameter(params, "psfsigmaminut", float(0.3), unit="px", sig=2)
-    params = addParameter(params, "bestimagequalitypone", float(0.66), unit="\\arcsec", sig=2)
+    params = addParameter(
+        params, "bestimagequalitypone", float(0.66), unit="\\arcsec", sig=2
+    )
 
     # Quality cuts: require a minimum number of PSF stars and a physical seeing floor
-    mask = (visit_detector_table["nPsfStar"] > 100) & (visit_detector_table["seeing"] >= 0.35)
+    mask = (visit_detector_table["nPsfStar"] > 100) & (
+        visit_detector_table["seeing"] >= 0.35
+    )
     good = visit_detector_table[mask]["psfFwhm"].dropna()
 
     # No longer use the best - use the 0.1\% above
@@ -295,7 +318,6 @@ def observingQuality(params: DP2Parameters) -> DP2Parameters:
 
         # medSeeing per band group (per SRD)
         groups = {"gri": "gri", "riz": "riz", "uzy": "uzy"}
-        membership = {b: [g for g in groups if b in g] for b in "ugrizy"}
         # Hard-coded per-group medians (arcsec); to replace with the calculation
         groupSeeing = pd.Series([1.179, 1.144, 1.161], index=list(groups))
         for group in groupSeeing.index:
@@ -500,6 +522,7 @@ def skymapData(params: DP2Parameters) -> DP2Parameters:
     params = addParameter(params, "npatchpixx", npatchpixx)
     params = addParameter(params, "npatchpixy", npatchpixy)
     params = addParameter(params, "coaddpixsize", coaddpixsize, unit="\\arcsec", sig=2)
+    params = addParameter(params, "coaddside", f"{fovx * 60:.1f}", unit="\\arcmin")
 
     wcs = tract.getWcs()
     patchInfo = tract.getPatchInfo((5, 5))

@@ -2,8 +2,8 @@
 \label{sec:data_products}
 In this section we describe the data products that are included in DP2.
 Data rights holders can access all of these data products via one or more of the data services outlined in \secref{sec:data_services}.
-For programmatic reasons, the precise names of the data product can differ slightly depending on which data service is being used to retrieve them.
-For this reason, we use descriptive names throughout this section and provide their equivalent names used in the data services in \tabref{tab:dp2_datasetnames}.
+Data product names can differ slightly between data services.
+We therefore use descriptive names throughout this section and give the corresponding names used in each data service in \tabref{tab:dp2_datasetnames}.
 We note that some data products are not available in all data services; such cases are indicated in \tabref{tab:dp2_datasetnames}.
 
 \input{tables/datasetnames}
@@ -13,12 +13,13 @@ As with \gls{DP1}, all the data products described in this section fall under on
 	\item Science Images, including pre-processed Raw Images, \glspl{Visit Image}, and Deep Coadd images;
 	\item Catalogs of astrophysical Sources and Objects detected and measured in the aforementioned science images.
 	      We also provide the reference catalog that was constructed to astrometrically and photometrically calibrate the data during processing;
-	\item Maps, including Survey Property maps that characterize observing conditions and \gls{HiPS} maps that provide non-science-grade visualizations of the data;
+	\item Maps, including Survey Property maps (\secref{sssec:propertymaps}) that characterize observing conditions and \gls{HiPS} maps (\secref{sssec:hipsmaps}) that provide non-science-grade visualizations of the data;
 	\item Ancillary Data Products, such as the values of the \gls{configuration} parameters that were used during data processing, processing logs, and \gls{calibration} data products;
 	\item Metadata, in the form of tables containing information about each visit and visit image, such as visit pointing coordinates, exposure times, and data quality summary statistics.
 \end{itemize}
 
-We expect Science Images and Catalogs to be the most commonly used categories for science, while Maps, Ancillary Data Products, and Metadata remain important for facilitating science exploitation via visual inspection, as well as for transparency, \gls{EPO}, media, and citizen-science activities such as Zooniverse.
+We expect Science Images and Catalogs to be the most commonly used categories for science.
+Maps, Ancillary Data Products, and Metadata help to facilitate science exploitation via visual inspection, to document how the data were obtained and processed, and to support \gls{EPO}, media, and citizen-science activities such as Zooniverse.
 While the categories of data products in \gls{DP2} are the same as in \gls{DP1}, this second Data Preview contains a wider range of data product types compared to \gls{DP1}.
 This is principally due to the \gls{LSST} science pipelines being in a more mature state than for \gls{DP1}.
 Data product types that are new to \gls{DP2} are identified as such in their descriptions below.
@@ -29,29 +30,29 @@ The tracts are arranged in rings of constant \gls{DEC}, starting at the southern
 The skymap that was generated for \gls{DP2} processing contains a total of \ntracts tracts spanning the whole sky, \ncoveredtracts of which were covered during the science validation observing campaign, including the small field surveys.
 Each \gls{DP2} \gls{tract} is a square of side length $\sim$\tractside and covers approximately \tractarea.
 Each \gls{tract} contains \npatchx $\times$ \npatchy patches.
-The number and dimensions of the tracts and patches is the same as that used in \gls{DP1}.
+The locations and dimensions of the tracts and patches in \gls{DP2} are identical to those in \gls{DP1}.
 Tracts are defined to have equal area, and so the amount by which neighboring tracts overlap varies with \gls{DEC}, with tracts near the celestial poles overlapping more than those near the celestial equator.
 The minimum overlap between tracts is \tractoverlap.
 Within a \gls{tract}, the overlap between neighboring patches is a constant \patchoverlap on each side, i.e., each \gls{patch} extends \patchoverlap beyond its uniquely covered region on every side.
 As a result, each \gls{patch} covers an area of \patcharea, which is larger than the \gls{tract} area divided by the number of patches in a \gls{tract}.
 Excluding overlap, a patch has a side length of \patchside, meaning the area covered uniquely by a single \gls{patch} is \patchareanooverlap.
 
-Although the \gls{tract} and \gls{patch} configuration is unchanged between \gls{DP1} and \gls{DP2}, the two skymaps differ at the cell level for Deep Coadds.
 Patches are further subdivided into cells for the sole purpose of enabling the construction of cell-based coadds with a continuous \gls{PSF} (\secref{sssec:coadds}).
-Unlike patches, cells are not exposed to the user, and one cannot specify nor retrieve an individual ``cell'' from an image.
-Instead, cells are used during the construction of  what are termed cell-based coadds.
 A region of an input image is included in a given cell if, and only if, it covers the entire cell.
 This guarantees that every pixel within a cell is built from exactly the same set of input images, so the \gls{PSF} is well-defined and effectively constant across the cell, with discontinuities confined to the cell boundaries.
-Such cell-based coaddition was not implemented during the production of \gls{DP1}, and was only used to produce the Deep Coadds in \gls{DP2}.
-\gls{Template} Coadds in \gls{DP2} do not utilize cells.
+Unlike patches, cells are not exposed to the user, and one cannot specify nor retrieve an individual ``cell'' from an image.
+Although the \gls{tract} and \gls{patch} configuration is unchanged between \gls{DP1} and \gls{DP2}, the two skymaps differ at the cell level.
+Cell-based coaddition was not implemented during the production of \gls{DP1}, and in \gls{DP2} it was used only to produce the Deep Coadds; \gls{Template} Coadds in \gls{DP2} do not utilize cells.
+Future Data Releases are expected to extend aspects of the cell-based approach to \gls{Template} Coadds.
+However, precisely how cells are used, including for Deep Coadds, remains subject to change.
 In the case of \gls{DP2} Deep Coadds, there are \ncellx $\times$ \ncelly cells per \gls{patch}, including the \gls{patch} overlap region (the \gls{patch} overlap region is \ncellpatchoverlap wide).
 There is no overlap between neighboring cells.
 
 \subsection{Science Images}
 \label{ssec:scienceimages}
 Science images are images taken with the intent of scientific analysis of astronomical objects, as opposed to \gls{calibration} images (e.g., bias, darks, flats) or engineering images, which serve to calibrate or test the instrument and telescope regardless of whether they happen to be pointed at the night sky.
-\gls{DP2} provides all images in the acquisition and processing chain, from the raw, unprocessed science and \gls{calibration} images through to fully calibrated visit images, coadds, and template images.
-Most science analyses will start from the Deep Coadd images and the single-\gls{epoch} \glspl{Visit Image}.
+\gls{DP2} provides all images in the acquisition and processing chain, from the raw, unprocessed science and \gls{calibration} images through to fully calibrated visit images, coadds, and template images; engineering images are not included (\secref{sec:science_program}).
+While most science analyses will use the catalogs provided in \gls{DP2} (\secref{ssec:catalogs}), analyses of the images themselves should start from the Deep Coadd images, the single-\gls{epoch} \glspl{Visit Image}, or, for time-domain science, the Difference Images.
 While it is possible for users to recreate their own \glspl{Visit Image} from the raw and \gls{calibration} data, we do not expect anyone will need to do so.
 One important difference between DP1 and DP2 is the format of the Science Images \citep[][]{2026SPIE14155E..17B}.
 In the case of \gls{DP2}, the format of the datasets are such that they are more compatible with external packages, in particular Astropy.
@@ -62,7 +63,7 @@ It is, however, straightforward to convert back to ``legacy'' \gls{DP1}-style da
 Raw Images are produced by the camera following an exposure.
 They are the initial input science images to the pipelines and have not undergone any processing.
 Each active detector in \gls{LSSTCam} (\secref{ssec:lsstcam}) produces one \gls{Raw Image} per exposure.
-Each exposure therefore results in up to \nactivedetectors Raw Images (where the 1 non-functional detector and 8 heavily vignetted detectors are excluded), although some exposures taken during the observing campaign resulted in fewer than \nactivedetectors Raw Images due to the problematic detectors described in \secref{sec:commissioning} and occasional readout failures.
+Each exposure therefore results in up to \nactivedetectors Raw Images (where the one non-functional detector and eight heavily vignetted detectors are excluded), although some exposures taken during the observing campaign resulted in fewer than \nactivedetectors Raw Images due to the problematic detectors described in \secref{sec:commissioning} and occasional readout failures.
 %The \nexposures exposures taken during {\bf \color{red} XXX} resulted in a total of \nraws raw images, all of which are included in DP2.
 % A breakdown of the number of raw images per field and per band is given in table \tabref{tab:rawbreakdown}.
 
@@ -86,37 +87,45 @@ As such, there are up to \nactivedetectors \glspl{Visit Image} for each of the e
 During \gls{ISR}, the science processing \gls{pipeline} removes the overscan regions from the input raw images.
 The \glspl{Visit Image} therefore only contain the pixels that were exposed during the observation: \nitlpixx $\times$ \nitlpixy pixels in the case of the \gls{ITL} detectors, and \netvpixx $\times$ \netvpixy pixels in the case of the \gls{E2V} detectors.
 Unlike raw images, \glspl{Visit Image} consist of three image planes: a science image plane, a variance plane, and a mask plane.
-The science image plane contains the processed pixel values and the variance plane contains the variance of each corresponding pixel;  values are reported in units of nJy and nJy$^2$ respectively.
+The science image plane contains the processed pixel values and the variance plane contains the estimated variance of each corresponding pixel; values are reported in units of nJy and nJy$^2$, respectively.
 The mask image indicates pixels that are flagged for various different reasons, such as saturated pixels, pixels associated with detected sources, bad pixels, etc.
+The mask planes and their definitions are listed in the \gls{DP2} release documentation.\footnote{\nolinkurl{https://dp2.lsst.io/products/masks/index.html}}
 All three image planes contain the same number of pixels in each dimension.
 
-There are a total of \nvisitimages Visit Images in DP2, meaning that $\approx7\%$ of Raw Images did not result in a Visit Image. None of the Raw Images taken on 2026-01-03 were processed, because no suitable calibration images were available; these account for $\approx14\%$ of the Raw Images without a Visit Image. Of the remainder, a small number ($\approx0.3\%$) were rejected as unprocessable during \gls{ISR} (\secref{sec:drp-singlevisit-calibrationisr}). The rest did not result in a Visit Image because of a failure in characterizing the PSF ($\approx40\%$), in photometric calibration ($\approx35\%$) or in astrometric calibration ($\approx12\%$), or in more than one of these ($\approx12\%$). The most common recorded reason for these failures was a lack of suitable stars in the image.   
+There are a total of \nvisitimages Visit Images in DP2, meaning that $\approx7\%$ of Raw Images did not result in a Visit Image.
+None of the Raw Images taken on 2026-01-03 were processed, because no suitable calibration images were available; these account for $\approx14\%$ of the Raw Images without a Visit Image.
+Of the remainder, a small number ($\approx0.3\%$) were rejected as unprocessable during \gls{ISR} (\secref{sec:drp-singlevisit-calibrationisr}).
+The rest did not result in a Visit Image because of a failure in characterizing the PSF ($\approx40\%$), in photometric calibration ($\approx35\%$) or in astrometric calibration ($\approx12\%$), or in more than one of these ($\approx12\%$).
+The most common recorded reason for these failures was a lack of suitable stars in the image.
 
 \subsubsection{Coadds}
 \label{sssec:coadds}
 \gls{Visit} Images covering the same \gls{patch} of sky (as defined by the skymap) in the same band are combined to form coadd images.
-Two different types of coadd images are included in DP2: Deep Coadds and \gls{Template} Coadds,
-Each type of coadd image is produced via the same general process (\secref{sec:drp-multivisit-coaddition}):  \gls{Visit} Images are selected by \gls{patch}, band, and image quality, warped onto a common pixel grid, and combined as a weighted mean with inverse-variance weights (\secref{sec:drp-multivisit-coaddition}).
+Two different types of coadd images are included in DP2: Deep Coadds and \gls{Template} Coadds.
+Each type of coadd image is produced via the same general process (\secref{sec:drp-multivisit-coaddition}): \gls{Visit} Images are selected by \gls{patch}, band, and image quality, warped onto a common pixel grid, and combined as a weighted mean with inverse-variance weights.
 The main differences that distinguish each type of coadd are the selection of the \glspl{Visit Image}, and that Deep Coadds are cell-based in DP2 (see the introduction of this section), whereas Template Coadds are not.
 As a result, the structure of the datasets is the same for each type: each coadd contains three planes corresponding to the science image plane (i.e., the coadd image), the variance plane, and the mask plane, with all three containing the same number of pixels in each dimension.
-The pixel values of the science image and variance planes are reported in units of nJy and nJy$^2$, respectively.
-Up to two different \gls{background} models are included in the coadd datasets: the \gls{background} that was subtracted to create the final coadd and, in the case of the $gri$ band Deep Coadds, a \gls{background} that can be added-back to create ``Visualization Coadds'' which, while not recommended for science, can be useful for visualization.
+As in the \glspl{Visit Image}, the pixel values of the science image and variance planes are reported in units of nJy and nJy$^2$, respectively.
+Up to two different \gls{background} models are included in the coadd datasets.
+The first is the \gls{background} that was subtracted to create the final coadd.
+The second, included only for the $gri$-band Deep Coadds, is a \gls{background} that can be added back to create ``Visualization Coadds''.
+These are not recommended for science, but are better suited to display.
 Each coadd also contains a position-dependent \gls{PSF} model, WCS information, plus various other \gls{metadata}.
 
 \input{tables/deepcoaddselection}
 
 The same skymap was used for each type of coadd in DP2, meaning they all cover the same on-sky area, including some overlap with their neighboring coadds (see the introduction to this section).
-A single coadd, irrespective of type, contains \npatchpixx $\times$ \npatchpixy equal-sized square pixels, including overlap; each pixel is \coaddpixsize on each side.
+A single coadd, irrespective of type, contains \npatchpixx $\times$ \npatchpixy equal-sized square pixels, including overlap; each pixel is \coaddpixsize on each side, so a coadd spans \coaddside $\times$ \coaddside on the sky.
 There are up to six coadds of each type per \gls{patch} - one for each of the six \gls{LSSTCam} bands.
 While the sky coverage of coadds is similar between types and bands, they are not exactly the same due to the different \gls{Visit Image} selection functions for each type, and differences in sky coverages in each band.
 
 The number of \gls{Visit} Images that contribute to a coadd varies across the \gls{patch}.
-This is true even if a \gls{patch} is fully covered by all the visits that targeted that area because of the presence of chip gaps between neighboring detectors.
+This is true even if a \gls{patch} is fully covered by all the visits that targeted that area, because of the chip gaps between neighboring detectors and the dithering of pointings between visits (\secref{sssec:deep_survey}), which changes where those gaps fall on the sky.
 The Survey Property maps (see \secref{sssec:propertymaps}) can be consulted to gain an insight into the total exposure time, and thus the number of contributing \glspl{Visit Image}, at any point within a coadd.
 Since each coadd image always covers an entire \gls{patch}, it is not uncommon for regions of a coadd image to have zero \gls{Visit Image} coverage.
 This is especially the case on the edges of an observed field.
 While such regions may contain pixels with apparently valid values (i.e., nonzero or non-\texttt{NaNs}), they will be flagged as \texttt{NO\_DATA} in the mask image plane.
-It is therefore crucial that the mask image plane is consulted when analyzing any type of coadd.
+It is therefore crucial that the mask image plane be consulted when analyzing any type of coadd.
 
 \paragraph{Deep Coadds}
 Deep Coadds are optimized for depth and reach fainter magnitudes than the \gls{Template} Coadds.
@@ -140,7 +149,7 @@ The reference image should therefore have as small a \gls{PSF} as possible while
 Of the visits that meet these criteria, the \templatecoaddfrac that cover a given \gls{patch} in a given band with the smallest median PSF are selected for coaddition.
 If that \templatecoaddfrac corresponds to fewer than \mintemplatecoaddvi visits (i.e., there are fewer than \minmultipletemplatecoaddvi visits that cover the region in a given band), then the \mintemplatecoaddvi visits with the smallest median PSFs are selected.
 If there are fewer than \mintemplatecoaddvi visits covering a \gls{patch} with a given band, then all visits that meet the above PSF FWHM and sky transparency criteria are selected.
-This strategy optimizes for image quality in regions that are well-covered by visits, while also ensuring good \gls{Template} Coadd coverage in regions that have poor visit coverage.
+This strategy optimizes for image quality in regions that are well-covered by visits, while also ensuring some \gls{Template} Coadd coverage in regions that have poor visit coverage.
 Following the selection of visits, a second round of selection is applied at the detector level.
 These per-detector selection criteria are summarized in \tabref{tab:deepcoadd_detector_selection}.
 %Of the {\bf \color{red} npvi} in DP2, {\bf \color{red} ntemplatecoaddpvi} are selected to be used to create Template Coadds.
@@ -159,7 +168,10 @@ The outcome of the real/bogus classifier is included in the DIA \gls{Source} cat
 Like \gls{Visit} Images, Difference Images also consist of three image planes: a science image plane, a variance plane, and a mask plane (see \secref{sssec:visitimages} for a description of each plane).
 The pixel values of the science image and variance planes are reported in units of nJy and nJy$^2$, respectively.
 
-There are a total of \ndifferenceimages Difference Images in DP2, compared with \nvisitimages Visit Images. Most of this shortfall ($\approx93\%$) consists of Visit Images with no Template Coadd coverage, for which no Difference Image can be made. The large majority of these ($\approx95\%$) were taken during the Early Operations period (\secref{ssec:early_ops}). The remainder are Visit Images for which image subtraction failed.
+There are a total of \ndifferenceimages Difference Images in DP2, compared with \nvisitimages Visit Images.
+Most of this shortfall ($\approx93\%$) consists of Visit Images with no Template Coadd coverage, for which no Difference Image can be made.
+The large majority of these ($\approx95\%$) were taken during the Early Operations period (\secref{ssec:early_ops}).
+The remainder are Visit Images for which image subtraction failed.
 
 % \paragraph{Pretty Coadds}
 % Are these only going to be accessible via the HiPS viewer?
@@ -171,10 +183,11 @@ Catalogs contain data for detections in the images described in \secref{ssec:sci
 Observatory-produced \gls{metadata} tables are described in \secref{ssec:metadata}.
 Rubin adopts a naming convention in which  the term ``object'' refers to an astrophysical object, whereas the term ``source'' refers to a single-\gls{epoch} detection of that object.
 As such, sources are associated with detections in single-\gls{epoch} \glspl{Visit Image} and Difference Images, whereas objects are associated with detections in multiepoch coadds.
-To avoid duplication in overlap regions (see the introduction to this section), only objects whose centroids are within the inner (i.e., non-overlapping) region of the patch in which it was measured, and which the skymap assigns to that patch's tract (in the case of overlapping tracts) are retained in the user-facing catalogs.
+To avoid duplication in overlap regions (see the introduction to this section), only objects whose centroids are within the inner (i.e., non-overlapping) region of the patch in which they were measured are retained in the user-facing catalogs.
+Where neighboring tracts overlap, an object measured in more than one tract is retained only from the tract to which the skymap assigns it.
 Photometric quantities in catalogs are stored as fluxes rather than magnitudes, with fluxes measured in nanojanskies (1\xspace nJy = $10^{-35}\xspace$ W$\xspace$m$^{-2}$Hz$^{-1}$).
 Fluxes are preferred for multiepoch observations, as they can be averaged across epochs, unlike magnitudes.
-Additionally, \gls{flux} measurements on difference images (\secref{ssec:scienceimages}) are computed relative to a template and can therefore be negative, particularly for faint sources in the presence of noise.
+Additionally, \gls{flux} measurements on difference images (\secref{ssec:scienceimages}) are computed relative to a template and can therefore be negative, particularly for faint sources in the presence of noise or for sources that are fainter than they were in the template.
 
 The \gls{DP2} catalogs each vary in terms of their specific columns but most contain: one or more unique identification numbers, positional information, multiple types of \gls{flux} measurements (e.g., aperture fluxes, \gls{PSF} fluxes, Gaussian fluxes, etc.), and a series of Boolean flags indicating characteristics such as saturation or cosmic-ray contamination for each source or object.
 The solar system catalogs SSObject and SSSource deviate from this general structure in that they instead contain asteroid-specific information for observed solar system objects.
@@ -188,13 +201,10 @@ Similarly for \gls{flux} measurements using difference algorithms, e.g., \texttt
 All of the catalog types that were released as part of DP1 have been retained in DP2, although in some cases additional columns have been added for DP2; we highlight prominent additional columns in the subsections below.
 There are also a number of additional catalogs in \gls{DP2} that do not have \gls{DP1} equivalents.
 Throughout this section, we provide high-level overviews of the contents of each catalog, rather than listing and describing each column.
-Instead, full searchable catalog schemas, including column descriptions, are provided at \url{https://sdm-schemas.lsst.io/}.
+Full searchable catalog schemas, including column descriptions, are provided at \url{https://sdm-schemas.lsst.io/}.
 
 All catalogs except the Calibration Reference Catalog \citep[][]{DMTN-277} are stored in the Qserv database (\secref{sssec:qserv}) and accessible via \gls{TAP}, with an online DP2 catalog schema available at \url{https://sdm-schemas.lsst.io/dp2.html}.
 Catalog data are also accessible via the Data \gls{Butler} (see \secref{sssec:data_butler}).
-
-% The following sections need reordering; they are currently in the order that appears on:
-% https://rubinobs.atlassian.net/wiki/spaces/DM/pages/1794637895/Baby+DP2+Butler+data+products
 
 \subsubsection{Source}
 \label{sssec:source}
@@ -276,10 +286,12 @@ Should the average position of a candidate have no other candidate within 2\arcs
 
 The Isolated Star Stellar Motions catalog provides a best-fit position (\texttt{ra, dec}), proper motion in $\rm mas\,yr^{-1}$ (\texttt{raPM, decPM}), and parallax in mas at a reference \gls{epoch}; the \texttt{raPM} parameter already includes the $\cos(\gls{DEC})$ factor.
 The reference epoch in \gls{MJD} is included as a column (\texttt{epoch}) in the catalog.
-An isolated star's proper motion and parallax are calculated by fitting its position across all per-visit detections, plus any detection in our \gls{calibration} reference catalog (\secref{sssec:referencecatalog}) that is matched to within 0\farcs1 of the star's average position.
+An isolated star's proper motion and parallax are calculated by fitting its position across all per-visit detections (\secref{sssec:drp-calibration-astrometry}), plus any detection in the Calibration Reference Catalog (\secref{sssec:referencecatalog}) that is matched to within 0\farcs1 of the star's average position.
+The astrometry in the reference catalog is taken from \gls{Gaia} \gls{DR3}; because the time span of the \gls{DP2} observations is less than 100 days for most tracts, the \gls{Gaia} measurements dominate the proper motion and parallax constraints for the stars that have them.
+The measurements should therefore be regarded as indicative of what future Data Releases will provide rather than as a basis for detailed analyses (\secref{ssec:stellarmotionsperformance}).
 The catalog also contains $1\sigma$ uncertainties for each of the five aforementioned positional parameters (five columns: \texttt{raErr, decErr, raPMErr, decPMErr, parallaxErr}), plus a further ten columns containing off-diagonal covariance parameters (\texttt{$\ast\_\ast\_$Cov}, e.g, \texttt{ra\_raPM\_Cov}, \texttt{raPM\_parallax\_Cov}).
 
-All isolated stars have an entry in the Isolated Star Stellar Motion catalog, although no attempt is made to fit the time-varying positions of stars that are detected in fewer than 3 epochs and which do not have a matched counterpart in the reference catalog.
+All isolated stars have an entry in the Isolated Star Stellar Motion catalog, although no attempt is made to fit the time-varying positions of stars that are detected in fewer than three epochs and that do not have a matched counterpart in the reference catalog.
 In such cases the positional information, including uncertainties, are reported as \texttt{NaN}.
 Every entry in the Isolated Star Stellar Motion catalog has a unique identification number and, in cases where a match to the reference catalog has been identified, the unique identification of the matched reference source.
 
@@ -287,25 +299,32 @@ The Isolated Star Stellar Motions catalog contains \nisolatedstars entries.
 
 \subsubsection{Shear Object}
 \label{sssec:objectshear}
-The Shear \gls{Object} catalog contains object shape measurements in five different shear steps or ``counterfactual'' images: one in which no shear (\texttt{ns}) has been applied, and four in which an artificial linear shear has been introduced to the image (\texttt{1p, 1m, 2p, 2m}).
-The artificial shears are in four different directions: 1p is along the image x-direction, 1m is along the y-direction, 2p is along the 45 degree diagonal, 2m is along the 135 degree diagonal.
+Weak gravitational lensing by large-scale structure introduces small, coherent distortions (shears) in the observed shapes of galaxies.
+Measuring these shears requires calibrating how the measured galaxy shapes respond to the true gravitational shear, a response that is affected by the \gls{PSF}, by noise, and by the dependence of object detection and selection on the shear itself.
+This response can be measured directly from the data by making several copies of each image, each with a small, known artificial shear applied to mimic the effect of lensing, and measuring how the shapes of the detected objects change between them.
+The Shear \gls{Object} catalog is produced with the metadetection algorithm \citep[][]{2020ApJ...902..138S,2023arXiv230303947S}, which extends metacalibration \citep[][]{2017arXiv170202600H,2017ApJ...841...24S} by repeating object detection on every copy, so that the measured response also includes the effect of the shear on which objects are detected and selected (\secref{sec:drp-multivisit-shearobject}).
 
-Two measurement algorithms (\textit{gauss} and \textit{pgauss}) are run on each of the five different counterfactuals, one for measuring shapes and the other for fluxes.
+The catalog contains object shape measurements in five shear steps: four sheared copies of each image (\texttt{1p, 1m, 2p, 2m}), which are used to compute the response, and one copy to which no shear has been applied (\texttt{ns}), on which the shear itself is measured.
+All five copies are made before any detection or measurement, by deconvolving the whole image by its \gls{PSF}, applying the shear (if any), and reconvolving with a new \gls{PSF}, so even the no-shear copy is not identical to the original image.
+The artificial shears are in four different directions: 1p is along the image x-direction, 1m is along the y-direction, 2p is along the 45 degree diagonal, 2m is along the 135 degree diagonal.
+The x and y directions are those of the coadd pixel grid, and are aligned with the east--west and north--south directions, respectively, with x increasing towards the west and y towards the north.
+
+Two measurement algorithms (\textit{gauss} and \textit{pgauss}) are run on each of the five shear steps, one for measuring shapes and the other for fluxes.
 The first approach is to fit a single \gls{2D} Gaussian jointly across the $r$-, $i$-, and $z$-band deep coadd images, with the ellipticity components in the image x-y (\texttt{gauss\_g1}) and diagonal (\texttt{gauss\_g2}) directions reported in the catalog.
 The second approach measures \gls{2D} Gaussian-weighted moments in the $g$, $r$, $i$, and $z$ bands (e.g., \texttt{r\_pgaussFlux}).
 Like the \gls{GAaP} fluxes in the \gls{Object} catalog, these are designed to provide consistent colors across bands rather than total fluxes; the second approach does not provide ellipticity measurements.
-There is one entry per object detected in each counterfactual, meaning a given object could result in up to five entries, depending on how many of the counterfactuals it is detected in at a significance of $>5\sigma$.\footnote{It is feasible for a marginal $5\sigma$ object in one counterfactual to be just below the $5\sigma$ detection threshold in another counterfactual.}
+There is one entry per object detected at $>5\sigma$ in each shear step, so a given object can have up to five entries.\footnote{The applied shear can affect detection: an object just above the $5\sigma$ threshold in one shear step can fall just below it in another.}
 
-In addition to the Gaussian shape measurements and their covariances, the Shear Object table also contains object positional information, fluxes measured from both the Gaussian fits and the Gaussian moments ($g$, $r$, $i$ and $z$ bands), \gls{PSF} shapes reported in the same x-y and diagonal directions as objects, a range of different flags.
-Each entry in the Shear Object catalog also has a unique identification number (\texttt{shearObjectId}), that uniquely identifies a given detection in a given counterfactual.
+In addition to the Gaussian shape measurements and their covariances, the Shear Object catalog also contains object positional information, fluxes measured from both the Gaussian fits and the Gaussian moments ($g$, $r$, $i$ and $z$ bands), \gls{PSF} shapes reported in the same x-y and diagonal directions as objects, a range of different flags.
+Each entry in the Shear Object catalog also has a unique identification number (\texttt{shearObjectId}), that uniquely identifies a given detection in a given shear step.
 
 The Shear \gls{Object} catalog contains \nshearobjects entries.
 
 \subsubsection{Solar System Source}
 \label{sssec:SSSource}
-The Solar System \gls{Source} catalog is derived from the Rubin observations.
+The solar system \gls{Source} catalog is derived from the Rubin observations.
 It contains one row per associated detection and links measured DIA \gls{Source} photometry and \gls{astrometry} to a predicted object in the Solar System Object catalog.
-As entries in the Solar System \gls{Source} catalog stem from the \gls{DIA} \gls{Source} catalog, they have all been detected at $>5\sigma$ significance in at least one band.
+As entries in the solar system \gls{Source} catalog stem from the \gls{DIA} \gls{Source} catalog, they have all been detected at $>5\sigma$ significance in at least one band.
 
 The \texttt{diaSourceId} can be used to identify corresponding detections in the \gls{DIA} Source catalog; each \texttt{diaSourceId} occurs at most once in the Solar System Source catalog.
 The \texttt{ssObjectId} or \texttt{designation} can be used to identify corresponding entries in the object-level catalogs (i.e., \gls{Solar System Object}, \gls{MPC} Orbit, Current Identifications, and Numbered Identifications).
@@ -316,16 +335,16 @@ State vectors are equatorial and evaluated at the light-emission (retarded) time
 The \texttt{ephVmag} field is an approximate predicted Johnson $V$ magnitude derived from the input catalog photometric parameters.
 It is not a prediction in the Rubin band of the associated detection, so comparisons to the measured $ugrizy$ photometry include both object color and phase-model differences.
 
-The Solar System \gls{Source} catalog contains \nsolarsystemsources entries for \nssobjects distinct objects.
+The solar system \gls{Source} catalog contains \nsolarsystemsources entries for \nssobjects distinct objects.
 
 
 \subsubsection{Solar System Object}
 \label{sssec:SSObject}
-Like the Solar System \gls{Source} catalog, the \gls{Solar System Object} catalog is also derived from Rubin observations.
+Like the solar system \gls{Source} catalog, the \gls{Solar System Object} catalog is also derived from Rubin observations.
 It contains one row per object and summarizes its observations, per-band photometric properties, including absolute magnitudes, and selected orbit-derived quantities.
 The Solar System Object catalog contains \nssobjects entries; one entry for each distinct observed object.
 There are 17,528 objects with a single associated detection, 31,873 with at most two, 212,181 with at least ten, and 7,293 with at least 100.
-The main belt dominates the distance and rate distributions, but the catalog includes 35 objects observed beyond 50\,\gls{au}, 765 source records at topocentric distances below 0.1\,\gls{au}, and 2,105 records with predicted rates above
+The main belt dominates the distributions of distance and of rate of motion on the sky, but the catalog includes 35 objects observed beyond 50\,\gls{au}, 765 source records at topocentric distances below 0.1\,\gls{au}, and 2,105 records with predicted on-sky rates of motion above
 $1\mathrm{\,\gls{deg}\,day^{-1}}$.
 The ecliptic-latitude range of the objects, $-69.4\degr$ to $+13.3\degr$, primarily reflects the southern \gls{DP2} \gls{footprint} rather than the intrinsic solar system distribution.
 
@@ -333,17 +352,17 @@ The ecliptic-latitude range of the objects, $-69.4\degr$ to $+13.3\degr$, primar
 
 The \gls{MPC} Orbit, Current Identifications, and Numbered Identifications catalogs are each auxiliary snapshots of tables in the \gls{MPC} PostgreSQL database.
 They provide reference catalogs for orbital information and object cross-identification, retaining the upstream \gls{MPC} semantics rather than being recomputed from \gls{DP2} observations.
-Their field definitions are documented in the \gls{MPC} \gls{schema} for the PostgreSQL tables replicated through the Small Bodies Node.\footnote{\url{https://docs.minorplanetcenter.net/mpc-ops-docs/data-and-services/replicated-tables-\gls{schema}/}}
+Their field definitions are documented in the \gls{MPC} \gls{schema} for the PostgreSQL tables replicated through the Small Bodies Node.\footnote{\url{https://docs.minorplanetcenter.net/mpc-ops-docs/data-and-services/replicated-tables-schema/}}
 The \gls{MPC} Orbits catalog records the \gls{MPC} orbit solution and associated fit information for designated objects.
 The Current Identifications catalog identifies primary and secondary provisional designations that refer to the same object, and the Numbered Identifications catalog connects an object's permanent number to
 its primary provisional designation.
 The former includes both self-mappings ($A=A$) and links among aliases ($A=B$); the latter also carries \gls{IAU} naming information when available.
 The \gls{MPC} Orbits catalog available at ingestion did not contain comets.
-Because the predictions used for association were generated from that snapshot, no comets were available to be associated with \gls{DP2} detections and none occur in the delivered Solar System \gls{Source} or Solar System Object catalogs.
+Because the predictions used for association were generated from that snapshot, no comets were available to be associated with \gls{DP2} detections and none occur in the delivered solar system \gls{Source} or Solar System Object catalogs.
 
-In the Solar System \gls{Source}, Solar System Object, and \gls{MPC} Orbits catalogs, \texttt{designation} denotes the unpacked primary provisional designation of the object.
-This was added to the delivered \gls{MPS} Orbits copy as an end-user convenience; there it is identical, row by row, to \texttt{unpacked\_primary\_provisional\_designation}.
-It therefore provides a readable and direct join key among the Solar System \gls{Source}, Solar System Object, \gls{MPC} Orbits catalogs, without requiring users to unpack \gls{MPC} designations.
+In the solar system \gls{Source}, Solar System Object, and \gls{MPC} Orbits catalogs, \texttt{designation} denotes the unpacked primary provisional designation of the object.
+This was added to the delivered \gls{MPC} Orbits copy as an end-user convenience; there it is identical, row by row, to \texttt{unpacked\_primary\_provisional\_designation}.
+It therefore provides a readable and direct join key among the solar system \gls{Source}, Solar System Object, \gls{MPC} Orbits catalogs, without requiring users to unpack \gls{MPC} designations.
 For query performance, users should nevertheless prefer to use integer identifiers such as \texttt{ssObjectId} to link catalogs wherever those identifiers are available, and use \texttt{designation} for readability or when an appropriate integer identifier is unavailable.
 
 The \gls{MPC} Orbit, Current Identifications and Numbered Identifications catalogs contain \nmpcorbits, \ncurrentidentifications and \nnumberedidentifications entries, respectively.
@@ -353,8 +372,8 @@ The \gls{MPC} Orbit, Current Identifications and Numbered Identifications catalo
 The Calibration Reference Catalog is used to perform astrometric and photometric \gls{calibration}.
 It is a whole-sky catalog built specifically for \gls{LSST} by combining data from multiple prior reference catalogs, since no single existing catalog had both the depth and coverage needed to calibrate \gls{LSST} data.
 It contains only stellar sources; individual catalog entries matched to \gls{LSST} detections during calibration are referred to as \emph{reference sources}.
-Full details on how the Calibration Reference Catalog was built are provided in \citet[][]{DMTN-277}.\footnote{In \citet[][]{DMTN-277}, the calibration reference catalog is referred to as ``The Monster''.}
-The same reference catalog was used for calibrating \gls{DP2} as for \gls{DP1}, but we prefer to include the same summary here over only providing a reference to that previous data preview.
+Full details on how the Calibration Reference Catalog was built are provided in \citet[][]{DMTN-277}.\footnote{In \citet[][]{DMTN-277}, the Calibration Reference Catalog is referred to as ``The Monster''.}
+The same reference catalog was used to calibrate \gls{DP1} \citep[][]{rtn-095}; we repeat its description here for completeness.
 
 For the \textit{grizy} bands, the input catalogs were (in order of decreasing priority): \gls{DES} Year 6 Calibration Stars \citep[][]{2023arXiv230501695R}; synthetic magnitudes generated from Gaia spectrophotometry (Gaia \glsunset{XP}\gls{XP}) \citep[][]{2023A&A...674A..33G}; the \gls{Pan-STARRS} 3PI survey \citep[][]{2016arXiv161205560C}; Data Release 2 of the Skymapper survey \citep[][]{2019PASA...36...33O}; and Data Release 4 of the \gls{VST} \gls{ATLAS} survey \citep[][]{2015MNRAS.451.4238S}.
 For the \textit{u} band, the input catalogs were (in order of decreasing priority): standard stars from \gls{SDSS} Data Release 16 \citep[][]{2020ApJS..249....3A}; Gaia \gls{XP} Synthetic Magnitudes \citep[][]{2023A&A...674A..33G}; and synthetic magnitudes generated using \gls{SLR}, which estimates the \textit{u}-band flux from the \textit{g}-band flux and \textit{g} - \textit{r} colors.
@@ -367,7 +386,8 @@ After collating the input catalogs and transforming the fluxes to the standard \
 This process generated a set of standard columns containing positional and \gls{flux} information, along with their associated uncertainties.
 
 Once the catalog was generated, it was converted into the format required by the \gls{LSST} Science Pipelines by following the instructions on \url{https://pipelines.lsst.io}.
-As part of the conversion process the full catalog is sharded into \ncalrefcat htm7 trixels, with each shard covering area of roughly \shardarea.
+As part of the conversion process, the full catalog is sharded, i.e., split into separate files, each covering a fixed region of the sky.
+These regions are the \ncalrefcat ``trixels'' (triangular pixels) at level 7 of the \gls{HTM}, a scheme that recursively divides the sphere into spherical triangles; each trixel covers roughly \shardarea.
 The sharded Calibration Reference Catalog is only available via the Data \gls{Butler} (\secref{sssec:data_butler}).
 
 % \subsubsection{Object Parent}
@@ -401,12 +421,12 @@ The names of the maps follow the pattern \texttt{deepCoadd\_<PROPERTY>\_consolid
 The maps themselves are stored in \texttt{HealSparse}\footnote{A sparse \gls{HEALPix} representation that efficiently encodes data values on the celestial sphere. \nolinkurl{https://healsparse.readthedocs.io}} format, and Survey Property maps are only accessible through the Data \gls{Butler} (\secref{sssec:data_butler}).
 
 \subsubsection{HiPS Maps}
+\label{sssec:hipsmaps}
 
 \gls{HiPS} maps, offer an interactive way to explore seamless, multiband tiles of the sky regions covered by \gls{DP2}, allowing for smooth panning and zooming.
-\gls{DP2} provides multiband \gls{HiPS} images created by combining data from individual bands of Deep Coadd images, using an improved version (N.
-\gls{B}.
-Lust et al. in preparation) of the algorithm presented in \cite[][]{2004PASP..116..133L}.
+\gls{DP2} provides multiband \gls{HiPS} images created by combining data from individual bands of Deep Coadd images, using an improved version (N.~B.~Lust et al. in preparation) of the algorithm presented in \citet[][]{2004PASP..116..133L}.
 These images are false-color representations generated using various filter combinations for the red, green, and blue channels.
+They are optimized for display purposes and are not photometrically correct: the transformation used to produce them cannot be inverted to recover the observed fluxes, so \gls{HiPS} maps must not be used for scientific measurements.
 
 \gls{HiPS} maps are only accessible through the \gls{HiPS} viewer in the \gls{RSP} Portal (\secref{ssec:rsp_portal}) and cannot be accessed via the Data \gls{Butler} (\secref{sssec:data_butler}).
 
@@ -429,7 +449,8 @@ The skymap is only available via the Data \gls{Butler} (\secref{sssec:data_butle
 \subsubsection{Coadd Patches}
 The Coadd Patches table lists, for each \gls{patch} in the skymap covered by \gls{DP2}, its \gls{tract} and \gls{patch} IDs, central coordinates, and the region of sky it covers.
 It can be used to identify which patches, and hence which coadds, cover a given position on the sky.
-The Coadd Patches table contains \ncoaddpatchesrows entries, i.e., one per covered patch in DP2, and is only available via the \gls{Qserv} database (\secref{sssec:qserv}).
+The Coadd Patches table contains \ncoaddpatchesrows entries, one per patch covered in DP2.
+It is only available via the \gls{Qserv} database (\secref{sssec:qserv}).
 
 \subsubsection{Standard Passbands}
 \label{sssec:std_passbands}
@@ -440,7 +461,7 @@ These datasets tabulate the full-system transmission of the six \gls{LSSTCam} fi
 There are \nstandardpassbands Standard Passband datasets in \gls{DP2}, keyed by band; they are only available via the Data \gls{Butler} (\secref{sssec:data_butler}).
 
 \subsubsection{Object Scarlet Models}
-The \gls{Object} Scarlet Models dataset stores the scarlet models fit to each deblended detection in the Deep Coadd images.
+The \gls{Object} Scarlet Models dataset stores the models fit to each deblended detection in the Deep Coadd images by the \texttt{ScarletLite} implementation of the \texttt{scarlet} deblender \citep[][]{2018A&C....24..129M,DMTN-194}, which is described in \secref{sec:drp-multivisit-detection}.
 Each model captures an object's spatial profile (morphology) together with its per-band \gls{flux} values, as assigned by the deblender when separating it from its blended neighbors.
 When combined with the corresponding \gls{Object} catalog and Deep Coadd image, this dataset enables the reconstruction of the \gls{deblend} model to see how a specific detection was deblended.
 There is one Object Scarlet Models dataset per \gls{patch} that has deep coadd coverage in at least one band in \gls{DP2}, corresponding to \nobjectscarletmodels datasets.
@@ -457,7 +478,7 @@ It is only available via the Data \gls{Butler} (\secref{sssec:data_butler}).
 The Compare Warp Artifact Masks are the mask planes of the individual warped \glspl{Visit Image}, in which pixels affected by \gls{transient} artifacts, such as satellite trails and cosmic rays, are flagged in the \texttt{CLIPPED} plane and excluded from the Deep Coadds.
 They are generated by the artifact rejection procedure described in \secref{sec:drp-multivisit-coaddition}.
 There are \ncomparewarpartifactmasks Compare Warp Artifact Masks in \gls{DP2}: one per \gls{Visit} per \gls{patch}.
-They are only available via the Data \gls{Butler}.
+They are only available via the Data \gls{Butler} (\secref{sssec:data_butler}).
 
 \subsubsection{Camera}
 The \gls{Camera} data product describes the geometry of \gls{LSSTCam}, i.e., the positions and orientations of the detectors in the focal plane, the layout and readout geometry of each detector's amplifiers, and a nominal model of the optical distortion.
@@ -467,8 +488,9 @@ It is therefore largely provided to enable users to rerun selected processing ta
 There is a single \gls{Camera} data product for \gls{DP2}, and it is only available via the Data \gls{Butler} (\secref{sssec:data_butler}).
 
 \subsubsection{FGCM Lookup Table}
+The photometric calibration of \gls{DP2} is performed with the \acrlong{FGCM} (\acrshort{FGCM}; \citealt[][]{2018AJ....155...41B}), as described in \secref{sec:drp-calibration-photometry}.
 The \gls{FGCM} Lookup Table contains pre-computed integrals of the combined atmospheric and instrumental throughput in each band over the expected range of atmospheric conditions.
-It is generated from the \gls{MODTRAN} atmosphere model and the measured filter and detector throughputs (\secref{sec:drp-calibration-photometry}), in the same processing step that produces the Standard Passbands (\secref{sssec:std_passbands}), and it allows the \gls{FGCM} photometric calibration to rapidly compute throughput and chromatic corrections for stars of different colors.
+It is generated from the \gls{MODTRAN} atmosphere model and the measured filter and detector throughputs, in the same processing step that produces the Standard Passbands (\secref{sssec:std_passbands}), and it allows the \gls{FGCM} photometric calibration to rapidly compute throughput and chromatic corrections for stars of different colors.
 There is a single \gls{FGCM} Lookup Table for \gls{DP2}, and it is only available via the Data \gls{Butler} (\secref{sssec:data_butler}).
 
 \subsubsection{Pretrained Model Package}
@@ -508,7 +530,7 @@ They are used during \gls{ISR} to remove these trails.
 \paragraph{Defects}
 The defect mask, one per detector, that flags pixels and columns as unusable for science.
 Defects are identified as outliers in the pixel value distributions of dark and flat-field images, using either individual or combined frames.
-The individual dark images used in this process are taken at a range of different integration times, in order to also identify dynamic defects (e.g., bad columns) that only manifest at certain exposure durations.
+The individual dark images used in this process are taken at a range of different integration times to also identify dynamic defects (e.g., bad columns) that only manifest at certain exposure durations.
 
 \paragraph{Linearizer}
 The linearity corrections, one per detector, that contain a per-amplifier model of the nonlinear response of the signal chain, derived from pairs of flat-field images taken over a range of \gls{flux} levels.
@@ -531,7 +553,7 @@ They are used to measure the gain of each amplifier, which is used during \gls{I
 The Visit catalog contains technical data for each visit collected at the time of observation, such as telescope pointing, camera rotation, \gls{airmass}, exposure start and end time, and total exposure time.
 Some of the information contained within the Visit catalog is also contained in the Visit Detector catalog described below (e.g., exposure time), although the latter also includes information produced by the processing pipelines at the per-detector level, such as the \gls{PSF} size and limiting magnitudes of a given \gls{Visit Image}.
 
-The Visit catalog only contains entries for visits that have both a final \gls{FGCM} photometric calibration (\secref{sec:drp-calibration-photometry}) and a final astrometric solution (the \texttt{gbdes} fit, including turbulence correction; \secref{sec:drp-calibration-astrometry}).
+The Visit catalog only contains entries for visits that have both a final \gls{FGCM} photometric calibration (\secref{sec:drp-calibration-photometry}) and a final astrometric solution (the \texttt{gbdes} fit, including turbulence correction; \secref{sssec:drp-calibration-astrometry}).
 It therefore contains \nvisitrows entries, which is fewer than the \nvisits visits made during the campaign.
 
 \subsubsection{Visit Detector catalog}
@@ -543,11 +565,11 @@ When combined with the data contained in the \gls{Visit} catalog described above
 
 Like the Visit catalog, it only contains entries for visits that have both a final photometric and a final astrometric solution (\secref{sssec:visitcatalog}).
 Within those visits, there is an entry for every detector that was processed through \gls{ISR} (all but 664, which \gls{ISR} rejected as unprocessable), even if that image's own final PSF, photometric or astrometric calibration failed, and thus did not produce a Visit Image ($\sim160{,}000$ cases).
-This is why the number of entries in the Visit Detector catalog (\nvisitdetectorrows) differs from both the number of Raws and the number of Visit Images.
+This is why the number of entries in the Visit Detector catalog (\nvisitdetectorrows) differs from both the number of Raw Images (\nraws; \secref{sssec:rawimages}) and the number of Visit Images (\nvisitimages; \secref{sssec:visitimages}).
 
 \subsubsection{Visit Summary}
 \label{sssec:visitsummary}
 The Visit Summary tables contain the same information as the Visit Detector catalog, but each Visit Summary table only contains information for a single visit.
 There are \nvisitsummaries \gls{Visit} Summaries, one for each entry in the \gls{Visit} catalog (\secref{sssec:visitcatalog}).
 The \gls{Visit} Detector catalog is therefore the collation of all the \gls{Visit} Summary tables.
-\gls{Visit} Summary tables are only available via the Data Butler.
+\gls{Visit} Summary tables are only available via the Data \gls{Butler} (\secref{sssec:data_butler}).
