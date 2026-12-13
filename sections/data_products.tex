@@ -43,8 +43,8 @@ This guarantees that every pixel within a cell is built from exactly the same se
 Unlike patches, cells are not exposed to the user, and one cannot specify nor retrieve an individual ``cell'' from an image.
 Although the \gls{tract} and \gls{patch} configuration is unchanged between \gls{DP1} and \gls{DP2}, the two skymaps differ at the cell level.
 Cell-based coaddition was not implemented during the production of \gls{DP1}, and in \gls{DP2} it was used only to produce the Deep Coadds; \gls{Template} Coadds in \gls{DP2} do not utilize cells.
-Future Data Releases are expected to extend aspects of the cell-based approach to \gls{Template} Coadds.
-However, precisely how cells are used, including for Deep Coadds, remains subject to change.
+The optimal coaddition approach for \gls{Template} Coadds is still under investigation
+However, cell coaddition for Rubin data remains under active development, and the approach is expected to evolve.
 In the case of \gls{DP2} Deep Coadds, there are \ncellx $\times$ \ncelly cells per \gls{patch}, including the \gls{patch} overlap region (the \gls{patch} overlap region is \ncellpatchoverlap wide).
 There is no overlap between neighboring cells.
 
@@ -87,7 +87,7 @@ As such, there are up to \nactivedetectors \glspl{Visit Image} for each of the e
 During \gls{ISR}, the science processing \gls{pipeline} removes the overscan regions from the input raw images.
 The \glspl{Visit Image} therefore only contain the pixels that were exposed during the observation: \nitlpixx $\times$ \nitlpixy pixels in the case of the \gls{ITL} detectors, and \netvpixx $\times$ \netvpixy pixels in the case of the \gls{E2V} detectors.
 Unlike raw images, \glspl{Visit Image} consist of three image planes: a science image plane, a variance plane, and a mask plane.
-The science image plane contains the processed pixel values and the variance plane contains the estimated variance of each corresponding pixel; values are reported in units of nJy and nJy$^2$, respectively.
+The science image plane contains the processed pixel values and the variance plane contains the estimated variance of each corresponding pixel; values are reported in units of nJy and nJy$^2$ respectively.
 The mask image indicates pixels that are flagged for various different reasons, such as saturated pixels, pixels associated with detected sources, bad pixels, etc.
 The mask planes and their definitions are listed in the \gls{DP2} release documentation.\footnote{\nolinkurl{https://dp2.lsst.io/products/masks/index.html}}
 All three image planes contain the same number of pixels in each dimension.
@@ -109,7 +109,7 @@ As in the \glspl{Visit Image}, the pixel values of the science image and varianc
 Up to two different \gls{background} models are included in the coadd datasets.
 The first is the \gls{background} that was subtracted to create the final coadd.
 The second, included only for the $gri$-band Deep Coadds, is a \gls{background} that can be added back to create ``Visualization Coadds''.
-These are not recommended for science, but are better suited to display.
+``Visualization Coadds'' are intended for display purposes only and should not be used for scientific analysis.
 Each coadd also contains a position-dependent \gls{PSF} model, WCS information, plus various other \gls{metadata}.
 
 \input{tables/deepcoaddselection}
@@ -181,7 +181,7 @@ The remainder are Visit Images for which image subtraction failed.
 \label{ssec:catalogs}
 Catalogs contain data for detections in the images described in \secref{ssec:scienceimages}, except the Calibration catalog, which contains reference data obtained from previous surveys.
 Observatory-produced \gls{metadata} tables are described in \secref{ssec:metadata}.
-Rubin adopts a naming convention in which  the term ``object'' refers to an astrophysical object, whereas the term ``source'' refers to a single-\gls{epoch} detection of that object.
+Rubin adopts a naming convention in which the term ``object'' refers to an astrophysical object, whereas the term ``source'' refers to a single-\gls{epoch} detection of that object.
 As such, sources are associated with detections in single-\gls{epoch} \glspl{Visit Image} and Difference Images, whereas objects are associated with detections in multiepoch coadds.
 To avoid duplication in overlap regions (see the introduction to this section), only objects whose centroids are within the inner (i.e., non-overlapping) region of the patch in which they were measured are retained in the user-facing catalogs.
 Where neighboring tracts overlap, an object measured in more than one tract is retained only from the tract to which the skymap assigns it.
@@ -302,17 +302,17 @@ The Isolated Star Stellar Motions catalog contains \nisolatedstars entries.
 Weak gravitational lensing by large-scale structure introduces small, coherent distortions (shears) in the observed shapes of galaxies.
 Measuring these shears requires calibrating how the measured galaxy shapes respond to the true gravitational shear, a response that is affected by the \gls{PSF}, by noise, and by the dependence of object detection and selection on the shear itself.
 This response can be measured directly from the data by making several copies of each image, each with a small, known artificial shear applied to mimic the effect of lensing, and measuring how the shapes of the detected objects change between them.
-The Shear \gls{Object} catalog is produced with the metadetection algorithm \citep[][]{2020ApJ...902..138S,2023arXiv230303947S}, which extends metacalibration \citep[][]{2017arXiv170202600H,2017ApJ...841...24S} by repeating object detection on every copy, so that the measured response also includes the effect of the shear on which objects are detected and selected (\secref{sec:drp-multivisit-shearobject}).
+The Shear \gls{Object} catalog is produced with the metadetection algorithm \citep[][]{2020ApJ...902..138S,2023arXiv230303947S}, which extends metacalibration \citep[][]{2017arXiv170202600H,2017ApJ...841...24S} by repeating object detection on each image copy, so that the measured response also includes the effect of the shear on which objects are detected and selected (\secref{sec:drp-multivisit-shearobject}).
 
 The catalog contains object shape measurements in five shear steps: four sheared copies of each image (\texttt{1p, 1m, 2p, 2m}), which are used to compute the response, and one copy to which no shear has been applied (\texttt{ns}), on which the shear itself is measured.
 All five copies are made before any detection or measurement, by deconvolving the whole image by its \gls{PSF}, applying the shear (if any), and reconvolving with a new \gls{PSF}, so even the no-shear copy is not identical to the original image.
 The artificial shears are in four different directions: 1p is along the image x-direction, 1m is along the y-direction, 2p is along the 45 degree diagonal, 2m is along the 135 degree diagonal.
 The x and y directions are those of the coadd pixel grid, and are aligned with the east--west and north--south directions, respectively, with x increasing towards the west and y towards the north.
 
-Two measurement algorithms (\textit{gauss} and \textit{pgauss}) are run on each of the five shear steps, one for measuring shapes and the other for fluxes.
+Two measurement algorithms (\textit{gauss} and \textit{pgauss}) are run as part of the five shear steps, one for measuring shapes and the other for fluxes.
 The first approach is to fit a single \gls{2D} Gaussian jointly across the $r$-, $i$-, and $z$-band deep coadd images, with the ellipticity components in the image x-y (\texttt{gauss\_g1}) and diagonal (\texttt{gauss\_g2}) directions reported in the catalog.
 The second approach measures \gls{2D} Gaussian-weighted moments in the $g$, $r$, $i$, and $z$ bands (e.g., \texttt{r\_pgaussFlux}).
-Like the \gls{GAaP} fluxes in the \gls{Object} catalog, these are designed to provide consistent colors across bands rather than total fluxes; the second approach does not provide ellipticity measurements.
+As with the \gls{GAaP} fluxes in the \gls{Object} catalog, these two approaches are designed to provide consistent colors across bands rather than total fluxes; the second approach does not provide ellipticity measurements.
 There is one entry per object detected at $>5\sigma$ in each shear step, so a given object can have up to five entries.\footnote{The applied shear can affect detection: an object just above the $5\sigma$ threshold in one shear step can fall just below it in another.}
 
 In addition to the Gaussian shape measurements and their covariances, the Shear Object catalog also contains object positional information, fluxes measured from both the Gaussian fits and the Gaussian moments ($g$, $r$, $i$ and $z$ bands), \gls{PSF} shapes reported in the same x-y and diagonal directions as objects, a range of different flags.
@@ -340,7 +340,7 @@ The solar system \gls{Source} catalog contains \nsolarsystemsources entries for 
 
 \subsubsection{Solar System Object}
 \label{sssec:SSObject}
-Like the solar system \gls{Source} catalog, the \gls{Solar System Object} catalog is also derived from Rubin observations.
+As with  the solar system \gls{Source} catalog, the \gls{Solar System Object} catalog is also derived from Rubin observations.
 It contains one row per object and summarizes its observations, per-band photometric properties, including absolute magnitudes, and selected orbit-derived quantities.
 The Solar System Object catalog contains \nssobjects entries; one entry for each distinct observed object.
 There are 17,528 objects with a single associated detection, 31,873 with at most two, 212,181 with at least ten, and 7,293 with at least 100.
@@ -450,7 +450,7 @@ The skymap is only available via the Data \gls{Butler} (\secref{sssec:data_butle
 The Coadd Patches table lists, for each \gls{patch} in the skymap covered by \gls{DP2}, its \gls{tract} and \gls{patch} IDs, central coordinates, and the region of sky it covers.
 It can be used to identify which patches, and hence which coadds, cover a given position on the sky.
 The Coadd Patches table contains \ncoaddpatchesrows entries, one per patch covered in DP2.
-It is only available via the \gls{Qserv} database (\secref{sssec:qserv}).
+It is stored in the  \gls{Qserv} database (\secref{sssec:qserv}) and only accessible via IVOA-compliant  services (\secref{sssec:ivoa_services}).
 
 \subsubsection{Standard Passbands}
 \label{sssec:std_passbands}
