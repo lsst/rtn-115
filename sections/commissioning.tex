@@ -86,19 +86,19 @@ The eight heavily vignetted corner science sensors (detectors), R01/S00 (0), R03
 Science sensors (detectors) R03/S20 (24), R30/S10 (120), R30/S11 (121), and R42/S00 (172) are additionally excluded from data acquired before 2025-07-03 as the \gls{calibration} data required to process them were not yet available.
 Any additional exclusions that were applied during the processing stage are described in \secref{sec:drp}.
 
-\gls{LSSTCam} was validated through in-dome \gls{calibration} campaigns that generated the \gls{calibration} products used for \gls{DP2} and established in situ sensor performance baselines \citep[][]{SITCOMTN-170}.
-These campaigns acquired biases and darks, single-LED flats from the flat field projector, and \glspl{PTC}; exercised both \gls{calibration} light sources (a white-light LED and a tunable laser, each with a fiber spectrograph and photodiode-electrometer metrology chain); and used the \gls{CBP} for filter scans and crosstalk spot data \citep[][]{SITCOMTN-170}.
+\gls{LSSTCam} was validated through in-dome \gls{calibration} campaigns that generated the \gls{calibration} products used for \gls{DP2} and established in situ sensor performance baselines.
+These campaigns acquired biases and darks, single-LED flats from the flat field projector, and \glspl{PTC}; exercised both \gls{calibration} light sources (a white-light LED and a tunable laser, each with a fiber spectrograph and photodiode-electrometer metrology chain); and used the \gls{CBP} for filter scans and crosstalk spot data.
 
-Read noise is within specification on all channels, with \gls{ITL} sensors having slightly higher median read noise than \gls{E2V} sensors and top--bottom amplifier offsets visible on a subset of \gls{ITL} sensors \citep[][]{SITCOMTN-170}.
-Gains are consistent with design, and amplifier dynamic ranges, set by the \gls{PTC} turn-off, are typically $\sim$$10^5$\,DN, with a subset lower; pixels above the turn-off are treated as saturated in processing \citep[][]{SITCOMTN-170}.
-First-order cross talk terms are largely removed in \gls{DP2} processing, while higher-order terms remained to be tuned \citep[][]{SITCOMTN-170}.
+Read noise is within specification on all channels, with \gls{ITL} sensors having slightly higher median read noise than \gls{E2V} sensors and top--bottom amplifier offsets visible on a subset of \gls{ITL} sensors.
+Gains are consistent with design, and amplifier dynamic ranges, set by the \gls{PTC} turn-off, are typically $\sim$$10^5$\,DN, with a subset lower; pixels above the turn-off are treated as saturated in processing.
+First-order cross talk terms are largely removed in \gls{DP2} processing, while higher-order terms remained to be tuned.
 
-The median amplifier loses $\sim$0.45\% of its area to defects, and the mean across amplifiers is $\sim$0.7\%; defect counts are elevated at detector edges where the effective quantum efficiency is lower, particularly in the Cy0 and Cy7 amplifiers \citep[][]{SITCOMTN-170}.
+The median amplifier loses $\sim$0.45\% of its area to defects, and the mean across amplifiers is $\sim$0.7\%; defect counts are elevated at detector edges where the effective quantum efficiency is lower, particularly in the Cy0 and Cy7 amplifiers.
 No new static defect classes were identified on \gls{E2V} sensors.
-a subset of \gls{ITL} sensors exhibits ``vampire'' pixels \citep[][]{2026AJ....171..360V} and locally elevated noise \citep[][]{SITCOMTN-170}.
-Dynamic masking was incomplete for \gls{DP2}, including treatment of \gls{E2V} edge bleeds and flare-like artifacts from bright stars at extreme detector edges \citep[][]{SITCOMTN-170}.
-Optical vignetting limits the fully calibrated field to a radius of 317\,mm; pixels between 317 and 350\,mm are flagged with a \texttt{PARTLY\_VIGNETTED} mask and calibrated at reduced fidelity, and pixels beyond 350\,mm are excluded from science products \citep[][]{SITCOMTN-170}.
-Overall, $\gtrsim$99\% of the focal plane within the calibrated field is usable \citep[][]{SITCOMTN-170}.
+a subset of \gls{ITL} sensors exhibits ``vampire'' pixels \citep[][]{2026AJ....171..360V} and locally elevated noise.
+Dynamic masking was incomplete for \gls{DP2}, including treatment of \gls{E2V} edge bleeds and flare-like artifacts from bright stars at extreme detector edges.
+Optical vignetting limits the fully calibrated field to a radius of 317\,mm; pixels between 317 and 350\,mm are flagged with a \texttt{PARTLY\_VIGNETTED} mask and calibrated at reduced fidelity, and pixels beyond 350\,mm are excluded from science products.
+Overall, $\gtrsim$99\% of the focal plane within the calibrated field is usable.
 
 
 % Filter complement
