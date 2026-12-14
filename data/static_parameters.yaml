@@ -36,7 +36,7 @@ lsst:
       unit: PB
     - name: wfdarea
       value: 18000
-      unit: square degrees
+      unit: deg2
 
 lsstcamsvcampaign:
   parameters:
@@ -44,6 +44,10 @@ lsstcamsvcampaign:
       value: "2025-04-16"
     - name: svcampaignenddate
       value: "2025-09-21"
+    - name: svwfdsevenfiftystart
+      value: "2025-08-18"
+    - name: svwfdthreehundredstart
+      value: "2025-09-20"
 
 dpone:
   parameters:
@@ -59,45 +63,41 @@ dptwo:
       value: "v30.0.8"
     - name: sciencepipelinesurl
       value: '\url{https://pipelines.lsst.io/v/v30\_0\_8}'
-    - name: dptwodeliverywindow
-      value: Jul--Dec 2026
     - name: edptworeleasedate
       value: 2026-07-27
     - name: dptworeleasedate
-      value: Oct--Dec 2026
+      value: 2026-12-14
     - name: edptwosize
       value: 59.15
+      unit: TB
+    - name: dptwosize
+      value: 430
       unit: TB
 drone:
   parameters:
     - name: dronedate
       value: mid-2028
 
-drone:
-  parameters:
-    - name: dronedate
-      value: mid-2028
-
     # Placeholder -- to replace all below with computation from the data
-    # Formatting needs to be reviewed
-    - name: bestpsfwhm
-      value: 1.05
-      unit: arcsec
     - name: zmedianpsffwhmwide
       value: 1.17
       unit: arcsec
     - name: grmedianpsffwhmwide
       value: 1.26
       unit: arcsec
+    # Full-dataset medians (all fields); update from dp2_image_quality.py output
+    - name: zmedianpsffwhm
+      value: 1.17
+      unit: arcsec
+    - name: grmedianpsffwhm
+      value: 1.26
+      unit: arcsec
     - name: coaddedarea
       value: 3,000
-      unit: square degrees
+      unit: deg2
     - name: dptwoarea
       value: 15,000
-      unit: square degrees
-    - name: totalarea
-      value: 15,000
-      unit: square degrees
+      unit: deg2
     - name: nextendedobjects
       value: X
     - name: nsolarsystemobjects
@@ -122,44 +122,27 @@ drone:
     - name: ydepthwfd
       value: 00
       unit: mag
+    # COSMOS values from table dp2_ddf_m5_coadded_depth
     - name: udepthcosmos
-      value: 26.0
+      value: 25.9
       unit: mag
     - name: gdepthcosmos
       value: 26.8
       unit: mag
     - name: rdepthcosmos
-      value: 26.3
+      value: 26.5
       unit: mag
     - name: idepthcosmos
       value: 26.1
       unit: mag
     - name: zdepthcosmos
-      value: 25.3
+      value: 25.2
       unit: mag
     - name: ydepthcosmos
-      value: 23.9
+      value: 23.8
       unit: mag
     - name: nsinglevisitsimages
       value: 4000
-    - name: cosmosumaglim
-      value: 26.0
-      unit: mag
-    - name: cosmosgmaglim
-      value: 26.8
-      unit: mag
-    - name: cosmosrmaglim
-      value: 26.3
-      unit: mag
-    - name: cosmosimaglim
-      value: 26.1
-      unit: mag
-    - name: cosmoszmaglim
-      value: 25.3
-      unit: mag
-    - name: cosmosymaglim
-      value: 23.9
-      unit: mag
 detectors:
   parameters:
     - name: namppixx
@@ -176,6 +159,15 @@ detectors:
       value: 64
     - name: poverscan # Parallel overscan
       value: 48
+    - name: namps
+      value: 16
+    - name: namppix
+      value: 1
+      unit: megapixel
+    - name: tread
+      value: 3
+      unit: second
+
 
 # TODO: Raw and PVI dimensions to be auto-generated for DP2 version
 raw:
@@ -200,6 +192,11 @@ pvi:
     - name: nitlpixy
       value: 4000
 
+calib:
+  parameters:
+    - name: ninputbias
+      value: 20
+
 deepcoadd:
   parameters:
     - name: deepcoaddselectionfwhm
@@ -221,7 +218,46 @@ templatecoadd:
 surveypropertymaps:
   parameters:
     - name: nsurveypropertymaps
-      value: forteen
-      unit: mag
+      value: fourteen
     - name: ndrpinputvisits
       value: 21067
+
+calibration:
+  parameters:
+    # PA1 photometric repeatability (after FGCM recalibration), by SRD band group
+    - name: paonegrirange
+      value: "5.9--7.1"
+      unit: mmag
+    - name: paoneuzyrange
+      value: "5.8--9.1"
+      unit: mmag
+    # PA1 per band
+    - name: paoneumag
+      value: 9.1
+      unit: mmag
+    - name: paonegmag
+      value: 7.1
+      unit: mmag
+    - name: paonermag
+      value: 6.8
+      unit: mmag
+    - name: paoneimag
+      value: 5.9
+      unit: mmag
+    - name: paonezmag
+      value: 5.8
+      unit: mmag
+    - name: paoneymag
+      value: 6.2
+      unit: mmag
+    # Astrometric accuracy vs Gaia DR3
+    - name: astromgaiaoffsetlo
+      value: 2
+      unit: mas
+    - name: astromgaiaoffsethi
+      value: 5
+      unit: mas
+    - name: astromgaiatractlo
+      value: 85
+    - name: astromgaiatracthi
+      value: 99

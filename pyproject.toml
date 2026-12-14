@@ -13,6 +13,8 @@ dependencies = [
     "numpy",
     "pandas",
     "scipy",
+    "statsmodels",
+    "matplotlib",
     "lsst-daf-butler",
     "greenlet==3.5.2",
     "lsst-utils",
@@ -22,6 +24,11 @@ dependencies = [
     "bibtexparser",
     "fsspec",
     "shapely",
+    "psycopg[binary]>=3.3.6",
+    "rich",
+    "httpx2",
+    "starlink-pyast",
+    "pybtex>=0.26.1",
 ]
 
 [build-system]

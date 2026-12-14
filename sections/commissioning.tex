@@ -1,97 +1,142 @@
-\section{On-Sky Commissioning Campaign with LSSTCam}
+% Purpose: describe the state of the system while the DP2 data were
+% acquired, and identify anything that affects the quality or
+% character of the DP2 data.
+\section{Commissioning System Configuration and Status}
 \label{sec:commissioning}
 
-The \gls{LSSTCam} on-sky commissioning campaign began on \svcampaignstartdate, following the achievement of  \gls{LSSTCam}  first photon on sky, and concluded on \svcampaignenddate.
-Its primary objective was to commission and validate and characterize  the fully integrated observatory system of the Simonyi Survey Telescope, including the \gls{AOS}, \gls{LSSTCam}, and the automated \gls{DMS}, all operating together as a single integrated observatory at scale.
-This was done with a series of focused engineering tests and the execution of a set of \gls{SV} surveys.
- Following a four-week engineering and operations downtime after the conclusion of the \gls{SV} surveys on \svcampaignenddate the observatory was formally handed over from Construction to Operations on \startoperations, after which the Science Validation surveys resumed during the Early Operations period.
-The full \gls{DP2} dataset spans both the commissioning SV campaign and this early operations phase and includes observations acquired between \svcampaignstartdate and the \gls{DP2} cut off date of \dptwoenddate.
-The Early Operations period continued until the start of the LSST on \lsststartdate.
+This section describes the components of the Rubin Observatory system and their integration status during the period in which the \gls{DP2} data were acquired.
+This period spans the end of construction and the start of Early Operations on \startoperations: several key components were incomplete, and the performance of the system as a whole was still being characterized and optimized.
+Engineering campaigns to test individual components and verify their integration into the full system continued throughout this period, interspersed with the science observations described in \secref{sec:science_program}.
+The state of the Simonyi Survey Telescope, \gls{LSSTCam} and its filter complement, and the \gls{calibration} system is described first, followed by the data acquisition and processing infrastructure and the delivered image quality.
 
-\subsection{Simonyi Survey Telescope}
+\subsection{Simonyi Survey Telescope and Dome}
 \label{ssec:simonyi}
 %
-The Simonyi Survey Telescope \citep[][]{2024SPIE13094E..09S}  features a compact three-mirror design incorporating an 8.4-meter primary--tertiary mirror (\gls{M1M3}) fabricated from a single borosilicate monolith, and a 3.5 m secondary mirror (M2).
-This compact \gls{configuration} supports a wide 3.5\degree  field of view while enabling exceptional pointing stability, with slew-and-settle times under 5 seconds.
-
+The Simonyi Survey Telescope \citep[][]{2024SPIE13094E..09S} has a compact three-mirror design, with an 8.4\,m primary--tertiary mirror (\glsunset{M1M3}\gls{M1M3}) fabricated from a single borosilicate monolith and a 3.5\,m secondary mirror (M2), providing a \rubinfov field of view.
 To achieve the scientific goals of the 10-yr \gls{LSST}, the observatory must maintain high image quality across the full field of view \citep[][]{2008arXiv0805.2366I}.
-This is accomplished through the \gls{AOS} \citep[][]{2015ApOpt..54.9045X, 2024ApJ...974..108M}, which corrects, between successive exposures, wavefront distortions caused by optical misalignments and mirror surface deformations, primarily driven by gravitational and thermal loads.
+Beyond the atmosphere, the system contribution to the delivered image quality includes the optical figure, dome and mirror seeing, telescope vibrations and mount motion, and charge diffusion in the sensors \citep[][]{SOTN-004}.
 
-The \gls{AOS} comprises open-loop and closed-loop components.
-The open-loop component corrects for predictable distortions using look-up tables as a function of telescope elevation and \gls{camera} rotator angle.
-The closed-loop component addresses unpredictable or slowly varying aberrations using curvature wavefront sensing \citep[][]{2023aoel.confE..67T} on the eight corner wavefront sensors of the \gls{LSSTCam} focal plane, which acquire pairs of intra- and extra-focal ``donut'' images to measure wavefront errors.
-Corrections are applied to the M2 and \gls{camera} hexapods and to the shape of \gls{M1M3} via its 156-actuator support system, driving the system towards the target optical state within two visits of each measurement.
-This represents a significant operational advance over the \gls{LSSTComCam} campaign, during which dedicated wavefront sensors were unavailable and wavefront errors were instead estimated by defocusing the telescope $\pm$1.5\,mm on either side of focus \citep[][]{10.71929/rubin/2570308}.
+The \gls{AOS} \citep[][]{2015ApOpt..54.9045X, 2024ApJ...974..108M} is central to controlling the optical figure: between successive exposures, it corrects wavefront errors from optical misalignments and mirror surface deformations, which arise primarily from gravitational and thermal loads.
+\gls{LSSTCam} measures wavefront errors with eight wavefront sensors on its four corner rafts.
+\gls{LSSTComCam}, the camera used for \gls{DP1}, had no dedicated wavefront sensors; wavefront errors were instead estimated by defocusing the telescope $\pm$1.5\,mm on either side of focus \citep[][]{10.71929/rubin/2570308}.
+This is a significant operational advance over the \gls{LSSTComCam} campaign: the optics can be corrected between successive science exposures during survey observing, rather than only in dedicated defocus sequences, allowing the \gls{AOS} to follow conditions that change through the night.
 
-During the \gls{LSSTCam} commissioning campaign, \gls{AOS} operations were interspersed with dedicated engineering periods focused on wavefront sensing and optical state characterisation, enabling iterative improvements across all components of the system throughout the campaign \citep[][]{SITCOMTN-170}.
-The bulk of the \gls{DP2} observations were acquired during the commissioning-era \gls{SV} surveys, a period during which the \gls{AOS} was undergoing intensive characterisation and iterative improvement.
-During this time the system contribution to the delivered \gls{PSF} \gls{FWHM} still exceeded the design specification \citep[][]{LSE-29, RTN-122, SOTN-004}.
-As a consequence, the majority of \gls{DP2} observations were taken with a larger system contribution to the \gls{PSF} size budget than the system is capable of delivering under comparable atmospheric conditions, producing larger \gls{PSF} \glspl{FWHM} and shallower point-source depths.
-The residual optical aberrations also manifest as spatially coherent structure in \gls{PSF} \gls{shape} residuals across the focal plane, with implications for weak lensing analyses and \gls{PSF} model validation.
-The quantitative impact on delivered image quality is characterised in \S\ref{ssec:image_quality}, and the \gls{AOS} improvement program and current performance are described in \citet[][]{RTN-122} and \citet[][]{SOTN-004}.
+The dome ventilation and enclosure were incomplete during the \gls{DP2} observations.
+During the \gls{SV} surveys, no dome louvers were in nighttime operation; a first set was still being integrated in September 2025, with its control software under commissioning.
+From late October 2025 through mid-April 2026, 6 of the 34 louvers were operational on most nights \citep[][]{RTN-122, SOTN-004}.
+During this period, dome seeing increased when the louvers were closed and varied with wind speed and with telescope pointing relative to the wind direction \citep[][]{RTN-122}.
+The \gls{LWS}, which will close the dome slit around the telescope aperture and change the effect of wind on the dome temperature \citep[][]{SOTN-004}, was not installed during the \gls{SV} surveys; the first three of its six panels were installed during the October 2025 engineering downtime, and no panel was moving during the \gls{DP2} observations.
+Its absence also resulted in stray-light artifacts (\secref{ssec:stray}).
+At the start of Operations, thermal distortions of the \gls{M1M3} figure and dome seeing were identified as the two areas offering the largest gains in delivered image quality, and by mid-2026 they remained the largest excess contributions to the system image quality budget \citep[][]{SOTN-004}.
 
+During the \gls{LSSTCam} commissioning campaign, \gls{FBS}-driven science program observations (\secref{sec:science_program}) were interspersed with dedicated engineering periods for wavefront sensing and optical-state characterization, enabling iterative improvement of the \gls{AOS} \citep[][]{RTN-122}.
+The bulk of the \gls{DP2} observations were acquired during the commissioning-era \gls{SV} surveys, which demonstrated system capability to support the \gls{LSST} science goals, but further optimization was needed to achieve sufficiently reliable performance \citep[][]{RTN-122}.
+Delivered image quality was less reliable during the \gls{SV} surveys than during the subsequent Early Operations period, when on-sky engineering tests continued to improve \gls{AOS} performance \citep[][]{RTN-122}.
+Residual optical aberrations also produce spatially coherent structure in \gls{PSF} shape residuals across the focal plane, with implications for weak lensing analyses and \gls{PSF} model validation.
+The system contribution to the delivered \gls{PSF} \gls{FWHM} and its impact on \gls{DP2} image quality are quantified in \secref{ssec:image_quality}.
+
+% Stray light: sources are predominantly telescope and dome (baffling, LWS)
+\subsubsection{Stray Light}
+\label{ssec:stray}
+%
+The compact, three-mirror design of the \gls{Simonyi Survey Telescope} (\secref{ssec:simonyi}) is especially sensitive to stray and scattered light.\footnote{Light that does not follow the nominal optical path within the telescope and instrument, originating from scattering off optical and non-optical surfaces or from ghost paths in refractive components such as lenses and filters.}
+The most pronounced and extended artifacts appear in \gls{LSSTCam} images when the telescope's boresight is near bright objects such as the Moon, bright stars, planets, or unintended light sources on the sky such as light pollution or passing aircraft .
+Stray light contaminates all astronomical imaging to some level, but \gls{LSST}'s low-surface-brightness science is especially sensitive to it.
+
+During commisisoning a significant fraction of these artifacts were traced back to the Observatory dome, which lacked its \gls{LWS}, a movable screen that limits the dome slit opening to the telescope's clear aperture, blocking off-axis stray light and wind; many artifacts are expected to resolve once the \gls{LWS} is commissioned, whereas others will require additional baffling.
+Some artifacts detected were expected based on an initial stray light analysis in FRED\registered\footnote{A commercial 3D optomechanical ray-tracing software package developed by \href{https://photonengr.com/}{Photon Engineering} to simulate how light propagates through complex optical and mechanical systems.}\cite[][]{2009SPIE.7427E..08E}, which correctly predicted direct paths from the primary (M1) and tertiary (M3) mirrors that bypass the secondary mirror and hit the \gls{LSSTCam} optics and focal plane directly.
+Other artifacts were new and unexpected, requiring visual inspection, ray tracing simulation, and on-sky tests to understand their origins \citep[][]{2026arXiv2606.31945}.
+
+An initial census of stray light artifacts observed in \gls{LSSTCam} images between April 2025 and May 2026 is reproduced in \tabref{tab:rates} from \cite[][]{2026arXiv2606.31945}.
+About 70\% of  features come from identified, confirmed sources, and 80\% have been mitigated through additional baffling installed during commissioning.
+Occurrence rates are based on visual classification of features visible by eye; for some, the fractional area is a rough estimate due to variation across frames.
+
+\input{tables/dp2_stray}
+
+The most frequent and impactful feature, known as the \textit{scratched tape}, is responsible for $\sim$\,74\% of the stray-light artifacts during commissioning \citep[][]{2026arXiv2606.31939}.
+The \textit{scratched tape} originates from the M1 direct path that skips M2 and \gls{M3} reflections, and was visible in $\sim$\,7.4\% of image frames with an off-axis range of visibility between $\sim$\,19\fdeg8 and 22$^\circ$.
+An annular extension of the telescope's mid-level baffle ring, installed between February and April 2026, eliminated this feature from \gls{LSSTCam} images \citep[][]{2026arXiv2606.31939}.
+Other features, such as the \textit{L3 Horseshoe}, arise from edge diffraction at \gls{LSSTCam}'s tertiary lens (\gls{L3}) near the field-of-view edge ($\sim1\fdeg99$ and $2\fdeg23$).
+Ray tracing simulations also revealed scattered light from the \gls{M2} optical baffle, whose residual reflectance in the longer wavelength bands ($i$, $z$, $y$) can reach up to 30\%.
+
+Approximately 10\% of early image frames suffered from stray light contamination, dropping to $\sim$\,2.6\% following the mid-level baffle extension installation \citep[][]{2026arXiv2606.31939}.
+The most severe issues were structured artifacts on the focal plane, largely stemming from the incomplete status of the \gls{LWS}.
+Rubin is exploring new physical baffling and re-painting to address the remaining artifacts \citep[][]{2026arXiv2606.31898, 2026arXiv2606.31793}.
+
+
+% LSST Cam
 \subsection{LSSTCam}
 \label{ssec:lsstcam}
 %
-\gls{LSSTCam} \citep[][]{10.1117/12.3018987, 10.71929/rubin/2571927} is a 3.2-gigapixel mosaic camera with a 9.6 deg$^{\rm 2}$ instantaneous field of view.
-Its focal plane comprises 25 modular rafts arranged in a 5$\xspace\times\xspace$5 grid: 21 science rafts, each containing nine 4K$\xspace\times\xspace$4K \gls{CCD} sensors, and 4 corner rafts each housing two wavefront sensors and two guider sensors, for a total of 205 sensors: 189 science, 8 wavefront, and 8 guider.
+\gls{LSSTCam} \citep[][]{10.71929/rubin/2571927} is a 3.2-gigapixel mosaic camera with a \rubinfov instantaneous field of view and a pixel scale of \rawplatescale.
+Its focal plane comprises 25 modular rafts arranged in a 5$\xspace\times\xspace$5 grid: 21 science rafts, each containing nine $\sim$4k$\times$4k \gls{CCD} detectors, and 4 corner rafts each housing two wavefront sensors and two guider sensors, for a total of 205 sensors: 189 science, 8 wavefront, and 8 guider.
 
-\gls{LSSTCam} employs sensors from two vendors: \gls{E2V} sensors populate the central science rafts, and \gls{ITL} sensors populate the peripheral science rafts.
-Each sensor is subdivided into 16 amplifiers, each reading 512$\xspace\times\xspace$2048 pixels in parallel.
-\figref{fig:lsstcam_schematic} shows the \gls{LSSTCam} focal plane layout, viewed from above looking down through the camera lenses, including the placement and numbering scheme of sensors (``S'') and amplifiers (``C''); a full description is given in \citet[][]{2025JATIS..11a1209P, ctn-001}.
+\gls{LSSTCam} detectors uses sensors from two vendors.
+\gls{E2V} sensors populate the central science rafts whereas \gls{ITL} sensors populate the peripheral science rafts and the wavefront and guider sensors.
+Each sensor is subdivided into 16 amplifiers read out in parallel, with amplifier dimensions of 512$\times$2002 pixels for \gls{E2V} and 509$\times$2000 pixels for \gls{ITL}.
+\figref{fig:lsstcam_schematic} shows the \gls{LSSTCam} focal plane layout, viewed from above looking down through the camera lenses, including the placement and numbering scheme of sensors (``S'') and amplifiers (``C''); a full description is given in \citet[][]{2025JATIS..11a1209P} and \citet[][]{ctn-001}.
 \begin{figure*}[htb!]
 \plotone{LSSTCam_focal_plane}
-\caption{\gls{LSSTCam} focal plane layout, showing the placement and numbering scheme of sensors (``S'') and amplifiers (``C''). The view is from above, looking through the \gls{LSSTCam} lenses onto the focal plane. Each sensor contains 16 amplifiers. Each raft is composed of a 3$\xspace\times\xspace$3 array of sensors. The detector number for each sensor is indicated in parentheses.}
+\caption{\gls{LSSTCam} focal plane layout, showing the placement and numbering scheme of sensors (``S'') and amplifiers (``C''). The view is from above, looking through the \gls{LSSTCam} lenses onto the focal plane. Each sensor contains 16 amplifiers. Each central science raft is composed of a 3$\xspace\times\xspace$3 array of sensors. The four corner rafts each contain two guider amplifiers and one wavefront amplifier. The sensor number is indicated in parentheses. Science sensors (detectors) are outlined in orange (\gls{ITL}) and blue (\gls{E2V}); corner rafts contain guider sensors (pink) and wavefront sensors (green). Dead amplifier segments are filled in black, high-noise segments are shown with gray hatching, and green dots mark the corner of each sensor nearest the center of its tree-ring pattern \footnote{Tree rings are faint concentric patterns caused by radial variations in dopant concentration in the silicon ingot from which the sensors are cut. The resulting resistivity variations produce transverse electric fields in the sensor that displace photo-generated charge, leaving ring-shaped artifacts in flat fields and small systematic errors in source positions and fluxes \citep[][]{2017JInst..12C5015P, CTN-010}. Because each sensor is cut away from the center of its wafer, the ring center usually lies outside the sensor, beyond one of its corners.}.}
 \label{fig:lsstcam_schematic}
 \end{figure*}
 
-During the commissioning campaign, only 188 of the 189 science sensors were operational; sensor R30/S12 was non-operational throughout and is excluded from all \gls{DP2} data products.
+During the commissioning campaign, only 188 of the 189 science sensors were operational; sensor R30/S12 is currently non-operational and is excluded from all \gls{DP2} data products.
 The eight heavily vignetted corner science sensors (detectors), R01/S00 (0), R03/S02 (20), R10/S00 (27), R14/S02 (65), R30/S20 (123), R34/S22 (161), R41/S20 (168), and R43/S22 (188), are also excluded from all \gls{DP2} processing, even though they were functional.
 Science sensors (detectors) R03/S20 (24), R30/S10 (120), R30/S11 (121), and R42/S00 (172) are additionally excluded from data acquired before 2025-07-03 as the \gls{calibration} data required to process them were not yet available.
 Any additional exclusions that were applied during the processing stage are described in \secref{sec:drp}.
 
-The median amplifier loses approximately 0.45\% of its area to static defects, with the mean across amplifiers closer to 0.7\%  \citep[][]{SITCOMTN-170}.
-Overall, more than 99\% of the active focal-plane area within the calibrated field is usable \citep[][]{SITCOMTN-170}.
-Optical vignetting limits the fully calibrated field radius to 317\,mm; a partially vignetted zone extends to 350\,mm, beyond which pixels are excluded from science products.
+\gls{LSSTCam} was validated through in-dome \gls{calibration} campaigns that generated the \gls{calibration} products used for \gls{DP2} and established in situ sensor performance baselines \citep[][]{SITCOMTN-170}.
+These campaigns acquired biases and darks, single-LED flats from the flat field projector, and \glspl{PTC}; exercised both \gls{calibration} light sources (a white-light LED and a tunable laser, each with a fiber spectrograph and photodiode-electrometer metrology chain); and used the \gls{CBP} for filter scans and crosstalk spot data \citep[][]{SITCOMTN-170}.
 
-No new static defect classes were identified on either \gls{ITL} or \gls{E2V} sensors during commissioning beyond those already identified during commissioning with \gls{LSSTComCam} \citep[][]{rtn-095} or in the laboratory \citep[][]{SITCOMTN-148, SITCOMTN-170}.
-A subset of \gls{ITL} sensors exhibits ``vampire'' pixel anomalies and locally elevated readout noise consistent with \gls{LSSTComCam} commissioning.
-Dynamic masking, including treatment of \gls{E2V} edge bleeds and occasional bright-star flare artifacts at extreme detector edges, is ongoing \citep[][]{SITCOMTN-170}.
+Read noise is within specification on all channels, with \gls{ITL} sensors having slightly higher median read noise than \gls{E2V} sensors and top--bottom amplifier offsets visible on a subset of \gls{ITL} sensors \citep[][]{SITCOMTN-170}.
+Gains are consistent with design, and amplifier dynamic ranges, set by the \gls{PTC} turn-off, are typically $\sim$$10^5$\,DN, with a subset lower; pixels above the turn-off are treated as saturated in processing \citep[][]{SITCOMTN-170}.
+First-order cross talk terms are largely removed in \gls{DP2} processing, while higher-order terms remained to be tuned \citep[][]{SITCOMTN-170}.
+
+The median amplifier loses $\sim$0.45\% of its area to defects, and the mean across amplifiers is $\sim$0.7\%; defect counts are elevated at detector edges where the effective quantum efficiency is lower, particularly in the Cy0 and Cy7 amplifiers \citep[][]{SITCOMTN-170}.
+No new static defect classes were identified on \gls{E2V} sensors.
+a subset of \gls{ITL} sensors exhibits ``vampire'' pixels \citep[][]{2026AJ....171..360V} and locally elevated noise \citep[][]{SITCOMTN-170}.
+Dynamic masking was incomplete for \gls{DP2}, including treatment of \gls{E2V} edge bleeds and flare-like artifacts from bright stars at extreme detector edges \citep[][]{SITCOMTN-170}.
+Optical vignetting limits the fully calibrated field to a radius of 317\,mm; pixels between 317 and 350\,mm are flagged with a \texttt{PARTLY\_VIGNETTED} mask and calibrated at reduced fidelity, and pixels beyond 350\,mm are excluded from science products \citep[][]{SITCOMTN-170}.
+Overall, $\gtrsim$99\% of the focal plane within the calibrated field is usable \citep[][]{SITCOMTN-170}.
 
 
 % Filter complement
-\subsubsection{Filter Complement}
+\subsubsection{Filters and Standard Bandpasses}
 \label{sssec:lsstcam_filters}
 %
+A source's measured flux depends on its spectral energy distribution integrated over the full-system throughput, which combines the atmosphere, telescope optics, filter, and detector.
+Two sources with the same brightness in a band but different colors therefore produce different instrumental fluxes if the throughput varies across the focal plane or over time.
+Correcting for these chromatic effects, and placing all measurements on a single photometric system, requires a well-characterized standard bandpass for each filter.
+The \gls{FGCM} photometric calibration (\secref{sec:drp-calibration-photometry}) uses these bandpasses, together with an atmospheric model, to forward-model the throughput of each observation and derive color-dependent corrections.
+Users also need them for synthetic photometry, color transformations to other photometric systems, and photometric redshift estimation.
+
 \gls{LSSTCam} supports imaging with the same six broadband $ugrizy$ filters, spanning 320--1050~nm, as \gls{LSSTComCam}, using an identical filter design.
 Its filter exchanger can hold five filters at a time, as opposed to only three for \gls{LSSTComCam}.
-
 Unlike the \gls{LSSTComCam} bandpasses, which were built entirely from fiducial mirror, lens, filter, and detector quantum-efficiency curves in the absence of any device-specific measurements, the \gls{DP2} standard bandpasses incorporate real measurements where available.
 The fiducial mirror and lens throughputs are still used, since detector- and mirror-level measurements have not yet been incorporated into \gls{DP2}.
 The filter throughput, however, is now the focal-plane average of vendor filter scans, using the same underlying filter design as \gls{LSSTComCam} but capturing real variation across the field of view.
-The detector quantum efficiency is likewise the focal-plane average over all the \gls{ITL} and \gls{E2V} detectors combined.
+The detector quantum efficiency is likewise the focal-plane average over all the \gls{ITL} and \gls{E2V} sensors combined.
 
-\gls{ITL} and \gls{E2V} sensors are not identical: \gls{ITL} devices have somewhat higher quantum efficiency in the red, so the focal-plane-averaged \gls{LSSTCam} response is marginally lower than the all-\gls{ITL} response used for \gls{LSSTComCam}.
+The \gls{ITL} and \gls{E2V} sensors are not identical: \gls{ITL} sensors have somewhat higher quantum efficiency in the red, so the focal-plane-averaged \gls{LSSTCam} response is marginally lower than the all-\gls{ITL} response used for \gls{LSSTComCam}.
 This chromatic difference is most apparent in the $g$ band, visible even by eye as a two-tone effect across the focal plane.
 $u$-band throughput is dominated by the atmosphere and filter rather than the detector, and the redder bands are comparatively insensitive to the vendor difference.
-In absolute terms the \gls{ITL}/\gls{E2V} difference is small, much smaller than, for example, the difference between \gls{LSSTCam} and other instruments such as \gls{DECam}, since the two vendors' filters are essentially the same design.
+In absolute terms the variation in \gls{ITL}/\gls{E2V} \gls{QE} ratio is small, varying by approximately $\pm$\,15\% within the $griz$ bands, which is much smaller than, for example, the difference between \gls{LSSTCam} and other instruments such as \gls{DECam} \citep[][]{2015AJ....150..150F}.
 It is nonetheless large enough to matter for millimagnitude-level photometric \gls{calibration}.
 
-Individual per-detector quantum-efficiency curves have not yet been released.
+The individual per-detector \gls{QE} curves are of not part of DP2 but are available in github at \href{https://github.com/lsst/obs_lsst_data/tree/main/lsstCam}{LSST github repository}.
+However these \gls{QE} curves  are preliminary should be treated with caution.
+Ongoing studies are aimed at improving the QE modeling.
 The standard \gls{passband} distributed with \gls{DP2} is therefore the focal-plane average, consistent with how the survey is calibrated and appropriate for use with the deep coadds.
-The full-system throughput of the six \gls{LSSTCam} filters is shown in \figref{fig:lsstcam_standard_bandpasses} and the corresponding transmission curves are provided as a \gls{DP2} data product(\secref{sssec:std_passbands}).
+The full-system throughput of the six \gls{LSSTCam} filters is shown in \figref{fig:lsstcam_standard_bandpasses} and the corresponding transmission curves are provided as a  \gls{DP2} data product (\secref{sssec:std_passbands}).
 \begin{figure}[htb!]
-\plotone{dp2_lsstcam_std_bandpasses}
-\caption{\gls{LSSTCam} standard bandpasses, illustrating full-shown
-stem throughput.
-The bandpasses include a standard atmosphere at an airmass of 1.2, telescope optics, \gls{camera} surfaces, and mean \gls{ITL} and \gls{E2V} detector quantum efficiency.
-The corresponding transmission curves are provided as a \gls{DP2} data product.}
+\includegraphics[width=\columnwidth]{dp2_lsstcam_std_bandpasses}
+\caption{\gls{LSSTCam} standard bandpasses, illustrating full-system throughput.
+The bandpasses include a standard atmosphere at an \gls{airmass} of 1.2, telescope optics, camera surfaces, and mean \gls{ITL} and \gls{E2V} detector quantum efficiency.
+The corresponding transmission curves are provided as a  \gls{DP2} data product.}
 \label{fig:lsstcam_standard_bandpasses}
 \end{figure}
 
-% Stray Light
-% Moved to after filter complement as it references filters
-\input{sections/stray}
 
 % Calibration system
 % Once published, update to use SPIE paper
@@ -102,142 +147,86 @@ The corresponding transmission curves are provided as a \gls{DP2} data product.}
 Unlike the \gls{LSSTComCam} campaign, during which the Rubin calibration system had not yet been installed and flat fielding relied entirely on twilight flats \citep[][]{rtn-095}, the \gls{LSSTCam} commissioning campaign had access to the Rubin flat field illumination system \citep[][]{sitcomtn-086}.
 The baseline calibration plan for the as-built system is described in \citet[][]{sitcomtn-086}; a full description of \gls{ISR} procedures and calibration data products is given in \citet[][]{2025JATIS..11a1209P}.
 
-The calibration system comprises a dome flat field screen, a \gls{CBP}, a \gls{NIST}-traceable silicon photodiode electrometer, and the \gls{AuxTel} for atmospheric monitoring.
-During the commissioning campaign, the \gls{CBP} was deployed at scale on \gls{LSSTCam} for the first time, providing in-situ measurements of the transmission profiles of five of the six \gls{LSST} broadband filters, $ugrizy$, across multiple primary mirror pupil positions, and characterising the angle-of-incidence-dependent blue-shift of the filter bandpass edges across the focal plane \citep[][]{2026arXiv260631822A}.
-Achieving absolute throughput calibration at the millimagnitude level  required by the \gls{LSST} requires a more precise characterisation of the \gls{CBP} transmission and a partial-pupil vignetting model; both are the subject of ongoing work \citep[][]{2026arXiv260631822A}.
+The calibration system comprises a dome flat field screen, a \gls{CBP}, a \gls{NIST}-traceable silicon photodiode electrometer, and the \gls{AuxTel} for atmospheric \gls{monitoring}.
+During the commissioning campaign, the \gls{CBP} was deployed at scale on \gls{LSSTCam} for the first time, providing in-situ measurements of the transmission profiles of the \textit{grizy} filters across multiple primary mirror pupil positions, and characterizing the angle-of-incidence-dependent blue-shift of the filter bandpass edges across the focal plane \citep[][]{2026arXiv260631822A}.
+Achieving throughput calibration at the millimagnitude level required by the \gls{LSST} requires a more precise characterization of the \gls{CBP} transmission and a partial-pupil vignetting model; both are the subject of ongoing work \citep[][]{2026arXiv260631822A}.
 
-Calibration products generated for \gls{DP2} processing include bias frames, dark frames, dome flat fields, \glspl{PTC}, cross talk matrices, brighter-fatter kernels, linearity corrections, and \gls{CTI} models \citep[][]{2025JATIS..11a1209P}.
+Calibration products generated for \gls{DP2} processing include bias frames, dark frames, dome flat fields, \glspl{PTC} (\secref{sssec:calibration_images}), cross talk matrices, brighter-fatter distortion matrices, linearity corrections, and \gls{CTI} models \citep[][]{2025JATIS..11a1209P}.
 Dome flat fields were used as the primary flat field source, supplemented by a star-flat-based illumination correction and, where dome illumination was unavailable, twilight flats \citep[][]{2025JATIS..11a1209P}.
-Certified calibration products are versioned in the \gls{USDF} archive and transferred to the summit as needed.
-The full suite of calibration and throughput data products included in \gls{DP2} is described in \secref{sec:data_products}.
+Certified \gls{calibration} products are versioned in the \gls{USDF} archive and transferred to the summit as needed.
+The full suite of \gls{calibration} and throughput data products included in \gls{DP2} is described in \secref{sec:data_products}.
 
-% Describe the acquisition of the data following the description of the system
-\subsection{Science Program Observations}
-\label{ssec:science_program}
-%
-The \gls{DP2} dataset spans three distinct phases of the commissioning and early operations program: small-field observations acquired shortly after the \gls{LSSTCam} First Photon milestone in support of the Rubin First Look event; the commissioning-era \gls{SV} surveys; and pre-\gls{LSST} observations acquired during the Early Operations period between the construction-to-operations handover on \startoperations\ and \dptwoenddate.
-The sky distribution of \gls{DP2} visits across all three phases is shown in \figref{fig:dp2_sky}.
-
-All observations were taken using the \gls{FBS}, which scheduled visits adaptively to balance sky coverage, filter distribution, airmass, and lunar phase constraints \citep[][]{SMTN-020}.
-%
-\begin{figure*}[hbt!]
-\plotone{dp2_sky_coverage}
-\caption{Sky distribution of \gls{DP2} visits across the three components of the observing program. Small-field survey areas are marked with black circles and \glspl{DDF} with violet squares. The \gls{SV} wide survey covers $\sim\,3,000\,{\rm deg^2}$ tracing the ecliptic plane, with visit density increasing toward the $\sim\,300\,{\rm deg^2}$ core. Pre-\gls{LSST} Early Operations observations appear as sparser, predominantly $i$-band coverage extending across a larger area of the \gls{LSST} footprint.}
-\label{fig:dp2_sky}
-\end{figure*}
-Data collected between the end of the \gls{DP2} observing window on \dptwoenddate and the formal start of the \gls{LSST} on \lsststartdate will be processed and made available to \gls{LSST} data rights holders through the same \gls{RSP} services.
-The format and timing of that release are still to be determined; planning will begin once \gls{DP2} has been delivered \citep[][]{RTN-011}
-
-% Small fields
-\subsubsection{Small-Field Observations}
-\label{sssec:small_fields}
-%
-Several small fields were observed prior to the start of the \gls{SV} surveys, with some observations overlapping the early portion of the \gls{SV} survey period.
-All small-field observations, including those from the First Look campaign, are included in \gls{DP2}.
-Observations were typically acquired in sequences of at least 10 visits per bandpass, cycling through the available filters, with field selection guided by commissioning priorities and community input.
-Several of these fields, including \gls{COSMOS}, M49, the Prawn Nebula region, and Rubin\_SV\_225\_-40, received substantial numbers of visits and are among the most deeply observed regions in \gls{DP2}.
-The \gls{COSMOS} field was first observed as part of the small-field campaign but was not accessible during the main \gls{SV} survey period; additional observations were later acquired during the Early Operations phase.
-
-A summary of the data collected during the small-field surveys, including visit counts and median delivered image quality expressed as the \gls{PSF} \gls{FWHM}, is provided in \tabref{tab:dp2_sf_visits}
-
-
-
-\input{tables/dp2_sf_visits}
-
-% SV commissioning surveys
-\subsubsection{Science Validation Surveys}
-\label{sssec:sv_surveys}
-%
-\todo{Plots and estimates of coadded depth still need to be added}
-
-The \gls{SV} surveys began on \svcampaignstartdate and comprised two interleaved components within a single \gls{FBS} configuration, a wide survey and a deep survey.
-
-The Wide Survey covered an initial footprint of $\sim$\,3,000\,deg$^2$ tracing the ecliptic plane from dense regions of the Galactic Bulge through low-dust regions of the planned \gls{LSST} \gls{WFD} footprint.
-Approximately halfway through the SV period, the footprint was consolidated to $\sim$\,750\,deg$^2$, and further to $\sim$\,300\,deg$^2$ in the final week of commissioning to concentrate visits and achieve the depth required for difference-image testing.
-As a result, median visit counts and coadded depth increase substantially toward the inner regions of the footprint: the full 3,000\,deg$^2$ region reaches a median of 38 visits across all bands (median $5\sigma$ coadded point-source detection limit; hereafter $m_5\approx 25.0$), the 750\,deg$^2$ subset reaches 56 visits ($m_5 \approx 25.8$), and the 300\,deg$^2$ core reaches 64 visits ($m_5 \approx 25.7$).
-
-\todo{Tables of n visits and depth in WFD area still to come}
-
-%\tabref{tab:sv_wide_observations}  provides the median numbers of visits and estimated m\_5 coadded depths within each of the subsets of the wide SV area.
-%\input{tables/dp2_wfd_visits}
-
-% Deep survey
-The Deep Survey targeted four of the five planned \gls{LSST} \gls{DDF}s:\gls{ECDFS}, \gls{EDFS} (fields A and B), ELAISS1, and \gls{COSMOS}.
-The \gls{FBS} interleaved \gls{DDF} observations with the wide survey, scheduling visits to each field according to the prescribed \gls{DDF} observing cadence.
-ELAISS1 received the largest number of visits, 539 across all six $ugrizy$ bands, and is the only \gls{DDF} observed in all bands during the \gls{SV} survey.
-\gls{COSMOS} was not accessible during the \gls{SV} period as described above.
-The remaining \glspl{DDF} were observed primarily in $griz$, as the $u$ and $y$ filters were unavailable after 2025-08-10 due to a hardware issue with the filter exchanger.
-The dither pattern for the \glspl{DDF} evolved during the campaign; early observations used only small translational dithers with no intra-night rotation, while later observations introduced both translational and rotational intra-night dithers.
-\tabref{tab:dp2_ddf_visits}  provides the median numbers of visits within each of the subsets of the wide SV area.
-
-\input{tables/dp2_ddf_visits}
-
-% Early ops operations
-\subsubsection{Early Operations Observations}
-\label{sssec:early_ops}
-%
-Following the transition to Operations on \startoperations, \gls{FBS}-driven observations resumed during the Early Operations optimization period.
-Observations during this period, which ran from \startoperations through \dptwoenddate, were a mixture of engineering activities and \gls{FBS}-driven survey observations aimed at improving image quality and survey speed in preparation to  start the \gls{LSST}, and  building difference-imaging templates across the full \gls{LSST} footprint.
-
-The pre-\gls{LSST} observations are characterised by a lower and less regular cadence than
-the \gls{SV} surveys, reflecting frequent engineering interruptions.
-The \gls{FBS} was configured with a single-visit template tier as a scheduling priority, and on any given night would typically concentrate observations in a single band rather than interleaving filters, to maximise sky coverage for template building.
-The $i$ band was preferred  due to its high throughput and suitability for difference imaging.
-A concentrated block of $i$-band observations in late October 2025 reflected deliberate \gls{AOS} engineering tests that held the filter fixed to isolate optical state changes from filter-induced perturbations, producing the prominent $i$-band coverage regions visible in
-\figref{fig:dp2_sky}.
-Pre-\gls{LSST} visits not overlapping existing \gls{SV} survey regions were not combined into coadds but are included in the \gls{DP2} visit dataset.
-
-% Describe the processing if the science program observations
-\subsection{Data Processing}
-\label{ssec:data processing}
+%%%%%% Data Management System (not just pipelines, rapid analysis, data transfer
+\subsection{Data Management System}
+\label{ssec:data_processing}
 %
 The Rubin \gls{DMS} is responsible for the acquisition, transfer, archiving, processing, and distribution of all data produced by the observatory.
-It operates as a fully automated end-to-end system, ingesting raw pixels from the \gls{LSSTCam} focal plane within seconds of shutter close and delivering science-ready data products to a global community of researchers within 120 secs.
+It operates as an automated end-to-end system with minimal human intervention, ingesting raw pixels from the \gls{LSSTCam} focal plane within seconds of shutter close and delivering science-ready data products to a global community of researchers within 120\,s of shutter close.
 
-The data products in \gls{DP2} are the result of \gls{DRP} (\secref{sec:drp}), which reprocesses the full accumulated image archive to produce the deep, well-calibrated data products that form the basis of each Data Release,  and are delivered to the community via the \gls{RSP} (\secref{sec:data_services}).
+The data products in \gls{DP2} are the result of \gls{DRP} (\secref{sec:drp}), which reprocesses the full accumulated image archive to produce the deep, well-calibrated data products that form the basis of each Data Release and are delivered to the community via the \gls{RSP} (\secref{sec:data_services}).
 During the \gls{LSSTCam} commissioning campaign, the \gls{DMS} was operated at full scale for the first time, transferring, archiving, and processing all \gls{LSSTCam} images and validating the end-to-end data flow from summit to \gls{RSP}.
 
 % Includes rapid analysis and quick look
 \subsubsection{Data Acquisition, Transfer and Archive}
 \label{ssec:dataacq}
-Following each exposure, the \gls{DAQ} system at the summit stores the raw image data as a set of 205 files per exposure: 189 science sensors\footnote{Only 188 science sensor files were generated per exposure  as sensor R30/S12 was non-operational throughout; see \S\ref{ssec:lsstcam}.}, 8 wavefront sensors, and 8 guiding sensors on the \gls{LSSTCam} focal plane.
-Uncompressed, a full science exposure totals $\sim$\,8.2\,GB; after compression, $\sim$\,4\,GB.
+Following each exposure, the \gls{DAQ} at the summit stores the raw image data as a set of 205 files per exposure: 189 science sensors, 8 wavefront sensors, and 8 guiding sensors on the \gls{LSSTCam} focal plane.
+Uncompressed, a full science exposure totals $\sim$\,8.2\,\gls{GB}, which is reduced to $\sim$\,4\,\gls{GB} after compression.
 
-At the summit, each exposure is processed in near real time by the Rapid Analysis pipeline, performing \gls{ISR} (\secref{sec:drp-singlevisit-calibrationisr}) and source detection (\secref{sec:drp-singlevisit}) on a 30--60 second timescale to provide quick-look image diagnostics and support real-time \gls{AOS} assessment.
-The resulting per-visit quality metrics formed the basis of the visit quality characterisations used to define the \gls{DP2} coadd inputs.
-Summary visit and detector-level metadata are available to users as \gls{DP2} data products (\secref{ssec:metadata}) and are also available in an opsim-format SQLite database ()\secref{sssec:opsim}).
+At the summit, each exposure is processed in near real time by the Rapid Analysis \gls{pipeline}, performing \gls{ISR} (\secref{sec:drp-singlevisit-calibrationisr}) and source detection (\secref{sec:drp-singlevisit}) on a 30--60\,s timescale to provide quick-look image diagnostics and support real-time \gls{AOS} assessment.
+The resulting per-visit quality metrics formed the basis of the visit quality characterizations used to define the \gls{DP2} coadd inputs.
+Summary visit and detector-level metadata are available to users as \gls{DP2} data products (\secref{ssec:metadata}) and are also available in an opsim-format SQLite database (\secref{sssec:opsim}).
 
 \subsubsection{LSST Science Pipelines}
 \label{ssec:pipelines}
 %
-The \gls{DP2} science-ready data products in are the result of dedicated \gls{DRP} campaigns executed at the \gls{USDF} at \gls{SLAC}.
-\gls{DP2} processing was done using version \sciencepipelinesversion of the LSST Science Pipelines \citep[][]{PSTN-019} and follows a four-stage structure.
-Stage~1 performs single-visit processing, including \gls{ISR}, source detection, astrometric and photometric calibration, and \gls{PSF} characterisation.
-Stage~2 performs global recalibration, Gaussian-process modelling of atmospheric turbulence, proper motion and parallax fitting, and \gls{PSF} re-estimation using a standard star set.
-Stage~3 performs coaddition and measurement on coadded images, including the generation of the Object catalog.
-Stage~4 performs \gls{DIA} and  solar system object processing, and the generation of light curves via forced photometry.
-Each stage underwent continuous data quality monitoring and a formal verification and validation review before processing advanced to the subsequent stage.
-A full description of the processing pipelines, algorithms, and configuration used for \gls{DP2} is given in \secref{sec:drp}.
+The \gls{DP2} science-ready data products are the result of dedicated \gls{DRP} campaigns executed at the \gls{USDF} at \gls{SLAC}.
+\gls{DP2} processing was done using version \sciencepipelinesversion of the LSST Science Pipelines \citep[][]{2026ApJS..287...67R} and follows a four-stage structure.
+Stage\,1 performs single-visit processing, including \gls{ISR}, source detection, astrometric and photometric \gls{calibration}, and \gls{PSF} characterization.
+Stage\,2 performs global photometric and astrometric recalibration, Gaussian-process modeling of atmospheric turbulence, proper motion and parallax fitting, and \gls{PSF} re-estimation using a standard star set.
+Stage\,3 performs coaddition and measurement on coadded images, including the generation of the \gls{Object} catalog.
+Stage\,4 performs \gls{DIA} and solar system object processing, and the generation of light curves via \gls{forced photometry}.
+During each stage, data quality was monitored as the processing progressed, using automated metrics and diagnostic plots computed on the outputs.
+On completion of each stage, a formal verification and validation review assessed both the resulting data products and the performance of the algorithms (pipelines) that produced them, and processing advanced to the next stage only after this review.
+A full description of the processing pipelines, algorithms, and \gls{configuration} used to produce \gls{DP2} is given in \secref{sec:drp}.
 
-% Image Quality -- after the data processing
+% Delivered Image Quality
 \subsection{Delivered Image Quality}
 \label{ssec:image_quality}
 %
-The delivered image quality at Rubin Observatory reflects contributions from the atmosphere, dome environment, telescope optics, \gls{AOS}, and LSSTCam.
-The design specification for the median delivered \gls{PSF} \gls{FWHM}, referenced to zenith at 550,nm, is 0\farcs7 \citep[][]{LPM-17}, corresponding to the measured median atmospheric seeing of 0\farcs72 at Cerro Pach'on \citep[][]{SOTN-004} added in quadrature with a total system contribution of 0\farcs35 \citep[][]{SOTN-004}.
-During the period covered by the \gls{DP2} dataset, the system had not yet consistently met this design specification \citep[][]{SOTN-004, SITCOMTN-170}.
-The primary excess contributions are from the optical system,  including residual \gls{AOS} errors and mirror thermal gradients, as well as from dome seeing.
-The current total system contribution to \gls{PSF} \gls{FWHM} is approximately 0\farcs55--0\farcs60, compared to the design allocation of 0\farcs40.
-At the median survey airmass of 1.2, an atmospheric contribution of 0\farcs72 at zenith corresponds to $\sim$\,0\farcs80; combined in quadrature with the current system contribution, this is consistent with the observed median delivered image quality of $\sim$\,1\farcs0 \gls{PSF} \gls{FWHM} in the $riz$ bands during the \gls{DP2} observations \citep[][]{RTN-122}.
+The delivered image quality is influenced by contributions from both the observing system (i.e., dome, telescope, and camera) and the atmosphere.
+The atmospheric contribution was estimated from the wavefront-sensor ``donut blur'', the blur needed to match the observed out-of-focus star
+images to the optical model.
+It correlates with the Rubin DIMM, the \gls{RINGSS} seeing monitor at Gemini, and \gls{LSSTCam} guider estimates, but also includes dome seeing and charge diffusion in the sensors \citep[][]{RTN-122}.
 
-\todo{Image quality tables and plots still to come}
-% \input{./dp2_iq_summary_target_band}
-%The median delivered image quality per band is provided in \tabref{tab:iq_band_field}.
-%\figref{fig:delivered_image_quality} shows the  distribution of PSF FWHM (in arcseconds) over all
-%% \nvisitdetectorrows  -- need to check this is the value
-%individual sensors images.
-%\begin{figure}[hbt!]
-%%\plotone{dp2_delivered_image_quality}
-%\caption{}
-%\label{fig:delivered_image_quality}
-%\end{figure}
+We measure the delivered image quality as the \gls{PSF} \gls{FWHM} of each single-epoch detector image, computed from the \gls{PSF} model width \texttt{psfSigma} at the detector center assuming a Gaussian profile.
+Starting from all entries in the Visit Detector table, we keep detector images that have a finite, positive \texttt{psfSigma} and a corresponding Visit Image.
+% TODO - paramterize
+We then exclude catastrophic \gls{PSF}-model failures.
+A small population of detector images has a nearly fixed \texttt{psfSigma} of $\sim$0.28\,pixels (FWHM $\sim$0\farcs13), narrower than the charge diffusion in the sensors alone and therefore not physical; these are removed by requiring \texttt{psfSigma}\,$\geq$\,0.3 pixels.
+We also apply the same per-detector \gls{PSF}-model cuts on the ellipticity residual, \texttt{psfTraceRadiusDelta}, and \texttt{psfApFluxDelta} used for coadd selection (\tabref{tab:deepcoadd_detector_selection}).
+These thresholds are loose by design and remove only broken models, including those the pipeline flags with a negative \gls{PSF} aperture flux.
+All detector images have at least six \gls{PSF} stars, the minimum the pipeline requires to build a \gls{PSF} model.
+
+The \gls{DP2} median delivered image quality over all bands and sensors is \medianimagequalityallbands.
+Per band, the medians are \umedianimagequality ($u$), \gmedianimagequality ($g$), \rmedianimagequality ($r$), \imedianimagequality ($i$), \zmedianimagequality ($z$), and \ymedianimagequality ($y$).
+The best 0.1\% of detector images have a \gls{PSF} \gls{FWHM} below \bestimagequalitypone.
+\figref{fig:delivered_image_quality} shows the distribution of the delivered \gls{PSF} \gls{FWHM} per band and for each \gls{DDF}.
+\begin{figure*}[hbt!]
+  \centering
+  \begin{subfigure}[t]{0.45\textwidth}
+    \includegraphics[width=\linewidth]{dp2_median_per_visit_psf_fwhm_hist}
+    \caption{Per band, all \gls{DP2} detector images.}
+ \end{subfigure}\hfill
+  \begin{subfigure}[t]{0.45\textwidth}
+    \includegraphics[width=\linewidth]{dp2_median_per_visit_psf_fwhm_hist_ddfs}
+    \caption{Per \gls{DDF}, all bands combined.}
+  \end{subfigure}\hfill
+\caption{Histograms showing the distribution of the delivered \gls{PSF} \gls{FWHM} (arcsec) for \niqdetectors single-epoch individual detectors, in the \gls{DP2} dataset (a) per band and (b) per \gls{DDF}. Median values are given in the legends.}
+\label{fig:delivered_image_quality}
+\end{figure*}
+
+No single value is available for the system contribution to delivered image quality during the \gls{DP2} period; by mid-2026, after the \gls{DP2} observations ended, the system contribution was estimated at 0\farcs55--0\farcs60 \citep[][]{SOTN-004}, above both the \gls{SRD} design (0\farcs35) and minimum (0\farcs40) specifications for the system contribution \citep[][]{LPM-17}.
+The largest excess contributions were from the optical figure, including residual \gls{AOS} errors and \gls{M1M3} thermal gradients, and from dome \gls{seeing} \citep[][]{SOTN-004}.
+Closing this gap requires work in several areas, planned over 2026--2027: improving the dome thermal environment through additional louvers, air handling, and insulation of heat sources; optimizing \gls{M1M3} thermal control; completing and operating the \gls{LWS}; and further optimizing the \gls{AOS} correction across the field of view and telescope pointing \citep[][]{SOTN-004}.
+
+% Add a plot of median IQ evolution as a function of time (not the DDF plot)

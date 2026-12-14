@@ -137,14 +137,15 @@ Each accepted row carries the measured position and the Sorcha ephemeris
 position, the measured PSF photometry and band, the predicted apparent
 $V$-band magnitude, phase angle and solar elongation, heliocentric and
 topocentric distances, sky-plane and radial rates, and Cartesian position and
-velocity components.  R.A. and decl. are in degrees in the ICRS frame;
+velocity components.  \gls{RA} and \gls{DEC} are in degrees in the ICRS frame;
 the observation epoch \texttt{DIA\_midpointMjdTai} is an MJD on the TAI time
 scale.  Distances are reported in au, velocities in
 $\mathrm{km\,s^{-1}}$, sky rates in $\mathrm{deg\,day^{-1}}$, and residuals
 in arcseconds.  State vectors are equatorial and evaluated at the
 light-emission (retarded) time.  External comparisons must convert DP2 TAI
 epochs to the service's time scale; at a representative main-belt rate,
-neglecting the 37~s TAI--UTC offset produces a $\sim0.23\arcsec$ shift.
+epochs to the service's time scale; at a representative main-belt rate
+neglecting the 37~s \gls{TAI}--UTC offset produces a $\sim0\farcs23$ shift.
 
 \texttt{SSSource} is an association and ephemeris product rather than a copy
 of the complete \texttt{DiaSource} record.  Although it contains selected
@@ -158,9 +159,9 @@ epoch and should not be interpreted as a Rubin-derived orbital solution.
 
 The matched-position residuals are strongly concentrated inside the adopted
 radius (Figure~\ref{fig:ss-astrometry}).  The median radial offset is
-$0.071\arcsec$, while the median coordinate offsets are $-9.2$~mas in R.A.
-and $-22.7$~mas in decl..  Only 30 of the 8.15 million associations have
-offsets at or above $0.9999\arcsec$.  The along-track and cross-track
+$0\farcs071$, while the median coordinate offsets are $-9.2$~mas in \gls{RA}
+and $-22.7$~mas in \gls{DEC}.  Only 30 of the 8.15 million associations have
+offsets at or above $0\farcs9999$.  The along-track and cross-track
 distributions are narrowly centered near zero, with medians of approximately
 10 and 11~mas, respectively.  As an external check, one representative epoch
 for each of 1000 well-determined, numbered asteroids was compared with JPL
@@ -188,12 +189,12 @@ discussed in detail in a subsequent paper.
 \centering
 % Panels cropped from the six-panel rendered diagnostic in sssource_qc.ipynb.
 \includegraphics[width=0.40\textwidth,trim=0bp 350bp 740bp 0bp,clip]
-    {figures/association_residuals.png}\hfill
+    {association_residuals.png}\hfill
 \includegraphics[width=0.40\textwidth,trim=800bp 0bp 0bp 360bp,clip]
-    {figures/association_residuals.png}
+    {association_residuals.png}
 \caption{Astrometric properties of the associations.  The distribution of
 accepted angular separations (left) and measured-minus-predicted
-R.A./decl. offsets for a reproducible random subset of 50,000
+\gls{RA}/\gls{DEC} offsets for a reproducible random subset of 50,000
 associations (right).  The dashed circle marks the $1\arcsec$ association
 radius.  The raster panels are taken from the validation notebooks and will
 be regenerated from the final parquet tables for publication.}
@@ -261,11 +262,11 @@ intrinsic population size distributions.
 \begin{figure*}[t]
 \centering
 \includegraphics[width=0.68\textwidth]
-    {figures/absolute_magnitude_distributions.png}
+    {absolute_magnitude_distributions.png}
 
 \vspace{3mm}
 \includegraphics[width=0.98\textwidth]
-    {figures/apparent_magnitude_diagnostics.png}
+    {apparent_magnitude_diagnostics.png}
 \caption{Photometric properties of the associations and fitted objects.
 \emph{Top:} Per-band absolute-magnitude distributions; panel titles give the
 number of valid fits and dashed lines mark the medians.  \emph{Bottom:}
@@ -305,7 +306,7 @@ epoch-to-epoch scatter; fitted $H$ is not a rotationally resolved light curve.
 \centering
 % Retain the lower row of the rendered six-object phase-curve diagnostic.
 \includegraphics[width=0.92\textwidth,trim=35bp 5bp 8bp 415bp,clip]
-    {figures/phase_curves.png}
+    {phase_curves.png}
 \caption{Example distance-reduced phase curves for 2001~QD225,
 2025~NW98, and 2006~QP137 (left to right), with observations colored by band
 and the corresponding fixed-$G_{12}=0.5$ models shown as solid lines.  These

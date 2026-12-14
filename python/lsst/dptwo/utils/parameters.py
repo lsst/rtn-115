@@ -22,6 +22,7 @@ import math
 import sys
 from collections import OrderedDict
 from collections.abc import Iterable, Mapping
+from numbers import Integral
 from pathlib import Path
 from typing import Any
 
@@ -48,6 +49,7 @@ class DP2Parameters:
     def __init__(self) -> None:
         self._values: "OrderedDict[str, Any]" = OrderedDict()
         self._units: dict[str, str] = {}
+        self._hidden_units: set[str] = set()
 
     @property
     def values(self) -> Mapping[str, Any]:
@@ -60,7 +62,13 @@ class DP2Parameters:
         return self._units
 
     def add(
-        self, name: str, value: Any, unit: str | None = None, *, sig: int | None = None
+        self,
+        name: str,
+        value: Any,
+        unit: str | None = None,
+        *,
+        sig: int | None = None,
+        print_unit: bool = True,
     ) -> None:
         """Add or update a parameter in the store."""
         if sig is not None:
@@ -71,6 +79,11 @@ class DP2Parameters:
             self._units[name] = unit
         elif name in self._units:
             del self._units[name]
+
+        if not print_unit:
+            self._hidden_units.add(name)
+        else:
+            self._hidden_units.discard(name)
 
     def add_many(
         self,
@@ -90,7 +103,7 @@ class DP2Parameters:
         value_text = self._format_value(value)
         unit = self._units.get(name)
 
-        if unit:
+        if unit and name not in self._hidden_units:
             value_text, unit = self._format_unit(value_text, unit)
             return f"\\newcommand{{\\{name}}}{{{value_text}{unit}\\xspace}}\n"
 
@@ -136,6 +149,10 @@ class DP2Parameters:
     def _format_value(value: Any) -> str:
         if isinstance(value, float):
             return f"{value:.3f}".rstrip("0").rstrip(".")
+        if isinstance(value, Integral) and not isinstance(value, bool):
+            # ApJ style: separators only from five digits, as ``{,}`` for math mode.
+            if abs(value) >= 10000:
+                return f"{int(value):,}".replace(",", "{,}")
         return str(value)
 
     @staticmethod
@@ -159,7 +176,7 @@ def addParameter(
     **kwargs: Any,
 ) -> DP2Parameters:
     """Backward-compatible wrapper around :meth:`DP2Parameters.add`."""
-    params.add(name, value, unit=unit, sig=kwargs.get("sig"))
+    params.add(name, value, unit=unit, sig=kwargs.get("sig"), print_unit=kwargs.get("print_unit", True))
     return params
 
 

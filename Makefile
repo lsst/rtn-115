@@ -28,7 +28,7 @@ authors.tex: authors.yaml
 parameters_static.tex: data/static_parameters.yaml
 	$(UV_RUN) python bin/dp2_parameters.py --static-only
 
-flat:
+flat: $(DOCNAME).pdf
 	if [ ! -d $(FLATDIR) ]; then \
 		mkdir $(FLATDIR) ; \
 	fi
@@ -42,8 +42,8 @@ flat:
 	cp aas*.* $(FLATDIR)
 	cp *.bib $(FLATDIR)
 	cd $(FLATDIR) &&\
-	python3 $(TEXMFHOME)/../bin/extract_citations.py $(DOCNAME).tex &&\
-	sed -i '' 's|\\bibliography{local,lsst,ivoa,lsst-dm,refs_ads,refs,books}|\\bibliography{local,allcitations}|g' $(DOCNAME).tex &&\
+	$(UV_RUN) python $(TEXMFHOME)/../bin/extract_citations.py $(DOCNAME).tex -b $(addprefix $(TEXMFHOME)/bibtex/bib/,lsst.bib lsst-dm.bib refs_ads.bib refs.bib ivoa.bib books.bib) local.bib &&\
+	sed -i '' 's|\\bibliography{local,lsst,ivoa,lsst-dm,refs_ads,refs,books}|\\bibliography{allcitations}|g' $(DOCNAME).tex &&\
 	latexmk -bibtex -xelatex -f $(DOCNAME) &&\
 	makeglossaries $(DOCNAME) &&\
 	latexmk -bibtex -xelatex -f $(DOCNAME) &&\
