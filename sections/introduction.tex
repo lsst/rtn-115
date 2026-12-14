@@ -23,15 +23,15 @@ The structure and scope of this paper follow closely those of the \gls{DP1} pape
 
 \gls{DP2} contains \nexposures science-grade exposures acquired over \dptwonuniquenights nights between \dptwostartdate and \dptwoenddate, covering a total sky area of \dptwoarea across \nfields fields.
 The data products include raw and calibrated single-\gls{epoch} images, coadded images, difference images, source detection catalogs, and a range of derived data products.
-The release totals approximately \edptwosize and contains $\sim$\nobjects distinct astronomical objects.
+The release totals approximately \dptwosize and contains $\sim$\nobjects distinct astronomical objects.
 Full release documentation is available at \url{https://dp2.lsst.io}.
 
 Because \gls{DP2} is drawn from commissioning and early-operations data rather than from the \gls{LSST} itself (\secref{sec:science_program}), its images and derived products reflect a system that was still being commissioned and tuned.
 The \gls{AOS} was still undergoing intensive characterization and iterative improvement while most \gls{DP2} data were acquired; as a result, the system contribution to the delivered \gls{PSF} \gls{FWHM} exceeded the design specification, and residual optical aberrations left spatially coherent structure in the \gls{PSF} shape residuals across the focal plane (\secref{ssec:simonyi}).
-\gls{LSSTCam}'s greater scale and complexity relative to \gls{LSSTComCam} also introduced systematics with no direct counterpart in \gls{DP1}, including a dependence of \gls{PSF} shape on sensor height \citep{RTN-108}.
-\gls{PSF} modeling is further complicated by a chromatic \gls{PSF} consistent with \gls{DCR} that was not modeled in \gls{DP2} processing \citep{SITCOMTN-174}, and \gls{PSF} residuals that grow with stellar density (\secref{sec:performance}).
+\gls{LSSTCam}'s greater scale and complexity relative to \gls{LSSTComCam} also introduced systematics with no direct counterpart in \gls{DP1}, including a dependence of \gls{PSF} shape on sensor height \citep[][]{RTN-108}.
+\gls{PSF} modeling is further complicated by a chromatic \gls{PSF} consistent with \gls{DCR} that was not modeled in \gls{DP2} processing \citep[][]{SITCOMTN-174}, and \gls{PSF} residuals that grow with stellar density (\secref{sec:performance}).
 The observatory enclosure was also still being commissioned, and the \gls{LWS} had not yet been installed for most of the campaign (\secref{ssec:stray}).
-Stray- and scattered-light artifacts were visible in $\sim$\,10\% of early frames, with the most severe stemming largely from the incomplete \gls{LWS}; the most frequent, the \textit{scratched tape}, was eliminated by a mid-level baffle extension installed in February--April 2026, after the \gls{DP2} observations ended (\secref{ssec:stray}; \citealt{2026arXiv2606.31939}).
+Stray- and scattered-light artifacts were visible in $\sim$\,10\% of early frames, with the most severe stemming largely from the incomplete \gls{LWS}; the most frequent, the \textit{scratched tape}, was eliminated by a mid-level baffle extension installed in February--April 2026, after the \gls{DP2} observations ended (\secref{ssec:stray}; \citealt[][]{2026arXiv2606.31939}).
 Scattered light and crowded fields also leave sky-\gls{background} levels poorly constrained in places, degrading difference imaging (\secref{sec:performance}).
 The median delivered image quality over all visit images in all bands was \medianimagequalityallbands\ \gls{FWHM} (\secref{ssec:image_quality}).
 These effects, their diagnosis, and the mitigations applied are described in \secref{sec:commissioning} and \secref{sec:performance}.

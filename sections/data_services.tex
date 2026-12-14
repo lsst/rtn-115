@@ -2,7 +2,7 @@
 \label{sec:data_services}
 
 The \gls{RSP} \citep[][]{LSE-319} is a powerful, cloud-based environment for scientific research and analysis of peta-scale astronomical survey data and serves as the primary interface for scientists to access, visualize, and conduct next-to-the-data analysis of Rubin and \gls{LSST} data.
-The \gls{RSP} infrastructure is largely unchanged from \gls{DP1}; the description in this section is accordingly adapted in part from \citet{2026AJ....171..360V}.
+The \gls{RSP} infrastructure is largely unchanged from \gls{DP1}; the description in this section is accordingly adapted in part from \citet[][]{2026AJ....171..360V}.
 Built around a ``bring the compute to the data'' principle, it eliminates the need for users to download massive datasets, instead providing Rubin data rights holders with secure, single-sign-on access to data and services via three distinct user-facing Aspects: a \emph{Portal}, which facilitates interactive exploration of the data; a JupyterLab-based \emph{Notebook} environment for data analysis using Python; and an extensive set of \emph{API}s that enable programmatic access to both data and services.
 
 The three Aspects are designed to be fully integrated, enabling seamless workflows across the \gls{RSP}.
@@ -23,7 +23,7 @@ A preview of the \gls{RSP} was first launched on Google Cloud in 2022, operating
 
 The size (\dponesize) and complexity of \gls{DP1} did not, on their own, necessitate the full functionality of the \gls{RSP} for analysis; a traditional ``download the data'' model would still have sufficed.
 However, it was important to provide users the same experience and interfaces they will rely on for later, larger releases, and to get them started in this new paradigm on a small, manageable dataset.
-\gls{DP2}, by contrast, marks a new regime, with its size of \edptwosize outside the range of the traditional download model.
+\gls{DP2}, by contrast, marks a new regime, with its size of \dptwosize outside the range of the traditional download model.
 The experience users gained working with \gls{DP1} through the \gls{RSP} interfaces can now be applied directly to \gls{DP2}.
 The release of \gls{DP2} builds on this evolving platform to bring additional upgrades and new functionality, including expanded user query-history and query-status capabilities, context-aware in-application documentation (e.g., contextual help linked directly from Portal table columns), and support for the \gls{ADQL} spatial \texttt{INTERSECTS()} operation.
 One aspect of the \gls{DP2} \gls{Butler} deployment represents a significant advance over \gls{DP1}: \gls{DP2} is the first full deployment of the hybrid on-premises/cloud model for visit-level image data, with raw, processed visit images and template images stored on-premises at the \gls{USDF} and accessed from cloud-based \gls{RSP} sessions via the \gls{Butler} (\secref{ssec:usdac}).
@@ -174,7 +174,7 @@ It also supports a package of scientific user-defined functions (SciSQL\footnote
 \gls{Qserv} runs at the \gls{USDF} and user access to catalog data is via the \gls{TAP} service (\secref{sssec:ivoa_services}).
 This enables catalog-based analysis through both the \gls{RSP} Portal and Notebook Aspects.
 
-While \gls{DP1} was small enough that Qserv's full capabilities were not strictly required, \gls{DP2}, at \edptwosize, is substantially larger and begins to exercise Qserv at a scale meaningfully closer to its intended operating regime, though still well short of the petabyte-scale catalogs expected for the 10 yr LSST survey.
+While \gls{DP1} was small enough that Qserv's full capabilities were not strictly required, \gls{DP2}, at \dptwosize, is substantially larger and begins to exercise Qserv at a scale meaningfully closer to its intended operating regime, though still well short of the petabyte-scale catalogs expected for the 10 yr LSST survey.
 
 \gls{Qserv} is open-source and available on GitHub at \url{https://github.com/lsst/qserv}.
 

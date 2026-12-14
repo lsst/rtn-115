@@ -70,6 +70,9 @@ dptwo:
     - name: edptwosize
       value: 59.15
       unit: TB
+    - name: dptwosize
+      value: 430
+      unit: TB
 drone:
   parameters:
     - name: dronedate
