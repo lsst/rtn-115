@@ -28,6 +28,7 @@ dependencies = [
     "rich",
     "httpx2",
     "starlink-pyast",
+    "pybtex>=0.26.1",
 ]
 
 [build-system]
