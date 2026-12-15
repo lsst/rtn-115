@@ -6,6 +6,10 @@ on:
     #  UTC min hour day month dayOfWeek
     - cron: '40 6 * * *'
 
+env:
+  # Branch to check out and to target the PR against.
+  TARGET_BRANCH: main
+
 jobs:
   authorform:
     runs-on: ubuntu-latest
@@ -13,7 +17,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: tickets/DM-55981
+          ref: ${{ env.TARGET_BRANCH }}
           fetch-depth: 0 # full history for metadata
           submodules: true
 
@@ -37,6 +41,7 @@ jobs:
           SKIP=`cat skip.count`
           ./lsst-texmf/bin/decrypt_secret.sh $TOKEN_PASSPHRASE
           # full author list each time - its small
+          rm authors.yaml
           make authors.yaml
           SKIP2=`cat skip.count`
           # decided to only PR if there is anew author.
@@ -92,7 +97,7 @@ jobs:
         uses: peter-evans/create-pull-request@v8
         with:
           token: ${{ secrets.WOM_RTN_115_PAT }}
-          base: tickets/DM-55981
+          base: ${{ env.TARGET_BRANCH }}
           # Fixed branch name (no suffix): an open PR is updated in place
           # rather than a new branch being created on every run.
           branch: update-authors-from-form

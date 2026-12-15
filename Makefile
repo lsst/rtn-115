@@ -84,10 +84,10 @@ deps:
 	uv pip install -r requirements.txt
 
 # these are called by the github action and it already installs all dependanceies
-authors.yaml:
+authors.yaml: 
 	python $(TEXMFHOME)/../bin/makeAuthorListsFromGoogle.py --builder --signup 4 -p 1CGxjpPuyNJ_gXRHTvkEF0qeI0XedQ-GQgbmyzWFLSUE "RTN-115!A2:E1000"
 
-skip: .FORCE
+skip: 
 	python $(TEXMFHOME)/../bin/makeAuthorListsFromGoogle.py --skip `cat skip.count` --builder --signup 4 -p 1CGxjpPuyNJ_gXRHTvkEF0qeI0XedQ-GQgbmyzWFLSUE "RTN-115!A2:E1000"
 
 .PHONY: scripts
