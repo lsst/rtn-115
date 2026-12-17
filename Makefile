@@ -92,25 +92,8 @@ skip:
 # the entries cited, plus the class, style and figure files needed to build it.
 .PHONY: flat
 flat: $(DOCNAME).pdf
-	mkdir -p $(FLATDIR)
-	latexpand --keep-comments -o $(FLATDIR)/$(DOCNAME).tex $(DOCNAME).tex
-	# comment-free copy so commented-out \cite commands are not looked up
-	latexpand -o $(FLATDIR)/nocomments.tex $(DOCNAME).tex
-	@for dir in $(SUBDIRS); do \
-		if [ -d "$$dir" ] && [ -n "$$(ls -A $$dir 2>/dev/null)" ]; then \
-			cp $$dir/* $(FLATDIR); \
-			echo "  Copied $$dir"; \
-		fi; \
-	done
-	cp $(wildcard *.cls *.sty *.bst *.png *.jpg *.eps) *.bib $(FLATDIR)
-	cd $(FLATDIR) && \
-	$(UV_RUN) python $(TEXMFABS)/../bin/extract_citations.py nocomments.tex -b $(addprefix $(TEXMFABS)/bibtex/bib/,$(TEXMFBIBS)) local.bib && \
-	perl -pi -e 's/\\bibliography\{[^}]*\}/\\bibliography{allcitations}/' $(DOCNAME).tex && \
-	$(FLATBUILD) && \
-	latexmk -c && \
-	rm -f *.gls *.glg *.glo *.ist *.xdv *.dvi *.bib nocomments.tex && \
-	rm -f README.txt && \
-	echo "Flat files in $(FLATDIR)."
+	$(UV_RUN) python $(TEXMFHOME)/../bin/flatten.py $(DOCNAME) -d $(FLATDIR) -s $(SUBDIRS) \
+		-t $(TEXMFABS) -b $(TEXMFBIBS) --build "$(FLATBUILD)"
 
 .PHONY: deps
 deps:
