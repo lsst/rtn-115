@@ -8,7 +8,7 @@ on:
 
 env:
   # Branch to check out and to target the PR against.
-  TARGET_BRANCH: main
+  TARGET_BRANCH: tickets/DM-57504
 
 jobs:
   authorform:
